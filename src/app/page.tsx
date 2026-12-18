@@ -113,87 +113,83 @@ export default function HomePage() {
           <Reveal>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-12">
               <div>
-                <div className="mb-2 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#B9FA2D]">
+                <div className="mb-2 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#B9FA2D]">
                   <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
                   Pre-Fabricated Kit Collection
                 </div>
                 <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
-                  1, 2 & 3 Bedroom Homes.
+                  1, 2 & 3 Bedroom{" "}
+                  <span
+                    style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                    className="italic font-semibold text-[#B9FA2D]"
+                  >
+                    Homes.
+                  </span>
                 </h2>
               </div>
               <Link
                 href="/homes"
-                className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors self-start"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white hover:text-[#131820] transition-colors self-start"
               >
-                Compare All & Cost Estimator
-                <ArrowUpRight className="h-4 w-4 text-[#B9FA2D] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span>Compare All & Cost Estimator</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
           </Reveal>
 
           <StaggerGrid className="grid gap-6 lg:grid-cols-3">
-            {HOME_MODELS.map((model) => (
+            {HOME_MODELS.map((model, idx) => (
               <StaggerItem key={model.slug} className="flex">
                 <HoverLiftCard className="w-full flex">
                   <Link
                     href={`/homes/${model.slug}`}
-                    className="group flex flex-1 flex-col overflow-hidden rounded-[28px] border border-white/12 bg-[#1A212C] transition-colors hover:border-[#B9FA2D]/60"
+                    className="group relative flex flex-1 min-h-[460px] sm:min-h-[500px] flex-col justify-between overflow-hidden rounded-[28px] border border-white/15 bg-[#0F1319] p-5 transition-colors hover:border-[#B9FA2D]/70"
                   >
-                    <div className="relative aspect-[4/3] overflow-hidden bg-[#272D36]">
-                      <Image
-                        src={model.image}
-                        alt={model.name}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        sizes="(max-width: 1024px) 100vw, 33vw"
-                      />
-                      <div className="absolute top-4 left-4 rounded-full bg-[#131820]/90 px-3.5 py-1 text-xs font-mono font-semibold text-[#B9FA2D]">
-                        {model.bedrooms} BED · {model.areaSqFt} SQ FT
-                      </div>
+                    {/* Full-bleed Architectural Photo */}
+                    <Image
+                      src={model.image}
+                      alt={model.name}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F14]/95 via-[#0F1319]/25 to-[#0B0F14]/45 transition-opacity duration-300" />
+
+                    {/* Top Floating Tags */}
+                    <div className="relative z-10 flex items-center justify-between gap-2">
+                      <span className="rounded-full border border-white/20 bg-[#0F1319]/75 px-3.5 py-1.5 text-[11px] font-mono font-semibold tracking-wider text-white backdrop-blur-md">
+                        0{idx + 1} · {model.bedrooms} BEDROOM
+                      </span>
+                      <span className="rounded-full bg-[#B9FA2D] px-3.5 py-1.5 text-xs font-mono font-bold text-[#131820] shadow-sm">
+                        ${model.supplyPortPriceUsd.toLocaleString()}
+                      </span>
                     </div>
 
-                    <div className="p-7 flex flex-1 flex-col justify-between">
-                      <div>
-                        <h3 className="text-2xl font-semibold text-white group-hover:text-[#B9FA2D] transition-colors">
-                          {model.name}
-                        </h3>
-                        <p className="mt-2 text-sm text-white/70 leading-relaxed">
-                          {model.tagline}
-                        </p>
+                    {/* Bottom Frosted Architectural Dock */}
+                    <div className="relative z-10 rounded-2xl border border-white/15 bg-[#0F1319]/80 p-5 backdrop-blur-md transition-all duration-300 group-hover:border-[#B9FA2D]/50 group-hover:bg-[#0F1319]/90">
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <div className="text-[11px] font-mono uppercase tracking-widest text-white/60">
+                            {model.series}
+                          </div>
+                          <h3 className="mt-1 text-2xl font-semibold tracking-tight text-white group-hover:text-[#B9FA2D] transition-colors">
+                            {model.name}
+                          </h3>
+                        </div>
+
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-all duration-300 group-hover:bg-[#B9FA2D] group-hover:text-[#131820] group-hover:rotate-12">
+                          <ArrowUpRight className="h-4 w-4" />
+                        </span>
                       </div>
 
-                      <div className="mt-6 space-y-4 border-t border-white/10 pt-5">
-                        <div className="grid grid-cols-3 gap-2 text-xs">
-                          <div className="rounded-xl bg-white/5 p-2.5">
-                            <div className="text-white/50">Beds / Baths</div>
-                            <div className="mt-0.5 font-semibold">
-                              {model.bedrooms} / {model.bathrooms}
-                            </div>
-                          </div>
-                          <div className="rounded-xl bg-white/5 p-2.5">
-                            <div className="text-white/50">Veranda</div>
-                            <div className="mt-0.5 font-semibold">{model.verandaSqFt} sq ft</div>
-                          </div>
-                          <div className="rounded-xl bg-white/5 p-2.5">
-                            <div className="text-white/50">Lock-Up</div>
-                            <div className="mt-0.5 font-semibold">{model.assemblyDays.split(" ")[0]}</div>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center justify-between pt-1">
-                          <div>
-                            <div className="text-[11px] font-mono uppercase text-white/50">
-                              Port Kit From
-                            </div>
-                            <div className="text-lg font-mono font-semibold text-[#B9FA2D]">
-                              ${model.supplyPortPriceUsd.toLocaleString()} USD
-                            </div>
-                          </div>
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white group-hover:bg-[#B9FA2D] group-hover:text-[#131820] transition-colors">
-                            View Floor Plan
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          </span>
-                        </div>
+                      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/12 pt-3.5 text-xs font-mono text-white/80">
+                        <span>{model.areaSqFt.toLocaleString()} SQ FT</span>
+                        <span className="text-white/30">·</span>
+                        <span>{model.bathrooms} BATH</span>
+                        <span className="text-white/30">·</span>
+                        <span>+{model.verandaSqFt} SF DECK</span>
+                        <span className="text-white/30">·</span>
+                        <span className="text-[#B9FA2D]">{model.assemblyDays.split(" ")[0]} DAYS</span>
                       </div>
                     </div>
                   </Link>
