@@ -1,18 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Ship,
-  Hammer,
-  Compass,
-  ShieldCheck,
-  SunMedium,
-  Wrench,
-  Quote,
-} from "lucide-react";
+import { ArrowUpRight, Ship, Hammer, Compass, Quote } from "lucide-react";
 import { HOME_MODELS } from "@/data/homes";
 import { CORE_SERVICES } from "@/data/services";
 import { HeroSlider } from "@/components/HeroSlider";
+import { CaribbeanAdvantage } from "@/components/CaribbeanAdvantage";
 import { AdaptableShowcase } from "@/components/AdaptableShowcase";
 import { ProcessTimeline } from "@/components/ProcessTimeline";
 import {
@@ -20,7 +12,6 @@ import {
   StaggerGrid,
   StaggerItem,
   HoverLiftCard,
-  AnimatedNumber,
 } from "@/components/motion/MotionPrimitives";
 
 const SERVICE_SUMMARIES: Record<string, { copy: string; tag: string }> = {
@@ -44,7 +35,7 @@ export default function HomePage() {
       {/* 1. Interactive Hero Slider */}
       <HeroSlider />
 
-      {/* 2. Three Core Services — Balanced Editorial Cards */}
+      {/* 2. Three Core Services */}
       <section className="py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <Reveal>
@@ -113,132 +104,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Modern Architectural Bento Grid — Why Pre-Fab in Jamaica */}
-      <section className="pb-16 lg:pb-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <Reveal>
-            <div className="max-w-2xl mb-10">
-              <div className="mb-2 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#C24127]">
-                <span className="h-2 w-2 rounded-full bg-[#C24127]" />
-                Modern Modular Advantage
-              </div>
-              <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
-                Engineered for the Caribbean.
-              </h2>
-            </div>
-          </Reveal>
-
-          <div className="grid gap-5 lg:grid-cols-12">
-            {/* Bento Card 1: Tall Dark Structural Card */}
-            <Reveal className="lg:col-span-5">
-              <HoverLiftCard className="h-full">
-                <div className="flex h-full flex-col justify-between rounded-[32px] bg-[#131820] p-8 text-white">
-                  <div>
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#B9FA2D] text-[#131820]">
-                      <ShieldCheck className="h-6 w-6" />
-                    </div>
-                    <div className="mt-8 text-4xl sm:text-5xl font-mono font-semibold text-[#B9FA2D]">
-                      <AnimatedNumber value={160} suffix="+ mph" />
-                    </div>
-                    <h3 className="mt-2 text-2xl font-semibold">
-                      Cat-5 Hurricane Steel Frame
-                    </h3>
-                    <p className="mt-3 text-sm sm:text-base leading-relaxed text-white/75">
-                      Cold-formed G550 galvanized steel eliminates termite damage, timber rot, and months of weather delays—providing structural certainty from foundation to ridge.
-                    </p>
-                  </div>
-                  <div className="mt-8 flex items-center justify-between border-t border-white/12 pt-5 text-xs font-mono text-white/65">
-                    <span>10-YEAR STRUCTURAL WARRANTY</span>
-                    <span className="text-[#B9FA2D]">TERMITE PROOF</span>
-                  </div>
-                </div>
-              </HoverLiftCard>
-            </Reveal>
-
-            {/* Right Bento Column (3 cards) */}
-            <div className="lg:col-span-7 grid gap-5 sm:grid-cols-2">
-              {/* Bento Card 2: Speed & Build */}
-              <Reveal delay={0.05}>
-                <HoverLiftCard className="h-full">
-                  <div className="flex h-full flex-col justify-between rounded-[32px] border border-black/10 bg-[#F4F1EA] p-7">
-                    <div>
-                      <div className="text-xs font-mono uppercase tracking-widest text-[#C24127]">
-                        Rapid Lock-Up
-                      </div>
-                      <div className="mt-3 text-4xl font-mono font-semibold text-[#131820]">
-                        7–22 Days
-                      </div>
-                      <h3 className="mt-2 text-xl font-semibold text-[#131820]">
-                        3× Faster Than Block Build
-                      </h3>
-                      <p className="mt-2 text-sm text-[#525866] leading-relaxed">
-                        Factory-punched panels bolt together cleanly on cured concrete piers or slabs without concrete wastage.
-                      </p>
-                    </div>
-                    <Link
-                      href="/services/assemble-on-site"
-                      className="mt-5 inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#131820] hover:text-[#C24127]"
-                    >
-                      SEE ASSEMBLY TIMELINE →
-                    </Link>
-                  </div>
-                </HoverLiftCard>
-              </Reveal>
-
-              {/* Bento Card 3: Solar & Off-Grid */}
-              <Reveal delay={0.1}>
-                <HoverLiftCard className="h-full">
-                  <div className="flex h-full flex-col justify-between rounded-[32px] border border-black/10 bg-[#F9F8F4] p-7">
-                    <div>
-                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#131820] text-[#B9FA2D]">
-                        <SunMedium className="h-5 w-5" />
-                      </div>
-                      <h3 className="mt-4 text-xl font-semibold text-[#131820]">
-                        Solar & Cistern Ready
-                      </h3>
-                      <p className="mt-2 text-sm text-[#525866] leading-relaxed">
-                        Standing-seam roofs, high-R thermal insulation, and pre-chased 110V/220V conduits keep monthly energy bills low.
-                      </p>
-                    </div>
-                    <div className="mt-5 text-xs font-mono text-[#525866]">
-                      COOLER INDOOR LIVING · LOW RUNNING COST
-                    </div>
-                  </div>
-                </HoverLiftCard>
-              </Reveal>
-
-              {/* Bento Card 4: Full-Width Visual + Maintenance Strip */}
-              <Reveal delay={0.14} className="sm:col-span-2">
-                <HoverLiftCard>
-                  <div className="grid sm:grid-cols-12 items-center overflow-hidden rounded-[32px] border border-black/10 bg-[#EAE5DA]">
-                    <div className="sm:col-span-5 relative aspect-[16/10] sm:aspect-auto sm:h-full min-h-[190px]">
-                      <Image
-                        src="/images/completed-solar.jpg"
-                        alt="Finished Jamaican modular home with solar roof and maintenance care"
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 640px) 100vw, 30vw"
-                      />
-                    </div>
-                    <div className="sm:col-span-7 p-7 space-y-2.5">
-                      <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#C24127]">
-                        <Wrench className="h-3.5 w-3.5" />
-                        Design · Build · Ship · Maintain
-                      </div>
-                      <h3 className="text-xl font-semibold text-[#131820]">
-                        Ongoing Islandwide Maintenance Care
-                      </h3>
-                      <p className="text-sm text-[#525866] leading-relaxed">
-                        From port arrival across all 14 parishes to annual coastal fastener, seal, and solar checkups—we stay with your home long after handover.
-                      </p>
-                    </div>
-                  </div>
-                </HoverLiftCard>
-              </Reveal>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 3. Sleek Interactive Architectural Advantage Split */}
+      <CaribbeanAdvantage />
 
       {/* 4. 1 Bed / 2 Bed / 3 Bed Home Kits */}
       <section className="bg-[#131820] py-16 lg:py-24 text-white">
@@ -345,7 +212,6 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-20">
           <ProcessTimeline />
 
-          {/* Modern Architectural Studio & Diaspora Confidence Split */}
           <Reveal>
             <div className="grid gap-8 lg:grid-cols-12 items-center rounded-[36px] border border-black/10 bg-[#F4F1EA] p-6 sm:p-10 lg:p-12">
               <div className="lg:col-span-6 relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE5DA]">
