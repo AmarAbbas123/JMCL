@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --jlch-navy: #131820;
+  --jlch-obsidian: #0f1319;
+  --jlch-charcoal: #272d36;
+  --jlch-beige: #f4f1ea;
+  --jlch-sand: #eae5da;
+  --jlch-white: #ffffff;
+  --jlch-slate: #525866;
+  --jlch-lime: #b9fa2d;
+  --jlch-terracotta: #c24127;
+  --jlch-hairline: rgba(19, 24, 32, 0.1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--jlch-white);
+  --color-foreground: var(--jlch-navy);
+  --color-navy: var(--jlch-navy);
+  --color-obsidian: var(--jlch-obsidian);
+  --color-beige: var(--jlch-beige);
+  --color-sand: var(--jlch-sand);
+  --color-slate-muted: var(--jlch-slate);
+  --color-lime-accent: var(--jlch-lime);
+  --color-terracotta: var(--jlch-terracotta);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--jlch-white);
+  color: var(--jlch-navy);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Blueprint subtle grid for architectural floor plans */
+.blueprint-grid {
+  background-color: #f9f8f4;
+  background-image:
+    linear-gradient(to right, rgba(19, 24, 32, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(19, 24, 32, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
 }

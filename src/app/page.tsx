@@ -1,69 +1,359 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, CheckCircle2, ShieldCheck, Ship, Hammer, Compass, Wrench } from "lucide-react";
+import { HOME_MODELS } from "@/data/homes";
+import { CORE_SERVICES, ENGINEERING_PILLARS, PROCESS_STEPS } from "@/data/services";
+import { AdaptableShowcase } from "@/components/AdaptableShowcase";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="bg-white">
+      {/* 1. Architectural Hero Section */}
+      <section className="mx-auto max-w-[1440px] px-4 pt-4 pb-16 sm:px-8 lg:px-12 lg:pt-6">
+        <div className="relative overflow-hidden rounded-[32px] lg:rounded-[40px] bg-[#131820] text-white min-h-[600px] lg:min-h-[680px] flex items-end">
+          <Image
+            src="/images/hero.jpg"
+            alt="Contemporary pre-fabricated modular home overlooking the Jamaican coastline"
+            fill
+            priority
+            className="object-cover object-center opacity-75"
+            sizes="100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0F1319] via-[#131820]/65 to-transparent" />
+
+          <div className="relative z-10 w-full p-7 sm:p-12 lg:p-16">
+            <div className="max-w-3xl space-y-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-[#B9FA2D] backdrop-blur-md">
+                <span className="h-2 w-2 rounded-full bg-[#B9FA2D]" />
+                Designs · Sources · Ships · Builds · Maintains in Jamaica
+              </div>
+
+              <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-semibold tracking-tight leading-[1.04] text-white">
+                Affordable Homes.
+                <br />
+                Built for Jamaica.
+              </h1>
+
+              <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-white/85">
+                Quality hurricane-engineered pre-fabricated homes offering a faster, smarter way to own in Jamaica. Choose from ready-to-ship{" "}
+                <span className="text-white font-semibold">1, 2, and 3-bedroom kits</span> delivered to port, add full{" "}
+                <span className="text-white font-semibold">on-site assembly</span>, or commission a{" "}
+                <span className="text-white font-semibold">bespoke architectural build</span>.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <Link
+                  href="/homes"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#B9FA2D] px-6 py-3.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
+                >
+                  Explore 1–3 Bed Home Kits
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/services/bespoke-design"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                >
+                  Bespoke Design Service
+                </Link>
+              </div>
+            </div>
+
+            {/* Quick Spec Bar inspired by Modu & Modern Prefab */}
+            <div className="mt-10 grid grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4">
+              <div>
+                <div className="text-xs font-mono uppercase tracking-wider text-white/55">
+                  Kit Options
+                </div>
+                <div className="mt-1 text-base sm:text-lg font-semibold">1, 2 & 3 Bed + Custom</div>
+              </div>
+              <div>
+                <div className="text-xs font-mono uppercase tracking-wider text-white/55">
+                  Wind Engineering
+                </div>
+                <div className="mt-1 text-base sm:text-lg font-semibold">160+ mph Cat-5 Steel</div>
+              </div>
+              <div>
+                <div className="text-xs font-mono uppercase tracking-wider text-white/55">
+                  Port Delivery
+                </div>
+                <div className="mt-1 text-base sm:text-lg font-semibold">Kingston & Montego Bay</div>
+              </div>
+              <div>
+                <div className="text-xs font-mono uppercase tracking-wider text-white/55">
+                  Kit Starting Price
+                </div>
+                <div className="mt-1 text-base sm:text-lg font-semibold font-mono text-[#B9FA2D]">
+                  From $38,500 USD
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* 2. Three Core Services Section */}
+      <section className="py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between mb-12">
+            <div className="max-w-2xl">
+              <div className="mb-3 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#525866]">
+                <span className="h-2 w-2 rounded-full bg-[#C24127]" />
+                Our Core Services
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
+                Supply to Port. Assemble On-Site. Bespoke Design.
+              </h2>
+            </div>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#131820] hover:text-[#C24127] transition-colors"
+            >
+              View full service & maintenance breakdown
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-3">
+            {CORE_SERVICES.map((service, idx) => {
+              const Icon = idx === 0 ? Ship : idx === 1 ? Hammer : Compass;
+              return (
+                <article
+                  key={service.slug}
+                  className="group flex flex-col overflow-hidden rounded-[28px] border border-black/10 bg-[#F9F8F4] transition-all hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#EAE5DA]">
+                    <Image
+                      src={service.image}
+                      alt={service.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                    />
+                    <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#131820]/90 px-3.5 py-1.5 text-xs font-mono font-semibold text-[#B9FA2D] backdrop-blur-sm">
+                      <Icon className="h-3.5 w-3.5" />
+                      SERVICE {service.number}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-7">
+                    <div>
+                      <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-[#131820]">
+                        {service.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#525866]">
+                        {service.summary}
+                      </p>
+
+                      <ul className="mt-5 space-y-2.5 border-t border-black/8 pt-5">
+                        {service.highlights.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5 text-sm text-[#131820]">
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#131820] fill-[#B9FA2D] mt-0.5" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-7 pt-2">
+                      <Link
+                        href={service.href}
+                        className="inline-flex w-full items-center justify-between rounded-full bg-[#131820] px-5 py-3 text-sm font-semibold text-white transition-colors group-hover:bg-[#C24127]"
+                      >
+                        {service.ctaLabel}
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* 3. 1 Bed / 2 Bed / 3 Bed Home Kit Showcase (inspired by Modular Jamaica + Modern Prefab) */}
+      <section className="bg-[#131820] py-20 lg:py-28 text-white">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between mb-12">
+            <div className="max-w-2xl">
+              <div className="mb-3 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#B9FA2D]">
+                <span className="h-2 w-2 rounded-full bg-[#B9FA2D]" />
+                Supply to Port · 1, 2 & 3 Bedroom Models
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
+                Pre-Fabricated Home Kits Ready for Jamaica.
+              </h2>
+            </div>
+            <Link
+              href="/homes"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 transition-colors self-start"
+            >
+              Compare & Estimate All Kits
+              <ArrowUpRight className="h-4 w-4 text-[#B9FA2D]" />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-3">
+            {HOME_MODELS.map((model) => (
+              <Link
+                key={model.slug}
+                href={`/homes/${model.slug}`}
+                className="group flex flex-col overflow-hidden rounded-[28px] border border-white/12 bg-[#1A212C] transition-all hover:border-[#B9FA2D]/60"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#272D36]">
+                  <Image
+                    src={model.image}
+                    alt={`${model.name} - ${model.bedrooms} bedroom pre-fabricated home in Jamaica`}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                  />
+                  <div className="absolute top-4 left-4 rounded-full bg-[#131820]/90 px-3.5 py-1 text-xs font-mono font-semibold text-[#B9FA2D] backdrop-blur-sm">
+                    {model.bedrooms} BEDROOM · {model.areaSqFt} SQ FT
+                  </div>
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between p-7">
+                  <div>
+                    <div className="text-xs font-mono uppercase tracking-wider text-white/55">
+                      {model.series}
+                    </div>
+                    <h3 className="mt-1 text-2xl font-semibold text-white group-hover:text-[#B9FA2D] transition-colors">
+                      {model.name}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-white/70">
+                      {model.tagline}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 space-y-4 border-t border-white/10 pt-5">
+                    <div className="grid grid-cols-3 gap-2 text-xs">
+                      <div className="rounded-xl bg-white/5 p-2.5">
+                        <div className="text-white/50">Beds / Baths</div>
+                        <div className="mt-0.5 font-semibold">
+                          {model.bedrooms} / {model.bathrooms}
+                        </div>
+                      </div>
+                      <div className="rounded-xl bg-white/5 p-2.5">
+                        <div className="text-white/50">Veranda</div>
+                        <div className="mt-0.5 font-semibold">{model.verandaSqFt} sq ft</div>
+                      </div>
+                      <div className="rounded-xl bg-white/5 p-2.5">
+                        <div className="text-white/50">Lock-Up</div>
+                        <div className="mt-0.5 font-semibold">{model.assemblyDays.split(" ")[0]}</div>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-1">
+                      <div>
+                        <div className="text-[11px] font-mono uppercase text-white/50">
+                          Port Kit From
+                        </div>
+                        <div className="text-lg font-mono font-semibold text-[#B9FA2D]">
+                          ${model.supplyPortPriceUsd.toLocaleString()} USD
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-xs font-semibold text-white group-hover:bg-[#B9FA2D] group-hover:text-[#131820] transition-colors">
+                        View Plan & Specs
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Interactive "Designed to Adapt — Inside and Out" (Modu template inspiration) */}
+      <AdaptableShowcase />
+
+      {/* 5. Engineering Pillars + Maintenance Care */}
+      <section className="py-20 lg:py-28">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="grid gap-12 lg:grid-cols-12 items-start">
+            <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#C24127]">
+                <ShieldCheck className="h-4 w-4" />
+                Built for Caribbean Standards
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
+                Low Cost Never Means Low Standard.
+              </h2>
+              <p className="text-base leading-relaxed text-[#525866]">
+                Traditional concrete construction in Jamaica often suffers from material waste, unpredictable contractor timelines, and exposed reinforcement corrosion. Our precision steel modular system keeps costs disciplined while upgrading hurricane and thermal resilience.
+              </p>
+              <div className="rounded-2xl border border-black/10 bg-[#F4F1EA] p-5 flex items-start gap-3.5">
+                <Wrench className="h-5 w-5 shrink-0 text-[#C24127] mt-0.5" />
+                <div className="text-sm text-[#131820]">
+                  <span className="font-semibold">End-to-End Maintenance:</span> Our commitment does not end at handover. We provide optional scheduled roof, fastener, seal, and solar checkups across Jamaica.
+                </div>
+              </div>
+              <div className="pt-2">
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#131820] px-6 py-3 text-sm font-semibold text-white hover:bg-[#272D36] transition-colors"
+                >
+                  Meet Our Engineering & Leadership Team
+                  <ArrowUpRight className="h-4 w-4 text-[#B9FA2D]" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 grid gap-4 sm:grid-cols-2">
+              {ENGINEERING_PILLARS.map((pillar) => (
+                <div
+                  key={pillar.title}
+                  className="rounded-3xl border border-black/10 bg-[#F9F8F4] p-6 sm:p-7"
+                >
+                  <div className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#131820] text-[#B9FA2D]">
+                    <CheckCircle2 className="h-5 w-5" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-[#131820]">{pillar.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#525866]">
+                    {pillar.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Simple Steps to Build Better */}
+      <section className="bg-[#F4F1EA] py-20 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="max-w-2xl mb-12">
+            <div className="mb-3 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#525866]">
+              <span className="h-2 w-2 rounded-full bg-[#131820]" />
+              How It Works
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
+              From Vision to Keys in Four Clear Steps.
+            </h2>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="flex flex-col justify-between rounded-3xl border border-black/10 bg-white p-7"
+              >
+                <div>
+                  <span className="inline-flex rounded-full bg-[#131820] px-3 py-1 text-xs font-mono font-semibold text-[#B9FA2D]">
+                    STEP {item.step}
+                  </span>
+                  <h3 className="mt-5 text-xl font-semibold text-[#131820]">{item.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#525866]">
+                    {item.detail}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
