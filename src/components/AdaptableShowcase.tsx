@@ -10,50 +10,38 @@ import { ARCHITECTURAL_EASE, Reveal } from "@/components/motion/MotionPrimitives
 const TABS = [
   {
     id: "exterior",
-    label: "EXTERIOR SHELL",
-    eyebrow: "Engineered for Caribbean Climate",
-    title: "Hurricane-rated envelope with passive tropical shade.",
-    description:
-      "Every exterior panel pairs coastal marine-grade steel framing with thermally insulated cores, deep overhangs, and impact glass built to withstand Category 5 winds and salt air.",
+    label: "EXTERIOR",
+    title: "Built for Cat-5 Winds & Tropical Shade.",
     image: "/images/completed-solar.jpg",
     alt: "Modern Jamaican modular home exterior with solar panels and hardwood veranda",
-    bullets: [
-      { title: "G550 Galvanized Chassis", detail: "Zero termite risk, zero wood rot, 160+ mph wind uplift anchors" },
-      { title: "Standing-Seam Solar Roof", detail: "Pre-engineered clamp profile for 3kW–8kW solar & rainwater gutters" },
-      { title: "Deep Tropical Verandas", detail: "Hardwood deck & 4ft eaves cut direct solar heat gain naturally" },
-      { title: "Coastal Salt-Air Cladding", detail: "Low-maintenance architectural finishes with 10-year structural warranty" },
+    points: [
+      "G550 galvanized steel frame (160+ mph)",
+      "Termite-proof & salt-air coated",
+      "Solar-ready standing-seam roof",
     ],
   },
   {
     id: "interior",
-    label: "INTERIOR LIVING",
-    eyebrow: "Bright, Airy & Move-In Ready",
-    title: "Open-plan comfort that feels larger than its footprint.",
-    description:
-      "Vaulted insulated ceilings, wide sliding glass doors, and cross-ventilation louvers let trade winds cool your living room while keeping humidity out.",
+    label: "INTERIOR",
+    title: "Open-Plan Living With Trade-Wind Flow.",
     image: "/images/interior-living.jpg",
     alt: "Bright open-plan interior of a Jamaican pre-fabricated modular home",
-    bullets: [
-      { title: "Open-Plan Core", detail: "Seamless flow from island kitchen to lounge and shaded veranda" },
-      { title: "Moisture-Sealed Finishes", detail: "Waterproof SPC plank floors & marine-grade cabinetry" },
-      { title: "Acoustic Privacy", detail: "Insulated interior partition walls keep bedrooms peaceful" },
-      { title: "Pre-Wired 110V/220V MEP", detail: "Jamaica-compliant electrical chases & split-AC routing ready" },
+    points: [
+      "Insulated vaulted ceilings keep rooms cool",
+      "Moisture-sealed kitchen & bath finishes",
+      "Pre-wired 110V/220V electrical & A/C",
     ],
   },
   {
     id: "kit",
-    label: "KIT & PORT LOGISTICS",
-    eyebrow: "Precision Containerized Delivery",
-    title: "Flat-packed at the factory. Unloaded at Kingston or Montego Bay.",
-    description:
-      "Each home kit is CNC-punched, barcoded, and safely packed inside 40ft High-Cube containers so shipping costs stay low and on-site assembly stays predictable.",
+    label: "PORT KIT",
+    title: "Flat-Packed. Shipped Direct to Jamaica.",
     image: "/images/service-port.jpg",
     alt: "Containerized pre-fabricated steel home kits staged at Caribbean port",
-    bullets: [
-      { title: "Numbered Steel Components", detail: "Every beam, stud, and panel maps directly to your assembly drawings" },
-      { title: "Direct Port Delivery", detail: "CIF delivery coordinated to Kingston Freeport or Montego Bay" },
-      { title: "Supply-Only or Turnkey", detail: "Use your local contractor or hire our islandwide erection team" },
-      { title: "Rapid 7–22 Day Lock-Up", detail: "Fraction of the timeline and waste of traditional block construction" },
+    points: [
+      "1–2 container fit to Kingston or MoBay",
+      "CNC-numbered steel & panel manifest",
+      "Supply-only or full on-site assembly",
     ],
   },
 ] as const;
@@ -63,24 +51,24 @@ export function AdaptableShowcase() {
   const active = TABS.find((t) => t.id === activeId) ?? TABS[0];
 
   return (
-    <section className="bg-[#F4F1EA] py-20 lg:py-28">
+    <section className="bg-[#F4F1EA] py-16 lg:py-24">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <Reveal>
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-12">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-10">
             <div>
-              <div className="mb-3 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#131820]/70">
+              <div className="mb-2 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#131820]/65">
                 <span className="h-2 w-2 rounded-full bg-[#C24127]" />
-                What We Create
+                Inside & Out
               </div>
               <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
-                Designed to Adapt — Inside and Out.
+                Designed to Adapt.
               </h2>
             </div>
 
             <div
               role="tablist"
               aria-label="Home design dimensions"
-              className="inline-flex flex-wrap gap-1.5 rounded-full border border-black/10 bg-white p-1.5"
+              className="inline-flex flex-wrap gap-1 rounded-full border border-black/10 bg-white p-1.5 self-start"
             >
               {TABS.map((tab) => {
                 const isSelected = tab.id === activeId;
@@ -112,8 +100,8 @@ export function AdaptableShowcase() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.08}>
-          <div className="grid gap-8 lg:grid-cols-12 items-center rounded-[32px] border border-black/8 bg-white p-6 sm:p-8 lg:p-10 shadow-sm">
+        <Reveal delay={0.06}>
+          <div className="grid gap-8 lg:grid-cols-12 items-center rounded-[32px] border border-black/8 bg-white p-5 sm:p-8 shadow-sm">
             <div className="lg:col-span-7 relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE5DA]">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -139,53 +127,32 @@ export function AdaptableShowcase() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active.id}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.32, ease: ARCHITECTURAL_EASE }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
                   className="space-y-6"
                 >
-                  <div>
-                    <div className="text-xs font-mono uppercase tracking-widest text-[#C24127] mb-2">
-                      {active.eyebrow}
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#131820]">
-                      {active.title}
-                    </h3>
-                    <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#525866]">
-                      {active.description}
-                    </p>
-                  </div>
+                  <h3 className="text-2xl sm:text-4xl font-semibold tracking-tight text-[#131820] leading-[1.12]">
+                    {active.title}
+                  </h3>
 
-                  <div className="grid gap-3 pt-2">
-                    {active.bullets.map((b, idx) => (
-                      <motion.div
-                        key={b.title}
-                        initial={{ opacity: 0, x: 10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{
-                          duration: 0.3,
-                          delay: idx * 0.05,
-                          ease: ARCHITECTURAL_EASE,
-                        }}
-                        className="flex items-start gap-3 rounded-2xl border border-black/8 bg-[#F9F8F4] p-3.5"
-                      >
-                        <CheckCircle2 className="h-5 w-5 shrink-0 text-[#131820] fill-[#B9FA2D] mt-0.5" />
-                        <div>
-                          <div className="text-sm font-semibold text-[#131820]">{b.title}</div>
-                          <div className="text-xs text-[#525866] mt-0.5">{b.detail}</div>
-                        </div>
-                      </motion.div>
+                  <ul className="space-y-3">
+                    {active.points.map((pt) => (
+                      <li key={pt} className="flex items-center gap-3 text-sm sm:text-base text-[#131820]">
+                        <CheckCircle2 className="h-5 w-5 shrink-0 text-[#131820] fill-[#B9FA2D]" />
+                        <span>{pt}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
 
                   <div className="pt-2">
                     <Link
                       href="/services/bespoke-design"
-                      className="group inline-flex items-center gap-2 text-sm font-semibold text-[#131820] hover:text-[#C24127] transition-colors"
+                      className="group inline-flex items-center gap-2 rounded-full bg-[#131820] px-5 py-3 text-sm font-semibold text-white hover:bg-[#272D36] transition-colors"
                     >
-                      Explore customization & finishes
-                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      Customize Finishes
+                      <ArrowUpRight className="h-4 w-4 text-[#B9FA2D] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                     </Link>
                   </div>
                 </motion.div>
