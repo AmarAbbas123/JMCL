@@ -1,40 +1,60 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Mail, Phone, ShieldCheck } from "lucide-react";
+import { Reveal } from "@/components/motion/MotionPrimitives";
 
 export function SiteFooter() {
   return (
     <footer className="bg-[#0F1319] text-white border-t border-white/10">
-      <div className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-        {/* Top CTA strip */}
-        <div className="mb-14 flex flex-col gap-6 rounded-3xl border border-white/12 bg-[#161D27] p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl">
-            <div className="mb-3 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#B9FA2D]">
-              <span className="h-2 w-2 rounded-full bg-[#B9FA2D]" />
-              Move in faster · Stand the test of time
+      <div className="mx-auto max-w-[1440px] px-5 pt-14 pb-12 sm:px-8 lg:px-12 lg:pt-20">
+        {/* Architectural Visual CTA Showcase */}
+        <Reveal>
+          <div className="group relative mb-16 overflow-hidden rounded-[32px] lg:rounded-[40px] border border-white/15 bg-[#131820]">
+            <Image
+              src="/images/completed-solar.jpg"
+              alt="Modern Jamaican pre-fabricated modular home at dusk"
+              fill
+              className="object-cover object-center opacity-50 transition-transform duration-700 group-hover:scale-105"
+              sizes="100vw"
+            />
+            {/* Atmospheric Architectural Scrim */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0F1319] via-[#0F1319]/85 to-[#0F1319]/45" />
+            <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#B9FA2D]/10 blur-3xl pointer-events-none" />
+
+            <div className="relative z-10 grid gap-8 p-8 sm:p-12 lg:grid-cols-12 lg:items-end lg:p-16">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[11px] font-mono uppercase tracking-widest text-[#B9FA2D] backdrop-blur-md">
+                  <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
+                  Move In Faster · Stand the Test of Time
+                </div>
+
+                <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.06] text-white">
+                  Let’s Build Your Home in Jamaica.
+                </h2>
+
+                <p className="max-w-xl text-sm sm:text-base leading-relaxed text-white/75">
+                  Order a 1, 2, or 3-bedroom kit delivered to Kingston or Montego Bay port, add our islandwide erection crew, or start a bespoke architectural plan.
+                </p>
+              </div>
+
+              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row lg:items-end lg:justify-end gap-3">
+                <Link
+                  href="/contact"
+                  className="group/btn inline-flex items-center justify-center gap-2.5 rounded-full bg-[#B9FA2D] px-7 py-4 text-sm font-semibold text-[#131820] shadow-lg transition-transform hover:scale-[1.03] active:scale-[0.98]"
+                >
+                  Start Your Project
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                </Link>
+                <Link
+                  href="/homes"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-7 py-4 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                >
+                  Compare 1–3 Bed Kits
+                </Link>
+              </div>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white">
-              Ready to build your pre-fabricated home in Jamaica?
-            </h2>
-            <p className="mt-2 text-sm sm:text-base text-white/70">
-              Choose a 1, 2, or 3-bedroom kit delivered to port, add full on-site assembly, or commission a bespoke tropical design.
-            </p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[#B9FA2D] px-6 py-3.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
-            >
-              Start Your Project
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/homes"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              Compare 1–3 Bed Kits
-            </Link>
-          </div>
-        </div>
+        </Reveal>
 
         {/* Links grid */}
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
