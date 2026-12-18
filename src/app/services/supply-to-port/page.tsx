@@ -33,7 +33,13 @@ export default function SupplyToPortPage() {
             </HeroEntrance>
             <HeroEntrance delay={0.13}>
               <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-[1.05]">
-                Supply Pre-Fabricated Home Kits to Jamaica Port.
+                Supply Pre-Fabricated Home Kits{" "}
+                <span
+                  style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                  className="italic font-semibold text-[#B9FA2D]"
+                >
+                  to Jamaica Port.
+                </span>
               </h1>
             </HeroEntrance>
             <HeroEntrance delay={0.21}>
@@ -87,7 +93,13 @@ export default function SupplyToPortPage() {
                 Available Port Configurations
               </div>
               <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
-                Choose Your 1, 2, or 3 Bedroom Kit.
+                Choose Your 1, 2, or 3{" "}
+                <span
+                  style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                  className="italic font-semibold"
+                >
+                  Bedroom Kit.
+                </span>
               </h2>
             </div>
           </Reveal>

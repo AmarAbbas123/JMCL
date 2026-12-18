@@ -53,7 +53,13 @@ export default function AboutPage() {
             </HeroEntrance>
             <HeroEntrance delay={0.13}>
               <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#131820] leading-[1.05]">
-                The People Behind Jamaica Pre-Fab Homes.
+                The People Behind{" "}
+                <span
+                  style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                  className="italic font-semibold"
+                >
+                  Jamaica Low Cost Homes.
+                </span>
               </h1>
             </HeroEntrance>
             <HeroEntrance delay={0.21}>
@@ -103,7 +109,13 @@ export default function AboutPage() {
               Why We Exist
             </div>
             <h2 className="text-3xl font-semibold tracking-tight text-[#131820]">
-              Practical Advice. Clear Choices. Personal Service.
+              Practical Advice. Clear Choices.{" "}
+              <span
+                style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                className="italic font-semibold"
+              >
+                Personal Service.
+              </span>
             </h2>
           </Reveal>
           <Reveal delay={0.08} className="lg:col-span-8 space-y-4 text-base leading-relaxed text-[#525866]">
@@ -126,7 +138,13 @@ export default function AboutPage() {
                 Leadership & Engineering
               </div>
               <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
-                Multidisciplinary Craft From Factory to Parish.
+                Multidisciplinary Craft From Factory{" "}
+                <span
+                  style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                  className="italic font-semibold"
+                >
+                  to Parish.
+                </span>
               </h2>
             </div>
           </Reveal>
@@ -176,7 +194,13 @@ export default function AboutPage() {
                 Trusted by Homeowners
               </div>
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#131820]">
-                Built With Confidence Across Jamaica.
+                Built With Confidence{" "}
+                <span
+                  style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                  className="italic font-semibold"
+                >
+                  Across Jamaica.
+                </span>
               </h2>
             </div>
           </Reveal>

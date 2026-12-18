@@ -58,7 +58,13 @@ export default function AssembleOnSitePage() {
             </HeroEntrance>
             <HeroEntrance delay={0.13}>
               <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#131820] leading-[1.05]">
-                Assemble Pre-Fabricated Kits On Site.
+                Assemble Pre-Fabricated Kits{" "}
+                <span
+                  style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                  className="italic font-semibold"
+                >
+                  On Site.
+                </span>
               </h1>
             </HeroEntrance>
             <HeroEntrance delay={0.21}>
@@ -109,7 +115,13 @@ export default function AssembleOnSitePage() {
                 Predictable Build Schedule
               </div>
               <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
-                From Container Delivery to Move-In Ready.
+                From Container Delivery to{" "}
+                <span
+                  style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                  className="italic font-semibold"
+                >
+                  Move-In Ready.
+                </span>
               </h2>
             </div>
           </Reveal>
@@ -144,7 +156,13 @@ export default function AssembleOnSitePage() {
                 Flexible Scope
               </div>
               <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
-                Choose Lock-Up Only or Full Turnkey Handover.
+                Choose Lock-Up Only or Full{" "}
+                <span
+                  style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                  className="italic font-semibold text-[#B9FA2D]"
+                >
+                  Turnkey Handover.
+                </span>
               </h2>
             </div>
           </Reveal>

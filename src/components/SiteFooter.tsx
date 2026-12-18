@@ -29,7 +29,13 @@ export function SiteFooter() {
                 </div>
 
                 <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.06] text-white">
-                  Let’s Build Your Home in Jamaica.
+                  Let’s Build Your Home{" "}
+                  <span
+                    style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                    className="italic font-semibold text-[#B9FA2D]"
+                  >
+                    in Jamaica.
+                  </span>
                 </h2>
 
                 <p className="max-w-xl text-sm sm:text-base leading-relaxed text-white/75">

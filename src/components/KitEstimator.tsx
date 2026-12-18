@@ -37,7 +37,13 @@ export function KitEstimator() {
             Interactive Budget & Delivery Estimator
           </div>
           <h3 className="mt-2 text-2xl sm:text-4xl font-semibold tracking-tight">
-            Configure your Jamaica pre-fab package.
+            Configure your Jamaica{" "}
+            <span
+              style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+              className="italic font-semibold text-[#B9FA2D]"
+            >
+              Pre-Fab Package.
+            </span>
           </h3>
         </div>
         <p className="text-sm text-white/65 max-w-md">

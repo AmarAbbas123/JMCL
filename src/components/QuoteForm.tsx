@@ -112,7 +112,13 @@ function QuoteFormInner() {
               Let’s Start Building
             </div>
             <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-[#131820]">
-              Tell us about your Jamaica home project.
+              Tell us about your{" "}
+              <span
+                style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                className="italic font-semibold"
+              >
+                Jamaica home project.
+              </span>
             </h2>
           </div>
 

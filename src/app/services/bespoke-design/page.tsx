@@ -54,7 +54,13 @@ export default function BespokeDesignPage() {
             </HeroEntrance>
             <HeroEntrance delay={0.13}>
               <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#131820] leading-[1.05]">
-                Bespoke Pre-Fab Design Service.
+                Bespoke Pre-Fab{" "}
+                <span
+                  style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                  className="italic font-semibold"
+                >
+                  Design Service.
+                </span>
               </h1>
             </HeroEntrance>
             <HeroEntrance delay={0.21}>
@@ -105,7 +111,13 @@ export default function BespokeDesignPage() {
                 End-to-End Delivery
               </div>
               <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
-                Design · Build · Ship · Assemble.
+                Design · Build · Ship ·{" "}
+                <span
+                  style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                  className="italic font-semibold"
+                >
+                  Assemble.
+                </span>
               </h2>
             </div>
           </Reveal>
@@ -137,7 +149,13 @@ export default function BespokeDesignPage() {
               Tailored Architecture
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
-              Custom Layouts, Sloped Lots & Hospitality Builds.
+              Custom Layouts, Sloped Lots &{" "}
+              <span
+                style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                className="italic font-semibold text-[#B9FA2D]"
+              >
+                Hospitality Builds.
+              </span>
             </h2>
             <p className="text-base leading-relaxed text-white/75">
               Because our cold-formed steel system is driven by parametric CAD software rather than fixed shipping containers, we are not limited to 8-foot box widths. Combine wide spans, two-story urban footprints, wrap-around decks, or clustered boutique cabins.

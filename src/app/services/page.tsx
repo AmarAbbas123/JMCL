@@ -25,7 +25,13 @@ export default function ServicesOverviewPage() {
             </HeroEntrance>
             <HeroEntrance delay={0.14}>
               <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#131820] leading-[1.05]">
-                Supply. Assemble. Bespoke Design. Maintain.
+                Supply. Assemble. Bespoke{" "}
+                <span
+                  style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                  className="italic font-semibold"
+                >
+                  Design & Maintain.
+                </span>
               </h1>
             </HeroEntrance>
             <HeroEntrance delay={0.22}>
@@ -106,7 +112,13 @@ export default function ServicesOverviewPage() {
                   Ongoing Islandwide Maintenance
                 </div>
                 <h2 className="text-2xl sm:text-4xl font-semibold tracking-tight">
-                  Pre- & Post-Hurricane Care, Coatings & Solar Servicing.
+                  Pre- & Post-Hurricane Care, Coatings &{" "}
+                  <span
+                    style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                    className="italic font-semibold text-[#B9FA2D]"
+                  >
+                    Solar Servicing.
+                  </span>
                 </h2>
                 <p className="text-sm sm:text-base text-white/75 max-w-2xl">
                   Every JLCH home is supported after move-in with optional annual coastal seal checks, roof anchor inspections, timber deck re-oiling, and solar battery servicing across Jamaica.

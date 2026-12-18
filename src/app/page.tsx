@@ -46,7 +46,13 @@ export default function HomePage() {
                   Core Services
                 </div>
                 <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
-                  Supply. Assemble. Bespoke Design.
+                  Supply. Assemble.{" "}
+                  <span
+                    style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                    className="italic font-semibold"
+                  >
+                    Bespoke Design.
+                  </span>
                 </h2>
               </div>
               <p className="max-w-md text-sm sm:text-base text-[#525866]">

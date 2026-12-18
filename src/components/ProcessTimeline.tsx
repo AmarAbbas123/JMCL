@@ -108,7 +108,13 @@ export function ProcessTimeline() {
               How It Works
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
-              From Vision to Keys in Four Steps.
+              From Vision to Keys in{" "}
+              <span
+                style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                className="italic font-semibold"
+              >
+                Four Steps.
+              </span>
             </h2>
           </div>
           <Link

@@ -70,7 +70,13 @@ export function AdaptableShowcase() {
                 Inside & Out
               </div>
               <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
-                Designed to Adapt.
+                Designed to{" "}
+                <span
+                  style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                  className="italic font-semibold"
+                >
+                  Adapt.
+                </span>
               </h2>
             </div>
 

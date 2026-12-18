@@ -27,7 +27,13 @@ export default function HomesPage() {
             </HeroEntrance>
             <HeroEntrance delay={0.14}>
               <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#131820] leading-[1.05]">
-                1, 2 & 3 Bedroom Homes Engineered for Jamaica.
+                1, 2 & 3 Bedroom Homes Engineered{" "}
+                <span
+                  style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                  className="italic font-semibold"
+                >
+                  for Jamaica.
+                </span>
               </h1>
             </HeroEntrance>
             <HeroEntrance delay={0.22}>

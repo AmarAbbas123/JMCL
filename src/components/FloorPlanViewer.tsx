@@ -33,7 +33,13 @@ export function FloorPlanViewer({ model }: FloorPlanViewerProps) {
             Interactive Plan & Kit Breakdown
           </div>
           <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#131820] mt-1">
-            Every square foot, considered.
+            Every square foot,{" "}
+            <span
+              style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+              className="italic font-semibold"
+            >
+              considered.
+            </span>
           </h3>
           <p className="text-xs text-[#525866] mt-1">
             {model.areaSqFt.toLocaleString()} sq ft Interior + {model.verandaSqFt} sq ft Veranda · Footprint {model.footprint}

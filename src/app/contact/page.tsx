@@ -22,7 +22,13 @@ export default function ContactPage() {
           </HeroEntrance>
           <HeroEntrance delay={0.13}>
             <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#131820] leading-[1.05]">
-              Dreams to Reality Start With a Conversation.
+              Dreams to Reality Start With{" "}
+              <span
+                style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                className="italic font-semibold"
+              >
+                a Conversation.
+              </span>
             </h1>
           </HeroEntrance>
           <HeroEntrance delay={0.21}>
