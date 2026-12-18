@@ -11,9 +11,10 @@ import {
   Quote,
 } from "lucide-react";
 import { HOME_MODELS } from "@/data/homes";
-import { CORE_SERVICES, PROCESS_STEPS } from "@/data/services";
+import { CORE_SERVICES } from "@/data/services";
 import { HeroSlider } from "@/components/HeroSlider";
 import { AdaptableShowcase } from "@/components/AdaptableShowcase";
+import { ProcessTimeline } from "@/components/ProcessTimeline";
 import {
   Reveal,
   StaggerGrid,
@@ -339,46 +340,10 @@ export default function HomePage() {
       {/* 5. Interactive Exterior / Interior / Port Kit Switcher */}
       <AdaptableShowcase />
 
-      {/* 6. 4-Step Process + Studio/Diaspora Feature Split */}
+      {/* 6. Interactive Animated 4-Step Process + Studio/Diaspora Feature Split */}
       <section className="py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-20">
-          {/* 4-Step Process */}
-          <div>
-            <Reveal>
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-10">
-                <div>
-                  <div className="mb-2 text-xs font-mono uppercase tracking-widest text-[#C24127]">
-                    How It Works
-                  </div>
-                  <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
-                    From Vision to Keys in Four Steps.
-                  </h2>
-                </div>
-                <Link
-                  href="/contact"
-                  className="text-sm font-semibold text-[#131820] hover:text-[#C24127]"
-                >
-                  Start your project →
-                </Link>
-              </div>
-            </Reveal>
-
-            <StaggerGrid className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger={0.08}>
-              {PROCESS_STEPS.map((item) => (
-                <StaggerItem key={item.step} className="flex">
-                  <HoverLiftCard className="w-full flex">
-                    <div className="w-full rounded-3xl border border-black/10 bg-[#F9F8F4] p-7">
-                      <span className="inline-flex rounded-full bg-[#131820] px-3 py-1 text-xs font-mono font-semibold text-[#B9FA2D]">
-                        STEP {item.step}
-                      </span>
-                      <h3 className="mt-5 text-xl font-semibold text-[#131820]">{item.title}</h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#525866]">{item.detail}</p>
-                    </div>
-                  </HoverLiftCard>
-                </StaggerItem>
-              ))}
-            </StaggerGrid>
-          </div>
+          <ProcessTimeline />
 
           {/* Modern Architectural Studio & Diaspora Confidence Split */}
           <Reveal>
