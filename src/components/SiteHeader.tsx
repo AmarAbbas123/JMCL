@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -25,25 +26,24 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
         <Link
           href="/"
-          className="flex items-center gap-3 group"
+          className="flex items-center group shrink-0"
           onClick={() => setMobileOpen(false)}
         >
-          <motion.span
-            whileHover={{ scale: 1.06, rotate: -2 }}
-            whileTap={{ scale: 0.96 }}
+          <motion.div
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#131820] text-xs font-mono font-semibold tracking-wider text-[#B9FA2D]"
+            className="flex items-center"
           >
-            JLCH
-          </motion.span>
-          <div className="flex flex-col leading-tight">
-            <span className="text-sm font-semibold tracking-tight text-[#131820]">
-              Jamaica Pre-Fab Homes
-            </span>
-            <span className="text-[11px] font-medium text-[#525866]">
-              Design · Ship · Build · Maintain
-            </span>
-          </div>
+            <Image
+              src="/images/logo.png"
+              alt="Jamaica Low Cost Homes"
+              width={200}
+              height={67}
+              priority
+              className="h-10 sm:h-11 w-auto object-contain"
+            />
+          </motion.div>
         </Link>
 
         {/* Desktop Nav */}

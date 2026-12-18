@@ -27,8 +27,8 @@ const playfairSerif = Playfair_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "Jamaica Pre-Fabricated Homes | Affordable Modular Homes Built for Jamaica",
-    template: "%s | Jamaica Pre-Fabricated Homes",
+    default: "Jamaica Low Cost Homes | Pre-Fabricated Modular Homes Built for Jamaica",
+    template: "%s | Jamaica Low Cost Homes",
   },
   description:
     "Designs, sources, ships, builds, and maintains low-cost hurricane-resilient pre-fabricated homes in Jamaica. 1, 2 & 3 bedroom kits delivered to port, on-site assembly, and bespoke design.",
