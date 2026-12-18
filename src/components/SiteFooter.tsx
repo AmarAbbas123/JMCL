@@ -67,14 +67,14 @@ export function SiteFooter() {
           <div className="space-y-4">
             <Link
               href="/"
-              className="inline-flex rounded-2xl bg-white px-4 py-2.5 shadow-sm transition-transform hover:scale-[1.02]"
+              className="inline-block transition-transform hover:scale-[1.02]"
             >
               <Image
-                src="/images/logo.png"
+                src="/images/logo-dark.png"
                 alt="Jamaica Low Cost Homes"
-                width={200}
-                height={67}
-                className="h-10 w-auto object-contain"
+                width={256}
+                height={85}
+                className="h-12 w-auto object-contain"
               />
             </Link>
             <p className="text-sm leading-relaxed text-white/65">
