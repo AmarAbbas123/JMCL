@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   Compass,
@@ -20,11 +22,15 @@ const STEPS = [
     phase: "WEEK 1",
     title: "Choose Kit or Bespoke Brief",
     summary:
-      "Pick a 1, 2, or 3-bedroom kit—or share your Jamaican survey plan for a bespoke layout.",
+      "Pick a 1, 2, or 3-bedroom kit—or share your Jamaican survey plan for a custom layout.",
     image: "/images/service-bespoke.jpg",
     alt: "Architectural scale model and floor plans for pre-fabricated home",
     badge: "Design & Planning",
-    highlights: ["1–3 Bed or Custom Plan", "Foundation Drawings Included", "Transparent Fixed Quote"],
+    highlights: [
+      "1–3 Bed or Custom Plan",
+      "Foundation Drawings Included",
+      "Transparent Fixed Quote",
+    ],
     Icon: Compass,
   },
   {
@@ -36,7 +42,11 @@ const STEPS = [
     image: "/images/model-2bed.jpg",
     alt: "Precision manufactured modular home components",
     badge: "Factory QA",
-    highlights: ["160+ mph Cat-5 Engineered", "Termite-Proof Steel Chassis", "Moisture-Sealed Interior Pack"],
+    highlights: [
+      "160+ mph Cat-5 Engineered",
+      "Termite-Proof Steel Chassis",
+      "Moisture-Sealed Interior Pack",
+    ],
     Icon: Factory,
   },
   {
@@ -48,7 +58,11 @@ const STEPS = [
     image: "/images/service-port.jpg",
     alt: "Containerized pre-fabricated home kits at Caribbean shipping port",
     badge: "Port Logistics",
-    highlights: ["Kingston or MoBay Arrival", "Full Bill of Lading & HS List", "Ready for Customs Clearance"],
+    highlights: [
+      "Kingston or MoBay Arrival",
+      "Full Bill of Lading & HS List",
+      "Ready for Customs Clearance",
+    ],
     Icon: Ship,
   },
   {
@@ -60,7 +74,11 @@ const STEPS = [
     image: "/images/service-assembly.jpg",
     alt: "Construction crew assembling galvanized steel home frame on site in Jamaica",
     badge: "Islandwide Build",
-    highlights: ["All 14 Parishes Covered", "Solar & Rainwater Ready", "10-Year Structural Warranty"],
+    highlights: [
+      "All 14 Parishes Covered",
+      "Solar & Rainwater Ready",
+      "10-Year Structural Warranty",
+    ],
     Icon: Hammer,
   },
 ] as const;
@@ -73,7 +91,7 @@ export function ProcessTimeline() {
     if (paused) return;
     const id = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % STEPS.length);
-    }, 5000);
+    }, 5200);
     return () => clearInterval(id);
   }, [paused]);
 
@@ -109,69 +127,71 @@ export function ProcessTimeline() {
           onMouseLeave={() => setPaused(false)}
           className="rounded-[36px] border border-black/10 bg-[#131820] p-5 sm:p-8 lg:p-10 text-white shadow-xl"
         >
-          {/* Top Animated Stepper Progress Track */}
-          <div className="relative mb-8">
-            <div className="hidden md:block absolute top-5 left-6 right-6 h-[2px] bg-white/12">
-              <motion.div
-                className="h-full bg-gradient-to-r from-[#C24127] via-[#B9FA2D] to-[#B9FA2D]"
-                animate={{ width: `${((activeIdx) / (STEPS.length - 1)) * 100}%` }}
-                transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
-              />
-            </div>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 relative z-10">
-              {STEPS.map((item, idx) => {
-                const isActive = idx === activeIdx;
-                const isPassed = idx < activeIdx;
-                const StepIcon = item.Icon;
-                return (
-                  <button
-                    key={item.step}
-                    type="button"
-                    onClick={() => setActiveIdx(idx)}
-                    className={`group flex flex-col items-start rounded-2xl border p-4 text-left transition-all cursor-pointer ${
-                      isActive
-                        ? "border-[#B9FA2D] bg-[#1D2532] shadow-lg"
-                        : "border-white/10 bg-white/[0.04] hover:border-white/25 hover:bg-white/[0.07]"
-                    }`}
-                  >
-                    <div className="flex w-full items-center justify-between">
-                      <span
-                        className={`inline-flex h-8 w-8 items-center justify-center rounded-xl text-xs font-mono font-bold transition-colors ${
-                          isActive
-                            ? "bg-[#B9FA2D] text-[#131820]"
-                            : isPassed
-                            ? "bg-[#B9FA2D]/20 text-[#B9FA2D]"
-                            : "bg-white/10 text-white/70"
-                        }`}
-                      >
-                        {item.step}
-                      </span>
-                      <StepIcon
-                        className={`h-4 w-4 transition-colors ${
-                          isActive ? "text-[#B9FA2D]" : "text-white/40 group-hover:text-white/70"
-                        }`}
-                      />
-                    </div>
-                    <div className="mt-3 text-[10px] font-mono uppercase tracking-wider text-white/50">
-                      {item.phase}
-                    </div>
-                    <div
-                      className={`mt-0.5 text-sm font-semibold leading-snug ${
-                        isActive ? "text-white" : "text-white/75"
+          {/* Step Selector Grid (clean, zero overlapping lines) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            {STEPS.map((item, idx) => {
+              const isActive = idx === activeIdx;
+              const isPassed = idx < activeIdx;
+              const StepIcon = item.Icon;
+              return (
+                <button
+                  key={item.step}
+                  type="button"
+                  onClick={() => setActiveIdx(idx)}
+                  className={`relative z-10 flex flex-col items-start rounded-2xl border p-4 text-left transition-colors cursor-pointer ${
+                    isActive
+                      ? "border-[#B9FA2D] text-white"
+                      : "border-white/10 bg-white/[0.03] text-white/75 hover:border-white/25 hover:bg-white/[0.06]"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="process-active-tab"
+                      transition={{ type: "spring", stiffness: 320, damping: 30 }}
+                      className="absolute inset-0 -z-10 rounded-2xl bg-[#1E2634]"
+                    />
+                  )}
+                  <div className="flex w-full items-center justify-between">
+                    <span
+                      className={`inline-flex h-8 w-8 items-center justify-center rounded-xl text-xs font-mono font-bold transition-colors ${
+                        isActive
+                          ? "bg-[#B9FA2D] text-[#131820]"
+                          : isPassed
+                          ? "bg-[#B9FA2D]/20 text-[#B9FA2D]"
+                          : "bg-white/10 text-white/70"
                       }`}
                     >
-                      {item.title}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+                      {item.step}
+                    </span>
+                    <StepIcon
+                      className={`h-4 w-4 transition-colors ${
+                        isActive ? "text-[#B9FA2D]" : "text-white/40"
+                      }`}
+                    />
+                  </div>
+                  <div className="mt-3 text-[10px] font-mono uppercase tracking-wider text-white/50">
+                    {item.phase}
+                  </div>
+                  <div className="mt-0.5 text-sm font-semibold leading-snug">
+                    {item.title}
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Interactive Stage */}
-          <div className="grid gap-8 lg:grid-cols-12 items-center rounded-3xl border border-white/10 bg-[#18202B] p-5 sm:p-8">
-            <div className="lg:col-span-6 relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#0F1319]">
+          {/* Dedicated Continuous Progress Line Below Tabs */}
+          <div className="my-6 h-1 w-full overflow-hidden rounded-full bg-white/10">
+            <motion.div
+              className="h-full bg-gradient-to-r from-[#C24127] via-[#B9FA2D] to-[#B9FA2D]"
+              animate={{ width: `${progressPct}%` }}
+              transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
+            />
+          </div>
+
+          {/* Balanced Two-Column Interactive Stage */}
+          <div className="grid gap-8 lg:grid-cols-12 items-stretch rounded-3xl border border-white/10 bg-[#18202B] p-5 sm:p-7">
+            <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto min-h-[260px] lg:min-h-[360px] overflow-hidden rounded-2xl bg-[#0F1319]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.step}
@@ -188,7 +208,7 @@ export function ProcessTimeline() {
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 45vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F1319]/70 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F1319]/75 via-transparent to-transparent" />
                 </motion.div>
               </AnimatePresence>
 
@@ -198,7 +218,7 @@ export function ProcessTimeline() {
               </div>
             </div>
 
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-6 flex flex-col justify-between py-1">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.step}
@@ -211,11 +231,11 @@ export function ProcessTimeline() {
                   <div className="flex items-center justify-between text-xs font-mono uppercase tracking-widest text-[#B9FA2D]">
                     <span>{current.phase}</span>
                     <span className="text-white/50">
-                      {activeIdx + 1} / {STEPS.length}
+                      0{activeIdx + 1} / 0{STEPS.length}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white">
+                  <h3 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.1]">
                     {current.title}
                   </h3>
 
@@ -223,48 +243,55 @@ export function ProcessTimeline() {
                     {current.summary}
                   </p>
 
-                  <div className="grid gap-2.5 pt-1">
+                  <ul className="space-y-2.5 border-t border-white/10 pt-5">
                     {current.highlights.map((h, i) => (
-                      <motion.div
+                      <motion.li
                         key={h}
-                        initial={{ opacity: 0, y: 8 }}
+                        initial={{ opacity: 0, y: 6 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{
-                          duration: 0.28,
-                          delay: i * 0.06,
+                          duration: 0.25,
+                          delay: i * 0.05,
                           ease: ARCHITECTURAL_EASE,
                         }}
-                        className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm text-white/90"
+                        className="flex items-center gap-3 text-sm text-white/90"
                       >
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B9FA2D]" />
                         <span>{h}</span>
-                      </motion.div>
+                      </motion.li>
                     ))}
-                  </div>
-
-                  <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-                    <Link
-                      href="/contact"
-                      className="group inline-flex items-center gap-2 rounded-full bg-[#B9FA2D] px-6 py-3 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
-                    >
-                      Get Started With Step 01
-                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </Link>
-
-                    {/* Progress Bar */}
-                    <div className="flex items-center gap-2 text-[11px] font-mono text-white/50">
-                      <div className="h-1.5 w-24 overflow-hidden rounded-full bg-white/10">
-                        <motion.div
-                          className="h-full bg-[#B9FA2D]"
-                          animate={{ width: `${progressPct}%` }}
-                          transition={{ duration: 0.4, ease: ARCHITECTURAL_EASE }}
-                        />
-                      </div>
-                      <span>{Math.round(progressPct)}%</span>
-                    </div>
-                  </div>
+                  </ul>
                 </motion.div>
               </AnimatePresence>
+
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+                <Link
+                  href="/contact"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#B9FA2D] px-6 py-3 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
+                >
+                  Start Step {current.step}
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </Link>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="Previous step"
+                    onClick={() => setActiveIdx((prev) => (prev - 1 + STEPS.length) % STEPS.length)}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:bg-white hover:text-[#131820] transition-colors cursor-pointer"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next step"
+                    onClick={() => setActiveIdx((prev) => (prev + 1) % STEPS.length)}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:bg-white hover:text-[#131820] transition-colors cursor-pointer"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
