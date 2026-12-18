@@ -35,7 +35,7 @@ const TABS: AdaptTab[] = [
     sansTitle: "Built for Cat-5 Winds &",
     serifTitle: "Tropical Shade.",
     description:
-      "Marine-grade galvanized steel framing paired with insulated panels, deep veranda eaves, and impact glazing keeps interiors cool and storm-ready.",
+      "Galvanized steel framing paired with insulated panels, deep veranda eaves, and impact glazing keeps interiors cool and storm-ready.",
     image: "/images/completed-solar.jpg",
     alt: "Modern Jamaican modular home exterior with solar panels and hardwood veranda",
     hotspots: [
@@ -43,22 +43,22 @@ const TABS: AdaptTab[] = [
         id: "roof",
         label: "Solar Standing-Seam Roof",
         detail: "24-gauge seam profile pre-clamped for 3kW–8kW solar & rainwater harvesting.",
-        top: "26%",
-        left: "54%",
+        top: "30%",
+        left: "56%",
       },
       {
         id: "veranda",
         label: "Shaded Hardwood Veranda",
         detail: "4ft deep overhangs cut direct Caribbean solar heat gain naturally.",
-        top: "64%",
-        left: "34%",
+        top: "68%",
+        left: "32%",
       },
       {
         id: "frame",
         label: "G550 Steel Chassis",
         detail: "160+ mph hurricane wind-rated, zero termite risk, and salt-air coated.",
-        top: "52%",
-        left: "72%",
+        top: "54%",
+        left: "76%",
       },
     ],
   },
@@ -69,7 +69,7 @@ const TABS: AdaptTab[] = [
     sansTitle: "Open-Plan Living With",
     serifTitle: "Trade-Wind Flow.",
     description:
-      "Vaulted insulated ceilings, waterproof architectural flooring, and wide veranda sliders create bright, breezy spaces tailored for Jamaican living.",
+      "Vaulted insulated ceilings, waterproof architectural flooring, and wide veranda sliders create bright, breezy spaces for Jamaican living.",
     image: "/images/interior-living.jpg",
     alt: "Bright open-plan interior of a Jamaican pre-fabricated modular home",
     hotspots: [
@@ -77,22 +77,22 @@ const TABS: AdaptTab[] = [
         id: "ceiling",
         label: "Insulated Vaulted Ceiling",
         detail: "High-R thermal core keeps daytime indoor temperatures noticeably cooler.",
-        top: "20%",
-        left: "44%",
+        top: "26%",
+        left: "58%",
       },
       {
         id: "kitchen",
         label: "Moisture-Sealed Kitchen",
         detail: "Marine-grade cabinetry, stone island counter & matte coastal fixtures.",
-        top: "62%",
-        left: "68%",
+        top: "64%",
+        left: "82%",
       },
       {
         id: "glazing",
         label: "Hurricane Impact Sliders",
         detail: "Multi-point locking glass doors opening seamlessly to outdoor living.",
-        top: "48%",
-        left: "24%",
+        top: "52%",
+        left: "30%",
       },
     ],
   },
@@ -103,7 +103,7 @@ const TABS: AdaptTab[] = [
     sansTitle: "Flat-Packed. Shipped",
     serifTitle: "Direct to Jamaica.",
     description:
-      "Every beam, truss, and insulated panel is CNC-labeled at the factory and loaded into 40ft containers for Kingston Freeport or Montego Bay.",
+      "Every beam, truss, and insulated panel is CNC-labeled at the factory and loaded into 40ft containers for Kingston or Montego Bay.",
     image: "/images/service-port.jpg",
     alt: "Containerized pre-fabricated steel home kits staged at Caribbean port",
     hotspots: [
@@ -111,22 +111,22 @@ const TABS: AdaptTab[] = [
         id: "containers",
         label: "1–2 Container Fit",
         detail: "1-Bed fits in one 40ft HC container; 2 & 3-Bed ship cleanly in 1–2 units.",
-        top: "44%",
+        top: "42%",
         left: "62%",
       },
       {
         id: "steel",
         label: "Barcoded G550 Bundles",
         detail: "Every beam and wall cassette maps directly to stamped erection plans.",
-        top: "66%",
-        left: "30%",
+        top: "68%",
+        left: "34%",
       },
       {
         id: "port",
         label: "Kingston & MoBay Delivery",
         detail: "Full CIF shipping manifest, HS codes, and customs documentation included.",
         top: "30%",
-        left: "22%",
+        left: "78%",
       },
     ],
   },
@@ -145,11 +145,11 @@ export function AdaptableShowcase() {
   }
 
   return (
-    <section className="bg-[#F4F1EA] py-16 lg:py-24">
+    <section className="bg-[#F4F1EA] py-14 lg:py-20">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Section Header + Mode Tabs */}
         <Reveal>
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-10">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-8">
             <div>
               <div className="mb-2 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#C24127]">
                 <span className="h-2 w-2 rounded-full bg-[#C24127]" />
@@ -201,39 +201,40 @@ export function AdaptableShowcase() {
           </div>
         </Reveal>
 
-        {/* Panoramic Interactive Architectural Stage */}
+        {/* Clean Two-Zone Architectural Stage (Top Photo Canvas + Bottom Dock) */}
         <Reveal delay={0.08}>
-          <div className="relative overflow-hidden rounded-[32px] lg:rounded-[40px] bg-[#0F1319] text-white min-h-[540px] sm:min-h-[580px] lg:min-h-[620px] flex flex-col justify-between shadow-xl">
-            {/* Full-Bleed Image Backdrop */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active.id}
-                initial={{ opacity: 0, scale: 1.05 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.5, ease: ARCHITECTURAL_EASE }}
-                className="absolute inset-0"
-              >
-                <Image
-                  src={active.image}
-                  alt={active.alt}
-                  fill
-                  className="object-cover"
-                  sizes="100vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F14]/95 via-[#0F1319]/25 to-[#0B0F14]/35" />
-              </motion.div>
-            </AnimatePresence>
+          <div className="overflow-hidden rounded-[28px] lg:rounded-[36px] border border-black/10 bg-[#0F1319] text-white shadow-xl">
+            {/* Upper Interactive Photo Canvas (Unobstructed) */}
+            <div className="relative h-[300px] sm:h-[380px] lg:h-[430px] w-full overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={active.id}
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
+                  className="absolute inset-0"
+                >
+                  <Image
+                    src={active.image}
+                    alt={active.alt}
+                    fill
+                    className="object-cover"
+                    sizes="100vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F1319] via-transparent to-[#0B0F14]/35" />
+                </motion.div>
+              </AnimatePresence>
 
-            {/* Interactive Hotspot Pins on Image */}
-            <div className="relative z-10 flex-1 min-h-[260px] sm:min-h-[310px]">
-              <div className="p-6 sm:p-8 flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0F1319]/70 px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-widest text-[#B9FA2D] backdrop-blur-md">
+              {/* Top-left Eyebrow Pill */}
+              <div className="relative z-10 p-5 sm:p-7">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0F1319]/75 px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-widest text-[#B9FA2D] backdrop-blur-md">
                   <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
                   {active.eyebrow} · Click pins to inspect
                 </span>
               </div>
 
+              {/* Cleanly Positioned Hotspot Pins */}
               {active.hotspots.map((spot, idx) => {
                 const isPinActive = idx === activePinIndex;
                 return (
@@ -246,7 +247,7 @@ export function AdaptableShowcase() {
                     className={`hidden md:flex absolute -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium backdrop-blur-md transition-all cursor-pointer ${
                       isPinActive
                         ? "border-[#B9FA2D] bg-[#B9FA2D] text-[#131820] scale-105 shadow-lg z-20"
-                        : "border-white/30 bg-[#0F1319]/75 text-white hover:border-[#B9FA2D] z-10"
+                        : "border-white/30 bg-[#0F1319]/80 text-white hover:border-[#B9FA2D] z-10"
                     }`}
                   >
                     <span
@@ -262,19 +263,19 @@ export function AdaptableShowcase() {
               })}
             </div>
 
-            {/* Bottom Frosted Architectural Dock */}
-            <div className="relative z-10 p-4 sm:p-6 lg:p-8">
-              <div className="grid gap-6 lg:grid-cols-12 items-end rounded-[24px] border border-white/15 bg-[#0F1319]/82 p-6 sm:p-8 backdrop-blur-md">
-                <div className="lg:col-span-6 space-y-3">
+            {/* Sleek Compact Architectural Control Dock Below Image */}
+            <div className="border-t border-white/10 bg-[#131820] px-6 py-6 sm:px-8 sm:py-7">
+              <div className="grid gap-6 lg:grid-cols-12 items-center">
+                <div className="lg:col-span-5">
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={active.id}
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.28, ease: ARCHITECTURAL_EASE }}
                     >
-                      <h3 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.08]">
+                      <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white leading-[1.1]">
                         {active.sansTitle}{" "}
                         <span
                           style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
@@ -283,15 +284,15 @@ export function AdaptableShowcase() {
                           {active.serifTitle}
                         </span>
                       </h3>
-                      <p className="mt-3 text-sm sm:text-base leading-relaxed text-white/75 max-w-xl">
+                      <p className="mt-2.5 text-sm leading-relaxed text-white/70">
                         {active.description}
                       </p>
                     </motion.div>
                   </AnimatePresence>
                 </div>
 
-                {/* Right: Active Hotspot Detail + Spec Pills + CTA */}
-                <div className="lg:col-span-6 flex flex-col justify-between gap-5">
+                {/* Right: Selector Pills + Active Detail + Action */}
+                <div className="lg:col-span-7 flex flex-col gap-3.5">
                   <div className="flex flex-wrap gap-2">
                     {active.hotspots.map((spot, idx) => {
                       const selected = idx === activePinIndex;
@@ -307,44 +308,37 @@ export function AdaptableShowcase() {
                           }`}
                         >
                           <CheckCircle2 className="h-3.5 w-3.5" />
-                          {spot.label}
+                          0{idx + 1} · {spot.label}
                         </button>
                       );
                     })}
                   </div>
 
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeHotspot.id}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.22, ease: ARCHITECTURAL_EASE }}
-                      className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white/85"
-                    >
-                      <span className="font-mono text-xs text-[#B9FA2D] mr-2">
-                        0{activePinIndex + 1} ·
-                      </span>
-                      {activeHotspot.detail}
-                    </motion.div>
-                  </AnimatePresence>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeHotspot.id}
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.2, ease: ARCHITECTURAL_EASE }}
+                        className="text-sm text-white/85"
+                      >
+                        <span className="font-mono text-xs text-[#B9FA2D] mr-2">
+                          0{activePinIndex + 1} ·
+                        </span>
+                        {activeHotspot.detail}
+                      </motion.div>
+                    </AnimatePresence>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <Link
                       href="/services/bespoke-design"
-                      className="group inline-flex items-center gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
+                      className="group shrink-0 inline-flex items-center gap-2.5 rounded-full bg-[#B9FA2D] py-2 pl-5 pr-2 text-xs sm:text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
                     >
                       <span>Customize Finishes</span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                        <ArrowUpRight className="h-4 w-4" />
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        <ArrowUpRight className="h-3.5 w-3.5" />
                       </span>
-                    </Link>
-
-                    <Link
-                      href="/homes"
-                      className="text-xs font-mono uppercase tracking-wider text-white/70 hover:text-[#B9FA2D] transition-colors"
-                    >
-                      View 1–3 Bed Specs →
                     </Link>
                   </div>
                 </div>
