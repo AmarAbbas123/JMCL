@@ -25,6 +25,7 @@
   --color-terracotta: var(--jlch-terracotta);
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif-display: var(--font-serif-display), Georgia, serif;
 }
 
 html {

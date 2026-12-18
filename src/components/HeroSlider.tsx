@@ -4,13 +4,16 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Plus } from "lucide-react";
 import { ARCHITECTURAL_EASE } from "@/components/motion/MotionPrimitives";
 
 interface HeroSlide {
   id: string;
-  tag: string;
-  title: string;
+  eyebrow: string;
+  sansLines: string[];
+  serifLines: string[];
+  statValue: string;
+  statLabel: string;
   subtitle: string;
   ctaLabel: string;
   ctaHref: string;
@@ -24,12 +27,16 @@ interface HeroSlide {
 const SLIDES: HeroSlide[] = [
   {
     id: "homes",
-    tag: "JAMAICA PRE-FAB HOMES",
-    title: "Affordable Homes.\nBuilt for Jamaica.",
-    subtitle: "Cat-5 steel 1, 2 & 3-bedroom kits built faster for modern island living.",
-    ctaLabel: "Explore 1–3 Bed Kits",
+    eyebrow: "ARCHITECTURE WITHOUT COMPROMISE",
+    sansLines: ["AFFORDABLE", "JAMAICA HOMES."],
+    serifLines: ["Precision-Built Modular", "Living."],
+    statValue: "80+",
+    statLabel: "KITS & BUILDS DELIVERED",
+    subtitle:
+      "Jamaica Pre-Fab Homes combines hurricane-rated steel engineering with rapid modular assembly for coastal & hillside living.",
+    ctaLabel: "Explore Our Homes",
     ctaHref: "/homes",
-    secondaryLabel: "Request a Quote",
+    secondaryLabel: "Start Your Project",
     secondaryHref: "/contact",
     image: "/images/hero.jpg",
     alt: "Modern pre-fabricated modular home overlooking the Caribbean Sea in Jamaica",
@@ -37,22 +44,30 @@ const SLIDES: HeroSlide[] = [
   },
   {
     id: "port",
-    tag: "SUPPLY TO JAMAICA PORT",
-    title: "Containerized Kits.\nDirect to Port.",
-    subtitle: "Flat-packed steel homes shipped to Kingston Freeport & Montego Bay.",
-    ctaLabel: "View Port Kits",
+    eyebrow: "DIRECT PORT LOGISTICS",
+    sansLines: ["FLAT-PACKED.", "SHIPPED TO PORT."],
+    serifLines: ["1, 2 & 3 Bedroom", "Home Kits."],
+    statValue: "2 PORTS",
+    statLabel: "KINGSTON & MONTEGO BAY",
+    subtitle:
+      "Containerized G550 steel kits packed with insulated panels, hurricane glazing, and stamped builder drawings.",
+    ctaLabel: "View Port Supply",
     ctaHref: "/services/supply-to-port",
     secondaryLabel: "Compare 1–3 Bed",
     secondaryHref: "/homes",
     image: "/images/service-port.jpg",
     alt: "Containerized pre-fabricated home kits staged at Jamaican port",
-    pillLabel: "02 · Port Supply",
+    pillLabel: "02 · Port Kits",
   },
   {
     id: "assembly",
-    tag: "ON-SITE ASSEMBLY",
-    title: "Assembled On Site.\nIn Weeks, Not Years.",
-    subtitle: "Islandwide erection crews across all 14 parishes with maintenance care.",
+    eyebrow: "ISLANDWIDE CONSTRUCTION",
+    sansLines: ["BUILT ON SITE.", "LOCKED UP FAST."],
+    serifLines: ["Turnkey Erection Across", "Jamaica."],
+    statValue: "7–22D",
+    statLabel: "STRUCTURAL LOCK-UP",
+    subtitle:
+      "Our local erection crews handle port haulage, foundations, crane assembly, utilities, and long-term maintenance.",
     ctaLabel: "On-Site Assembly",
     ctaHref: "/services/assemble-on-site",
     secondaryLabel: "Book Site Check",
@@ -63,10 +78,14 @@ const SLIDES: HeroSlide[] = [
   },
   {
     id: "bespoke",
-    tag: "BESPOKE DESIGN SERVICE",
-    title: "Design. Build.\nShip. Assemble.",
-    subtitle: "Custom floor plans tailored for hillside lots, villas, and coastal living.",
-    ctaLabel: "Start Bespoke Design",
+    eyebrow: "BESPOKE DESIGN STUDIO",
+    sansLines: ["DESIGN. BUILD.", "SHIP. ASSEMBLE."],
+    serifLines: ["Tailored Around Your", "Lifestyle."],
+    statValue: "14",
+    statLabel: "PARISHES SUPPORTED",
+    subtitle:
+      "Custom floor plans engineered for sloped hillside lots, narrow urban plots, and boutique hospitality retreats.",
+    ctaLabel: "Bespoke Design",
     ctaHref: "/services/bespoke-design",
     secondaryLabel: "Meet Our Team",
     secondaryHref: "/about",
@@ -74,6 +93,12 @@ const SLIDES: HeroSlide[] = [
     alt: "Completed contemporary Jamaican modular home with solar panels and timber veranda",
     pillLabel: "04 · Bespoke",
   },
+];
+
+const CLIENT_BADGES = [
+  { initials: "MW", bg: "bg-[#2C3646]" },
+  { initials: "SB", bg: "bg-[#8E3524]" },
+  { initials: "KR", bg: "bg-[#2F4A3B]" },
 ];
 
 export function HeroSlider() {
@@ -84,7 +109,7 @@ export function HeroSlider() {
     if (paused) return;
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % SLIDES.length);
-    }, 5500);
+    }, 6000);
     return () => clearInterval(timer);
   }, [paused]);
 
@@ -99,17 +124,17 @@ export function HeroSlider() {
   }
 
   return (
-    <section className="mx-auto max-w-[1440px] px-4 pt-4 pb-12 sm:px-8 lg:px-12 lg:pt-6">
+    <section className="mx-auto max-w-[1440px] px-4 pt-3 pb-12 sm:px-8 lg:px-12 lg:pt-5">
       <div
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="relative overflow-hidden rounded-[32px] lg:rounded-[40px] bg-[#131820] text-white h-[560px] sm:h-[620px] lg:h-[680px] flex flex-col justify-end"
+        className="relative overflow-hidden rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[580px] sm:min-h-[630px] lg:min-h-[680px] flex flex-col justify-between"
       >
-        {/* Animated Background Slides */}
+        {/* Background Slides */}
         <AnimatePresence mode="sync">
           <motion.div
             key={current.id}
-            initial={{ opacity: 0, scale: 1.08 }}
+            initial={{ opacity: 0, scale: 1.07 }}
             animate={{ opacity: 1, scale: 1.01 }}
             exit={{ opacity: 0 }}
             transition={{
@@ -123,79 +148,144 @@ export function HeroSlider() {
               alt={current.alt}
               fill
               priority
-              className="object-cover object-center opacity-80"
+              className="object-cover object-center opacity-70"
               sizes="100vw"
             />
           </motion.div>
         </AnimatePresence>
 
-        {/* Gradient Scrim */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0F1319] via-[#131820]/55 to-[#0F1319]/20 pointer-events-none" />
+        {/* Rich Editorial Gradient Scrim */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F14]/90 via-[#0F1319]/55 to-[#0F1319]/65 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F14]/95 via-transparent to-[#0B0F14]/35 pointer-events-none" />
 
-        {/* Top-Right Arrow Controls */}
-        <div className="absolute top-6 right-6 z-20 flex items-center gap-2">
-          <button
-            type="button"
-            onClick={prevSlide}
-            aria-label="Previous slide"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#131820]/50 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#131820] cursor-pointer"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={nextSlide}
-            aria-label="Next slide"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-[#131820]/50 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#131820] cursor-pointer"
-          >
-            <ArrowRight className="h-4 w-4" />
-          </button>
+        {/* Top Row: Eyebrow + Arrows */}
+        <div className="relative z-10 flex items-center justify-between px-6 pt-7 sm:px-12 sm:pt-10 lg:px-14">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`eye-${current.id}`}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.35, ease: ARCHITECTURAL_EASE }}
+              className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-[#B9FA2D]"
+            >
+              <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
+              {current.eyebrow}
+            </motion.div>
+          </AnimatePresence>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={prevSlide}
+              aria-label="Previous slide"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#131820]/60 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#131820] cursor-pointer"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next slide"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#131820]/60 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#131820] cursor-pointer"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
-        {/* Slide Content */}
-        <div className="relative z-10 w-full p-7 sm:p-12 lg:p-16">
+        {/* Main Asymmetric Content Row (Left Mixed Sans+Italic Serif Headline | Right Stats+Copy+Buttons) */}
+        <div className="relative z-10 w-full px-6 pb-7 pt-10 sm:px-12 sm:pb-10 lg:px-14 lg:pb-12">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
-              className="max-w-2xl space-y-5"
+              className="grid gap-8 lg:grid-cols-12 lg:items-end"
             >
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[11px] font-mono uppercase tracking-widest text-[#B9FA2D] backdrop-blur-md">
-                <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
-                {current.tag}
+              {/* Left Column: Bold Caps Sans + Italic Serif */}
+              <div className="lg:col-span-7">
+                <h1 className="text-white leading-[0.98] tracking-tight">
+                  <span className="block text-4xl sm:text-6xl lg:text-[64px] xl:text-[72px] font-bold uppercase tracking-[-0.02em]">
+                    {current.sansLines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </span>
+                  <span
+                    style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                    className="mt-1 block text-4xl sm:text-6xl lg:text-[62px] xl:text-[70px] font-semibold italic leading-[1.02] text-white/95"
+                  >
+                    {current.serifLines.map((line) => (
+                      <span key={line} className="block">
+                        {line}
+                      </span>
+                    ))}
+                  </span>
+                </h1>
               </div>
 
-              <h1 className="whitespace-pre-line text-4xl sm:text-6xl lg:text-[64px] font-semibold tracking-tight leading-[1.03] text-white">
-                {current.title}
-              </h1>
+              {/* Right Column: Avatars + Stat + Short Paragraph + Dual Lime/White Pills */}
+              <div className="lg:col-span-5 space-y-5 lg:pb-1">
+                <div className="flex items-center gap-4">
+                  <div className="flex -space-x-2.5">
+                    {CLIENT_BADGES.map((b) => (
+                      <span
+                        key={b.initials}
+                        className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/80 ${b.bg} text-xs font-mono font-semibold text-white shadow-sm`}
+                      >
+                        {b.initials}
+                      </span>
+                    ))}
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/80 bg-white/15 backdrop-blur-md text-white">
+                      <Plus className="h-4 w-4" />
+                    </span>
+                  </div>
 
-              <p className="text-base sm:text-lg text-white/85 max-w-xl">
-                {current.subtitle}
-              </p>
+                  <div>
+                    <div className="text-xl sm:text-2xl font-semibold leading-none text-white">
+                      {current.statValue}
+                    </div>
+                    <div className="mt-1 text-[10px] font-mono uppercase tracking-[0.14em] text-white/75">
+                      {current.statLabel}
+                    </div>
+                  </div>
+                </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <Link
-                  href={current.ctaHref}
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#B9FA2D] px-6 py-3.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
-                >
-                  {current.ctaLabel}
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
-                <Link
-                  href={current.secondaryHref}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:bg-white/20"
-                >
-                  {current.secondaryLabel}
-                </Link>
+                <p className="text-sm sm:text-[15px] leading-relaxed text-white/85 max-w-md">
+                  {current.subtitle}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Link
+                    href={current.ctaHref}
+                    className="group inline-flex items-center gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
+                  >
+                    <span>{current.ctaLabel}</span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </Link>
+
+                  <Link
+                    href={current.secondaryHref}
+                    className="group inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
+                  >
+                    <span>{current.secondaryLabel}</span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </Link>
+                </div>
               </div>
             </motion.div>
           </AnimatePresence>
 
-          {/* Slide Navigation Pills */}
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-2.5 border-t border-white/15 pt-5">
+          {/* Bottom Slide Switcher Pills */}
+          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-2.5 border-t border-white/15 pt-4">
             {SLIDES.map((s, idx) => {
               const active = idx === index;
               return (
@@ -203,7 +293,7 @@ export function HeroSlider() {
                   key={s.id}
                   type="button"
                   onClick={() => setIndex(idx)}
-                  className={`relative overflow-hidden rounded-xl px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
+                  className={`relative overflow-hidden rounded-xl px-3.5 py-2 text-left transition-colors cursor-pointer ${
                     active ? "bg-white/15 text-white" : "bg-white/5 text-white/60 hover:text-white"
                   }`}
                 >
@@ -213,7 +303,7 @@ export function HeroSlider() {
                       key={`bar-${current.id}-${paused ? "p" : "r"}`}
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: paused ? 0.3 : 1 }}
-                      transition={{ duration: paused ? 0.2 : 5.5, ease: "linear" }}
+                      transition={{ duration: paused ? 0.2 : 6, ease: "linear" }}
                       className="absolute bottom-0 left-0 right-0 h-[2px] origin-left bg-[#B9FA2D]"
                     />
                   )}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -18,6 +18,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const playfairSerif = Playfair_Display({
+  variable: "--font-serif-display",
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  style: ["italic"],
+});
+
 export const metadata: Metadata = {
   title: {
     default: "Jamaica Pre-Fabricated Homes | Affordable Modular Homes Built for Jamaica",
@@ -31,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${playfairSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#131820]">
         <MotionProvider>
