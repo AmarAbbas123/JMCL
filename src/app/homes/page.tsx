@@ -4,7 +4,12 @@ import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { HOME_MODELS } from "@/data/homes";
 import { KitEstimator } from "@/components/KitEstimator";
-import { Reveal, HeroEntrance, HoverLiftCard } from "@/components/motion/MotionPrimitives";
+import {
+  Reveal,
+  HeroBackdropMotion,
+  HeroEntrance,
+  HoverLiftCard,
+} from "@/components/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "1, 2 & 3 Bedroom Pre-Fabricated Home Kits",
@@ -15,40 +20,122 @@ export const metadata: Metadata = {
 export default function HomesPage() {
   return (
     <div className="bg-white">
-      {/* Page Hero */}
-      <section className="bg-[#F4F1EA] py-16 lg:py-24 border-b border-black/8">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="max-w-3xl">
+      {/* 1. Cinematic Full-Bleed Hero matching Home & Model Pages */}
+      <section className="mx-auto max-w-[1440px] px-4 pt-3 pb-12 sm:px-8 lg:px-12 lg:pt-5">
+        <div className="relative overflow-hidden rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[480px] sm:min-h-[520px] flex flex-col justify-between">
+          <HeroBackdropMotion>
+            <Image
+              src="/images/model-2bed.jpg"
+              alt="1, 2 and 3 bedroom pre-fabricated modular homes in Jamaica"
+              fill
+              priority
+              className="object-cover object-center opacity-75"
+              sizes="100vw"
+            />
+          </HeroBackdropMotion>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B0F14]/90 via-[#0F1319]/55 to-[#0F1319]/65 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F14]/95 via-transparent to-[#0B0F14]/40 pointer-events-none" />
+
+          {/* Top Bar */}
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-6 pt-7 sm:px-12 sm:pt-9 lg:px-14">
             <HeroEntrance delay={0.05}>
-              <div className="mb-3 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#C24127]">
-                <span className="h-2 w-2 rounded-full bg-[#C24127]" />
+              <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.16em] text-[#B9FA2D]">
+                <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
                 Standard Pre-Fab Kit Collection
               </div>
             </HeroEntrance>
-            <HeroEntrance delay={0.14}>
-              <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#131820] leading-[1.05]">
-                1, 2 & 3 Bedroom Homes Engineered{" "}
-                <span
-                  style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
-                  className="italic font-semibold"
-                >
-                  for Jamaica.
-                </span>
-              </h1>
+
+            <HeroEntrance delay={0.1}>
+              <a
+                href="#estimator"
+                className="rounded-full border border-white/25 bg-[#0F1319]/65 px-4 py-1.5 text-xs font-mono uppercase tracking-wider text-white/90 backdrop-blur-md hover:bg-white hover:text-[#131820] transition-colors"
+              >
+                Jump to Cost Estimator ↓
+              </a>
             </HeroEntrance>
-            <HeroEntrance delay={0.22}>
-              <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#525866]">
-                Every model is fabricated from galvanized light-gauge steel and insulated panels for rapid container shipping to Kingston or Montego Bay. Order as a{" "}
-                <strong className="text-[#131820]">Supply-to-Port Kit</strong> or add{" "}
-                <strong className="text-[#131820]">On-Site Assembly</strong> across any parish.
-              </p>
+          </div>
+
+          {/* Asymmetric Hero Content */}
+          <div className="relative z-10 px-6 pb-8 pt-10 sm:px-12 sm:pb-10 lg:px-14 lg:pb-12 space-y-8">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <HeroEntrance delay={0.12}>
+                  <h1 className="text-white leading-[0.98] tracking-tight">
+                    <span className="block text-4xl sm:text-6xl lg:text-[62px] font-bold uppercase tracking-[-0.02em]">
+                      1, 2 & 3 BEDROOM
+                    </span>
+                    <span
+                      style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                      className="mt-1 block text-4xl sm:text-6xl lg:text-[62px] font-semibold italic text-[#B9FA2D]"
+                    >
+                      Built for Jamaica.
+                    </span>
+                  </h1>
+                </HeroEntrance>
+              </div>
+
+              <div className="lg:col-span-5 space-y-5">
+                <HeroEntrance delay={0.2}>
+                  <p className="text-sm sm:text-base leading-relaxed text-white/85">
+                    Every model is fabricated from G550 galvanized steel and insulated panels for container shipping to Kingston or Montego Bay—available as a Supply-to-Port kit or Turnkey Build.
+                  </p>
+                </HeroEntrance>
+
+                <HeroEntrance delay={0.26}>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href="#estimator"
+                      className="group inline-flex items-center gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
+                    >
+                      <span>Configure Package</span>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </a>
+                    <Link
+                      href="/services/bespoke-design"
+                      className="group inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
+                    >
+                      <span>Bespoke Design</span>
+                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </Link>
+                  </div>
+                </HeroEntrance>
+              </div>
+            </div>
+
+            {/* Horizontal Quick-Model Strip */}
+            <HeroEntrance delay={0.32}>
+              <div className="grid gap-3 sm:grid-cols-3 rounded-2xl border border-white/15 bg-[#0F1319]/75 p-3 backdrop-blur-md">
+                {HOME_MODELS.map((m, idx) => (
+                  <Link
+                    key={m.slug}
+                    href={`/homes/${m.slug}`}
+                    className="group flex items-center justify-between rounded-xl px-4 py-2.5 transition-colors hover:bg-white/10"
+                  >
+                    <div>
+                      <div className="text-[10px] font-mono uppercase tracking-wider text-[#B9FA2D]">
+                        0{idx + 1} · {m.bedrooms} BEDROOM · {m.areaSqFt} SF
+                      </div>
+                      <div className="text-sm font-semibold text-white group-hover:text-[#B9FA2D] transition-colors">
+                        {m.name}
+                      </div>
+                    </div>
+                    <span className="font-mono text-xs font-semibold text-white/85">
+                      ${m.supplyPortPriceUsd.toLocaleString()} →
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </HeroEntrance>
           </div>
         </div>
       </section>
 
-      {/* Detailed Cards */}
-      <section className="py-16 lg:py-24">
+      {/* 2. Detailed Model Showcase Cards */}
+      <section className="py-12 lg:py-20">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-10">
           {HOME_MODELS.map((model, idx) => (
             <Reveal key={model.slug} delay={idx * 0.06}>
@@ -67,7 +154,7 @@ export default function HomesPage() {
                       sizes="(max-width: 1024px) 100vw, 50vw"
                     />
                     <div className="absolute top-4 left-4 rounded-full bg-[#131820] px-4 py-1.5 text-xs font-mono font-semibold text-[#B9FA2D]">
-                      {model.bedrooms} BEDROOM KIT
+                      0{idx + 1} · {model.bedrooms} BEDROOM KIT
                     </div>
                   </div>
 
@@ -140,10 +227,12 @@ export default function HomesPage() {
 
                       <Link
                         href={`/homes/${model.slug}`}
-                        className="inline-flex items-center gap-2 rounded-full bg-[#131820] px-6 py-3 text-sm font-semibold text-white hover:bg-[#272D36] transition-colors"
+                        className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#131820] py-2.5 pl-5 pr-2.5 text-sm font-semibold text-white hover:bg-[#272D36] transition-colors"
                       >
-                        Inspect Floor Plan & Specs
-                        <ArrowUpRight className="h-4 w-4 text-[#B9FA2D]" />
+                        <span>Inspect Floor Plan</span>
+                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#B9FA2D] text-[#131820] transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </span>
                       </Link>
                     </div>
                   </div>
@@ -154,8 +243,8 @@ export default function HomesPage() {
         </div>
       </section>
 
-      {/* Interactive Estimator */}
-      <section className="pb-20 lg:pb-28">
+      {/* 3. Light Architectural Budget & Delivery Configurator */}
+      <section id="estimator" className="pb-20 lg:pb-28">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <Reveal>
             <KitEstimator />
