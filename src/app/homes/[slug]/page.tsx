@@ -277,20 +277,20 @@ export default async function HomeModelDetailPage({
         </div>
       </section>
 
-      {/* 6. Related Models — Full-Bleed Poster Cards */}
-      <section className="bg-[#131820] py-16 lg:py-24 text-white">
+      {/* 6. Related Models — Full-Bleed Poster Cards on #F4F1EA */}
+      <section className="bg-[#F4F1EA] py-16 lg:py-24 text-[#131820]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <Reveal>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-10">
               <div>
-                <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#B9FA2D] mb-2">
+                <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-2">
                   Explore Other Sizes
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
+                <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#131820]">
                   More Pre-Fab{" "}
                   <span
                     style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
-                    className="italic font-semibold text-[#B9FA2D]"
+                    className="italic font-semibold text-[#131820]"
                   >
                     Home Kits.
                   </span>
@@ -298,7 +298,7 @@ export default async function HomeModelDetailPage({
               </div>
               <Link
                 href="/homes"
-                className="text-sm font-semibold text-white/80 hover:text-[#B9FA2D] transition-colors"
+                className="text-sm font-semibold text-[#131820] hover:text-[#C24127] transition-colors"
               >
                 Compare all 3 models →
               </Link>
@@ -311,7 +311,7 @@ export default async function HomeModelDetailPage({
                 <HoverLiftCard className="w-full flex">
                   <Link
                     href={`/homes/${rel.slug}`}
-                    className="group relative flex flex-1 min-h-[380px] flex-col justify-between overflow-hidden rounded-[28px] border border-white/15 bg-[#0F1319] p-5 transition-colors hover:border-[#B9FA2D]/70"
+                    className="group relative flex flex-1 min-h-[380px] flex-col justify-between overflow-hidden rounded-[28px] border border-black/10 bg-[#0F1319] p-5 shadow-md transition-all hover:border-[#131820]/40 hover:shadow-xl"
                   >
                     <Image
                       src={rel.image}
