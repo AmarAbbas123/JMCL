@@ -11,37 +11,46 @@ const TABS = [
   {
     id: "exterior",
     label: "EXTERIOR",
+    eyebrow: "Caribbean Resilience",
     title: "Built for Cat-5 Winds & Tropical Shade.",
+    description:
+      "Marine-grade galvanized steel framing paired with insulated wall panels, deep veranda eaves, and impact glazing keeps interiors cool and storm-ready.",
     image: "/images/completed-solar.jpg",
     alt: "Modern Jamaican modular home exterior with solar panels and hardwood veranda",
     points: [
-      "G550 galvanized steel frame (160+ mph)",
-      "Termite-proof & salt-air coated",
-      "Solar-ready standing-seam roof",
+      "G550 galvanized steel chassis (160+ mph wind rated)",
+      "Termite-proof, rot-proof & coastal salt-air coated",
+      "Standing-seam roof prepped for solar & rainwater",
     ],
   },
   {
     id: "interior",
     label: "INTERIOR",
+    eyebrow: "Modern Island Comfort",
     title: "Open-Plan Living With Trade-Wind Flow.",
+    description:
+      "Vaulted insulated ceilings, waterproof architectural flooring, and wide veranda sliders create bright, breezy spaces tailored for Jamaican living.",
     image: "/images/interior-living.jpg",
     alt: "Bright open-plan interior of a Jamaican pre-fabricated modular home",
     points: [
-      "Insulated vaulted ceilings keep rooms cool",
-      "Moisture-sealed kitchen & bath finishes",
-      "Pre-wired 110V/220V electrical & A/C",
+      "Cross-ventilation louvers & vaulted thermal ceilings",
+      "Moisture-sealed stone-look kitchen & bath suites",
+      "Pre-wired 110V/220V electrical & split-A/C chases",
     ],
   },
   {
     id: "kit",
     label: "PORT KIT",
+    eyebrow: "Containerized Delivery",
     title: "Flat-Packed. Shipped Direct to Jamaica.",
+    description:
+      "Every beam, truss, and insulated panel is CNC-labeled at the factory and loaded into standard shipping containers for Kingston or Montego Bay.",
     image: "/images/service-port.jpg",
     alt: "Containerized pre-fabricated steel home kits staged at Caribbean port",
     points: [
-      "1–2 container fit to Kingston or MoBay",
-      "CNC-numbered steel & panel manifest",
-      "Supply-only or full on-site assembly",
+      "Fits cleanly in 1–2 standard 40ft HC containers",
+      "Barcoded parts with stamped assembly drawings",
+      "Order supply-only or add on-site erection crew",
     ],
   },
 ] as const;
@@ -55,7 +64,7 @@ export function AdaptableShowcase() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <Reveal>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-10">
-            <div>
+            <div className="max-w-xl">
               <div className="mb-2 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#131820]/65">
                 <span className="h-2 w-2 rounded-full bg-[#C24127]" />
                 Inside & Out
@@ -131,16 +140,24 @@ export function AdaptableShowcase() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
-                  className="space-y-6"
+                  className="space-y-5"
                 >
-                  <h3 className="text-2xl sm:text-4xl font-semibold tracking-tight text-[#131820] leading-[1.12]">
-                    {active.title}
-                  </h3>
+                  <div>
+                    <div className="text-xs font-mono uppercase tracking-widest text-[#C24127] mb-1.5">
+                      {active.eyebrow}
+                    </div>
+                    <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#131820] leading-[1.15]">
+                      {active.title}
+                    </h3>
+                    <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#525866]">
+                      {active.description}
+                    </p>
+                  </div>
 
-                  <ul className="space-y-3">
+                  <ul className="space-y-2.5 pt-1">
                     {active.points.map((pt) => (
-                      <li key={pt} className="flex items-center gap-3 text-sm sm:text-base text-[#131820]">
-                        <CheckCircle2 className="h-5 w-5 shrink-0 text-[#131820] fill-[#B9FA2D]" />
+                      <li key={pt} className="flex items-start gap-2.5 text-sm text-[#131820]">
+                        <CheckCircle2 className="h-5 w-5 shrink-0 text-[#131820] fill-[#B9FA2D] mt-0.5" />
                         <span>{pt}</span>
                       </li>
                     ))}
