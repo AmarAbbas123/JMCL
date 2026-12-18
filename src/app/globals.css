@@ -36,6 +36,7 @@ body {
   color: var(--jlch-navy);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
 /* Blueprint subtle grid for architectural floor plans */
@@ -45,4 +46,26 @@ body {
     linear-gradient(to right, rgba(19, 24, 32, 0.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(19, 24, 32, 0.045) 1px, transparent 1px);
   background-size: 24px 24px;
+}
+
+@keyframes pulse-beacon {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(185, 250, 45, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(185, 250, 45, 0);
+  }
+}
+
+.beacon-dot {
+  animation: pulse-beacon 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .beacon-dot {
+    animation: none;
+  }
 }

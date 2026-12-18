@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, CheckCircle2 } from "lucide-react";
 import type { SpecCategory } from "@/data/homes";
+import { ARCHITECTURAL_EASE } from "@/components/motion/MotionPrimitives";
 
 export function SpecMatrix({ categories }: { categories: SpecCategory[] }) {
   const [activeId, setActiveId] = useState(categories[0]?.id ?? "");
@@ -18,12 +20,19 @@ export function SpecMatrix({ categories }: { categories: SpecCategory[] }) {
               key={cat.id}
               type="button"
               onClick={() => setActiveId(cat.id)}
-              className={`rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+              className={`relative z-10 rounded-full px-4 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                 active
-                  ? "bg-[#131820] text-[#B9FA2D]"
+                  ? "text-[#B9FA2D]"
                   : "bg-[#F4F1EA] text-[#525866] hover:text-[#131820]"
               }`}
             >
+              {active && (
+                <motion.span
+                  layoutId="spec-tab-pill"
+                  transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                  className="absolute inset-0 -z-10 rounded-full bg-[#131820]"
+                />
+              )}
               {cat.title}
             </button>
           );
@@ -31,20 +40,36 @@ export function SpecMatrix({ categories }: { categories: SpecCategory[] }) {
       </div>
 
       {current && (
-        <div className="grid gap-4 sm:grid-cols-2">
-          {current.items.map((item) => (
-            <div
-              key={item.label}
-              className="flex items-start gap-3 rounded-2xl border border-black/8 bg-[#F9F8F4] p-5"
-            >
-              <CheckCircle2 className="h-5 w-5 shrink-0 text-[#131820] fill-[#B9FA2D] mt-0.5" />
-              <div>
-                <div className="text-sm font-semibold text-[#131820]">{item.label}</div>
-                <div className="mt-1 text-sm text-[#525866]">{item.detail}</div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.id}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.25, ease: ARCHITECTURAL_EASE }}
+            className="grid gap-4 sm:grid-cols-2"
+          >
+            {current.items.map((item, idx) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.28,
+                  delay: idx * 0.04,
+                  ease: ARCHITECTURAL_EASE,
+                }}
+                className="flex items-start gap-3 rounded-2xl border border-black/8 bg-[#F9F8F4] p-5"
+              >
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#131820] fill-[#B9FA2D] mt-0.5" />
+                <div>
+                  <div className="text-sm font-semibold text-[#131820]">{item.label}</div>
+                  <div className="mt-1 text-sm text-[#525866]">{item.detail}</div>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
       )}
     </div>
   );
@@ -68,17 +93,32 @@ export function FaqAccordion({ faqs }: { faqs: { q: string; a: string }[] }) {
               <span className="text-base sm:text-lg font-semibold text-[#131820]">
                 {faq.q}
               </span>
-              <ChevronDown
-                className={`h-5 w-5 shrink-0 text-[#525866] transition-transform duration-200 ${
-                  isOpen ? "rotate-180 text-[#131820]" : ""
-                }`}
-              />
+              <motion.span
+                animate={{ rotate: isOpen ? 180 : 0 }}
+                transition={{ duration: 0.22, ease: ARCHITECTURAL_EASE }}
+                className="shrink-0"
+              >
+                <ChevronDown
+                  className={`h-5 w-5 ${isOpen ? "text-[#131820]" : "text-[#525866]"}`}
+                />
+              </motion.span>
             </button>
-            {isOpen && (
-              <p className="mt-3 pr-8 text-sm sm:text-base leading-relaxed text-[#525866]">
-                {faq.a}
-              </p>
-            )}
+
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.26, ease: ARCHITECTURAL_EASE }}
+                  className="overflow-hidden"
+                >
+                  <p className="mt-3 pr-8 text-sm sm:text-base leading-relaxed text-[#525866]">
+                    {faq.a}
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         );
       })}

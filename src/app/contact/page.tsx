@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, Phone, Ship, Clock } from "lucide-react";
 import { QuoteForm } from "@/components/QuoteForm";
+import { Reveal, HeroEntrance } from "@/components/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Contact & Request a Quote",
@@ -13,24 +14,30 @@ export default function ContactPage() {
     <div className="bg-[#F4F1EA] min-h-screen py-14 lg:py-20">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="max-w-3xl mb-12">
-          <div className="mb-3 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#C24127]">
-            <span className="h-2 w-2 rounded-full bg-[#C24127]" />
-            Start Your Build
-          </div>
-          <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#131820] leading-[1.05]">
-            Dreams to Reality Start With a Conversation.
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#525866]">
-            Select your service below—whether you want a 1, 2, or 3-bedroom kit supplied to port, full on-site assembly, or a bespoke design consultation.
-          </p>
+          <HeroEntrance delay={0.05}>
+            <div className="mb-3 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#C24127]">
+              <span className="h-2 w-2 rounded-full bg-[#C24127]" />
+              Start Your Build
+            </div>
+          </HeroEntrance>
+          <HeroEntrance delay={0.13}>
+            <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#131820] leading-[1.05]">
+              Dreams to Reality Start With a Conversation.
+            </h1>
+          </HeroEntrance>
+          <HeroEntrance delay={0.21}>
+            <p className="mt-4 text-base sm:text-lg text-[#525866]">
+              Select your service below—whether you want a 1, 2, or 3-bedroom kit supplied to port, full on-site assembly, or a bespoke design consultation.
+            </p>
+          </HeroEntrance>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-12 items-start">
-          <div className="lg:col-span-8">
+          <Reveal className="lg:col-span-8">
             <QuoteForm />
-          </div>
+          </Reveal>
 
-          <aside className="lg:col-span-4 space-y-5">
+          <Reveal delay={0.1} className="lg:col-span-4 space-y-5">
             <div className="rounded-[28px] bg-[#131820] p-7 text-white space-y-5">
               <div className="text-xs font-mono uppercase tracking-widest text-[#B9FA2D]">
                 Direct Project Desk
@@ -89,7 +96,7 @@ export default function ContactPage() {
                 <span>Itemized quotations returned within 24 hours.</span>
               </div>
             </div>
-          </aside>
+          </Reveal>
         </div>
       </div>
     </div>
