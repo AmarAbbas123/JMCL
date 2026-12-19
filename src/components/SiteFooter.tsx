@@ -23,11 +23,6 @@ export function SiteFooter() {
 
             <div className="relative z-10 grid gap-8 p-8 sm:p-12 lg:grid-cols-12 lg:items-end lg:p-16">
               <div className="lg:col-span-7 space-y-4">
-                <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-[11px] font-mono uppercase tracking-widest text-[#B9FA2D] backdrop-blur-md">
-                  <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
-                  Move In Faster · Stand the Test of Time
-                </div>
-
                 <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.06] text-white">
                   Let’s Build Your Home{" "}
                   <span
