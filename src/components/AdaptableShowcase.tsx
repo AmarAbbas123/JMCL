@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ARCHITECTURAL_EASE, Reveal } from "@/components/motion/MotionPrimitives";
 
 interface Hotspot {
@@ -291,56 +291,35 @@ export function AdaptableShowcase() {
                   </AnimatePresence>
                 </div>
 
-                {/* Right: Selector Pills + Active Detail + Action */}
-                <div className="lg:col-span-7 flex flex-col gap-3.5">
-                  <div className="flex flex-wrap gap-2">
-                    {active.hotspots.map((spot, idx) => {
-                      const selected = idx === activePinIndex;
-                      return (
-                        <button
-                          key={spot.id}
-                          type="button"
-                          onClick={() => setActivePinIndex(idx)}
-                          className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-mono transition-colors cursor-pointer ${
-                            selected
-                              ? "border-[#B9FA2D] bg-[#B9FA2D]/15 text-[#B9FA2D]"
-                              : "border-white/15 bg-white/5 text-white/70 hover:text-white"
-                          }`}
-                        >
-                          <CheckCircle2 className="h-3.5 w-3.5" />
-                          0{idx + 1} · {spot.label}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3.5">
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={activeHotspot.id}
-                        initial={{ opacity: 0, y: 4 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -4 }}
-                        transition={{ duration: 0.2, ease: ARCHITECTURAL_EASE }}
-                        className="text-sm text-white/85"
-                      >
-                        <span className="font-mono text-xs text-[#B9FA2D] mr-2">
-                          0{activePinIndex + 1} ·
-                        </span>
-                        {activeHotspot.detail}
-                      </motion.div>
-                    </AnimatePresence>
-
-                    <Link
-                      href="/services/bespoke-design"
-                      className="group shrink-0 inline-flex items-center gap-2.5 rounded-full bg-[#B9FA2D] py-2 pl-5 pr-2 text-xs sm:text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
+                {/* Right: Active Pin Callout + Action */}
+                <div className="lg:col-span-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeHotspot.id}
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.2, ease: ARCHITECTURAL_EASE }}
+                      className="space-y-1"
                     >
-                      <span>Customize Finishes</span>
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </span>
-                    </Link>
-                  </div>
+                      <div className="text-xs font-mono uppercase tracking-wider text-[#B9FA2D]">
+                        0{activePinIndex + 1} · {activeHotspot.label}
+                      </div>
+                      <div className="text-sm text-white/85 leading-relaxed">
+                        {activeHotspot.detail}
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+
+                  <Link
+                    href="/services/bespoke-design"
+                    className="group shrink-0 inline-flex items-center gap-2.5 rounded-full bg-[#B9FA2D] py-2.5 pl-5 pr-2.5 text-xs sm:text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03] self-start sm:self-center"
+                  >
+                    <span>Customize Finishes</span>
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </Link>
                 </div>
               </div>
             </div>
