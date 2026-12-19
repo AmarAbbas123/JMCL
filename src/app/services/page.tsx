@@ -7,8 +7,6 @@ import {
   Reveal,
   HeroBackdropMotion,
   HeroEntrance,
-  StaggerGrid,
-  StaggerItem,
   HoverLiftCard,
 } from "@/components/motion/MotionPrimitives";
 
@@ -172,82 +170,69 @@ export default function ServicesOverviewPage() {
         </div>
       </section>
 
-      {/* 2. Three Core Services — Full-Bleed Architectural Poster Cards */}
+      {/* 2. Three Core Services — Alternating 2-Column Architectural Showcase */}
       <section className="bg-[#F4F1EA] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <Reveal>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-12">
-              <div>
-                <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-2">
-                  Choose Your Service Path
-                </div>
-                <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
-                  Three Ways We{" "}
-                  <span
-                    style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
-                    className="italic font-semibold"
-                  >
-                    Deliver.
-                  </span>
-                </h2>
-              </div>
-              <Link
-                href="/homes"
-                className="text-sm font-semibold text-[#131820] hover:text-[#C24127] transition-colors"
-              >
-                See 1–3 Bed pricing →
-              </Link>
-            </div>
-          </Reveal>
-
-          <StaggerGrid className="grid gap-6 lg:grid-cols-3">
-            {CORE_SERVICES.map((service, idx) => {
-              const Icon = idx === 0 ? Ship : idx === 1 ? Hammer : Compass;
-              return (
-                <StaggerItem key={service.slug} className="flex">
-                  <HoverLiftCard className="w-full flex">
-                    <Link
-                      href={service.href}
-                      className="group relative flex flex-1 min-h-[480px] flex-col justify-between overflow-hidden rounded-[28px] border border-black/10 bg-[#0F1319] p-5 shadow-md transition-all hover:shadow-xl"
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-10">
+          {CORE_SERVICES.map((service, idx) => {
+            const Icon = idx === 0 ? Ship : idx === 1 ? Hammer : Compass;
+            return (
+              <Reveal key={service.slug} delay={idx * 0.06}>
+                <HoverLiftCard>
+                  <article className="group grid gap-8 lg:grid-cols-12 items-center rounded-[32px] border border-black/10 bg-white p-6 sm:p-8 lg:p-10 shadow-xs transition-shadow hover:shadow-lg">
+                    <div
+                      className={`lg:col-span-6 relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#EAE5DA] ${
+                        idx % 2 === 1 ? "lg:order-2" : ""
+                      }`}
                     >
                       <Image
                         src={service.image}
                         alt={service.title}
                         fill
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                        sizes="(max-width: 1024px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 1024px) 100vw, 50vw"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F14]/95 via-[#0F1319]/30 to-[#0B0F14]/45" />
-
-                      <div className="relative z-10 flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#0F1319]/75 px-3.5 py-1.5 text-[11px] font-mono font-semibold text-white backdrop-blur-md">
-                          <Icon className="h-3.5 w-3.5 text-[#B9FA2D]" />
-                          SERVICE {service.number}
-                        </span>
-                        <span className="rounded-full bg-[#B9FA2D] px-3 py-1 text-[11px] font-mono font-bold text-[#131820]">
-                          EXPLORE
-                        </span>
+                      <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#131820] px-4 py-1.5 text-xs font-mono font-semibold text-[#B9FA2D]">
+                        <Icon className="h-3.5 w-3.5" />
+                        SERVICE {service.number}
                       </div>
+                    </div>
 
-                      <div className="relative z-10 rounded-2xl border border-white/15 bg-[#0F1319]/82 p-5 backdrop-blur-md transition-all duration-300 group-hover:border-[#B9FA2D]/50">
-                        <div className="flex items-start justify-between gap-3">
-                          <h3 className="text-xl sm:text-2xl font-semibold text-white group-hover:text-[#B9FA2D] transition-colors leading-snug">
-                            {service.shortTitle}
-                          </h3>
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-all duration-300 group-hover:bg-[#B9FA2D] group-hover:text-[#131820] group-hover:rotate-12">
-                            <ArrowUpRight className="h-4 w-4" />
+                    <div className={`lg:col-span-6 space-y-5 ${idx % 2 === 1 ? "lg:order-1" : ""}`}>
+                      <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#131820]">
+                        {service.title}
+                      </h2>
+                      <p className="text-base leading-relaxed text-[#525866]">{service.summary}</p>
+                      <ul className="space-y-2.5 pt-2">
+                        {service.highlights.map((h) => (
+                          <li key={h} className="flex items-start gap-2.5 text-sm text-[#131820]">
+                            <CheckCircle2 className="h-5 w-5 shrink-0 text-[#131820] fill-[#B9FA2D]" />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="pt-3 flex flex-wrap gap-3">
+                        <Link
+                          href={service.href}
+                          className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#131820] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-white hover:bg-[#272D36] transition-colors"
+                        >
+                          <span>{service.ctaLabel}</span>
+                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#B9FA2D] text-[#131820] transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
+                            <ArrowUpRight className="h-3.5 w-3.5" />
                           </span>
-                        </div>
-                        <p className="mt-2.5 text-sm text-white/75 leading-relaxed line-clamp-3">
-                          {service.summary}
-                        </p>
+                        </Link>
+                        <Link
+                          href={`/contact?service=${service.slug}`}
+                          className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-[#F9F8F4] px-6 py-3 text-sm font-semibold text-[#131820] hover:bg-[#F4F1EA]"
+                        >
+                          Request Quote
+                        </Link>
                       </div>
-                    </Link>
-                  </HoverLiftCard>
-                </StaggerItem>
-              );
-            })}
-          </StaggerGrid>
+                    </div>
+                  </article>
+                </HoverLiftCard>
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 
