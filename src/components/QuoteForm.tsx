@@ -3,7 +3,15 @@
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, ArrowRight, RotateCcw } from "lucide-react";
+import {
+  CheckCircle2,
+  ArrowUpRight,
+  RotateCcw,
+  Ship,
+  Hammer,
+  Compass,
+  Wrench,
+} from "lucide-react";
 import { ARCHITECTURAL_EASE } from "@/components/motion/MotionPrimitives";
 
 const JAMAICA_PARISHES = [
@@ -22,6 +30,13 @@ const JAMAICA_PARISHES = [
   "St. Thomas",
   "Not yet decided / Diaspora inquiry",
 ];
+
+const ENQUIRY_OPTIONS = [
+  { id: "supply-to-port", label: "House Kit Supply to Port", Icon: Ship },
+  { id: "assemble-on-site", label: "House Kit + On-Site Assembly", Icon: Hammer },
+  { id: "bespoke-design", label: "Bespoke Design (Design / Build / Ship)", Icon: Compass },
+  { id: "general", label: "Maintenance / General Enquiry", Icon: Wrench },
+] as const;
 
 function QuoteFormInner() {
   const searchParams = useSearchParams();
@@ -54,36 +69,42 @@ function QuoteFormInner() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.35, ease: ARCHITECTURAL_EASE }}
-          className="rounded-[28px] border border-black/10 bg-[#131820] p-8 sm:p-10 text-white"
+          className="rounded-[32px] border border-black/10 bg-[#131820] p-8 sm:p-12 text-white shadow-xl"
         >
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#B9FA2D] text-[#131820] mb-6">
             <CheckCircle2 className="h-6 w-6" />
           </div>
-          <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight">
-            Project Brief Received — Thank You, {name || "Friend"}.
+          <h3 className="text-2xl sm:text-4xl font-semibold tracking-tight">
+            Project Brief Received — Thank You,{" "}
+            <span
+              style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+              className="italic font-semibold text-[#B9FA2D]"
+            >
+              {name || "Friend"}.
+            </span>
           </h3>
           <p className="mt-3 text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
             Our Jamaica & Port Logistics desk has prepared your inquiry summary below. A project advisor will follow up at{" "}
-            <span className="font-semibold text-white">{email}</span> within one business day with port shipping dates, foundation guidance, and itemized pricing.
+            <span className="font-semibold text-white">{email}</span> within 24 hours with port shipping dates, foundation guidance, and itemized pricing.
           </p>
 
           <div className="mt-8 grid gap-3 rounded-2xl border border-white/12 bg-white/5 p-5 text-sm sm:grid-cols-2">
             <div>
-              <span className="text-xs font-mono uppercase text-white/50">Service Requested</span>
+              <span className="text-[11px] font-mono uppercase text-white/50">Service Requested</span>
               <div className="mt-1 font-semibold capitalize">{enquiryType.replaceAll("-", " ")}</div>
             </div>
             <div>
-              <span className="text-xs font-mono uppercase text-white/50">Home Model</span>
+              <span className="text-[11px] font-mono uppercase text-white/50">Home Model</span>
               <div className="mt-1 font-semibold uppercase">
                 {model === "bespoke" ? "Bespoke Custom Plan" : model}
               </div>
             </div>
             <div>
-              <span className="text-xs font-mono uppercase text-white/50">Parish / Site</span>
+              <span className="text-[11px] font-mono uppercase text-white/50">Parish / Site</span>
               <div className="mt-1 font-semibold">{parish}</div>
             </div>
             <div>
-              <span className="text-xs font-mono uppercase text-white/50">Preferred Port</span>
+              <span className="text-[11px] font-mono uppercase text-white/50">Preferred Port</span>
               <div className="mt-1 font-semibold capitalize">{port.replace("-", " ")}</div>
             </div>
           </div>
@@ -91,7 +112,7 @@ function QuoteFormInner() {
           <button
             type="button"
             onClick={() => setSubmitted(false)}
-            className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10 cursor-pointer"
+            className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" />
             Submit Another Inquiry
@@ -105,13 +126,13 @@ function QuoteFormInner() {
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
           onSubmit={handleSubmit}
-          className="rounded-[28px] border border-black/10 bg-white p-6 sm:p-8 lg:p-10 shadow-sm space-y-6"
+          className="rounded-[32px] border border-black/10 bg-white p-6 sm:p-8 lg:p-10 shadow-sm space-y-7"
         >
-          <div>
-            <div className="text-xs font-mono uppercase tracking-widest text-[#C24127]">
-              Let’s Start Building
+          <div className="border-b border-black/8 pb-6">
+            <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127]">
+              Project Brief & Quote Request
             </div>
-            <h2 className="mt-1 text-2xl sm:text-3xl font-semibold tracking-tight text-[#131820]">
+            <h2 className="mt-1.5 text-2xl sm:text-4xl font-semibold tracking-tight text-[#131820]">
               Tell us about your{" "}
               <span
                 style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
@@ -122,49 +143,60 @@ function QuoteFormInner() {
             </h2>
           </div>
 
-          {/* Enquiry Type */}
+          {/* 01 · Enquiry Type */}
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2">
-              Enquiry Type
+            <label className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-3">
+              01 · Select Service Type
             </label>
-            <div className="grid gap-2.5 sm:grid-cols-2">
-              {[
-                { id: "supply-to-port", label: "House Kit Supply to Port" },
-                { id: "assemble-on-site", label: "House Kit + On-Site Assembly" },
-                { id: "bespoke-design", label: "Bespoke Design (Design/Build/Ship)" },
-                { id: "general", label: "Maintenance / General Enquiry" },
-              ].map((opt) => (
-                <motion.button
-                  key={opt.id}
-                  type="button"
-                  whileTap={{ scale: 0.985 }}
-                  onClick={() => {
-                    setEnquiryType(opt.id);
-                    if (opt.id === "bespoke-design") setModel("bespoke");
-                  }}
-                  className={`rounded-xl border px-4 py-3 text-left text-sm font-medium transition-colors cursor-pointer ${
-                    enquiryType === opt.id
-                      ? "border-[#131820] bg-[#131820] text-[#B9FA2D]"
-                      : "border-black/10 bg-[#F9F8F4] text-[#131820] hover:border-black/30"
-                  }`}
-                >
-                  {opt.label}
-                </motion.button>
-              ))}
+            <div className="grid gap-3 sm:grid-cols-2">
+              {ENQUIRY_OPTIONS.map(({ id, label, Icon }) => {
+                const active = enquiryType === id;
+                return (
+                  <motion.button
+                    key={id}
+                    type="button"
+                    whileTap={{ scale: 0.985 }}
+                    onClick={() => {
+                      setEnquiryType(id);
+                      if (id === "bespoke-design") setModel("bespoke");
+                    }}
+                    className={`relative z-10 flex items-center gap-3 rounded-2xl border px-4 py-3.5 text-left text-sm font-semibold transition-colors cursor-pointer ${
+                      active
+                        ? "border-[#131820] text-[#B9FA2D]"
+                        : "border-black/10 bg-[#F9F8F4] text-[#131820] hover:border-black/25"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="quote-enquiry-pill"
+                        transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                        className="absolute inset-0 -z-10 rounded-2xl bg-[#131820]"
+                      />
+                    )}
+                    <Icon
+                      className={`h-4 w-4 shrink-0 ${active ? "text-[#B9FA2D]" : "text-[#C24127]"}`}
+                    />
+                    <span>{label}</span>
+                  </motion.button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Model & Port */}
+          {/* 02 · Model & Port */}
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="model-select" className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2">
-                Home Configuration
+              <label
+                htmlFor="model-select"
+                className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2"
+              >
+                02 · Home Configuration
               </label>
               <select
                 id="model-select"
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
-                className="w-full rounded-xl border border-black/15 bg-[#F9F8F4] px-4 py-3 text-sm font-medium text-[#131820] focus:border-[#131820] focus:outline-none"
+                className="w-full rounded-2xl border border-black/12 bg-[#F9F8F4] px-4 py-3.5 text-sm font-medium text-[#131820] focus:border-[#131820] focus:bg-white focus:outline-none transition-colors"
               >
                 <option value="1-bed">1 Bed — Blue Mountain 520 ($38.5k Port Kit)</option>
                 <option value="2-bed">2 Bed — Ocho Rios 920 ($64.5k Port Kit)</option>
@@ -174,14 +206,17 @@ function QuoteFormInner() {
             </div>
 
             <div>
-              <label htmlFor="port-select" className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2">
-                Target Port in Jamaica
+              <label
+                htmlFor="port-select"
+                className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2"
+              >
+                03 · Target Port in Jamaica
               </label>
               <select
                 id="port-select"
                 value={port}
                 onChange={(e) => setPort(e.target.value)}
-                className="w-full rounded-xl border border-black/15 bg-[#F9F8F4] px-4 py-3 text-sm font-medium text-[#131820] focus:border-[#131820] focus:outline-none"
+                className="w-full rounded-2xl border border-black/12 bg-[#F9F8F4] px-4 py-3.5 text-sm font-medium text-[#131820] focus:border-[#131820] focus:bg-white focus:outline-none transition-colors"
               >
                 <option value="kingston">Kingston Freeport Terminal</option>
                 <option value="montego-bay">Port of Montego Bay</option>
@@ -190,17 +225,20 @@ function QuoteFormInner() {
             </div>
           </div>
 
-          {/* Parish & Land status */}
+          {/* 04 · Parish & Land status */}
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="parish-select" className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2">
-                Parish / Build Location
+              <label
+                htmlFor="parish-select"
+                className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2"
+              >
+                04 · Parish / Build Location
               </label>
               <select
                 id="parish-select"
                 value={parish}
                 onChange={(e) => setParish(e.target.value)}
-                className="w-full rounded-xl border border-black/15 bg-[#F9F8F4] px-4 py-3 text-sm font-medium text-[#131820] focus:border-[#131820] focus:outline-none"
+                className="w-full rounded-2xl border border-black/12 bg-[#F9F8F4] px-4 py-3.5 text-sm font-medium text-[#131820] focus:border-[#131820] focus:bg-white focus:outline-none transition-colors"
               >
                 {JAMAICA_PARISHES.map((p) => (
                   <option key={p} value={p}>
@@ -211,14 +249,17 @@ function QuoteFormInner() {
             </div>
 
             <div>
-              <label htmlFor="land-select" className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2">
-                Land Status
+              <label
+                htmlFor="land-select"
+                className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2"
+              >
+                05 · Land Status
               </label>
               <select
                 id="land-select"
                 value={landStatus}
                 onChange={(e) => setLandStatus(e.target.value)}
-                className="w-full rounded-xl border border-black/15 bg-[#F9F8F4] px-4 py-3 text-sm font-medium text-[#131820] focus:border-[#131820] focus:outline-none"
+                className="w-full rounded-2xl border border-black/12 bg-[#F9F8F4] px-4 py-3.5 text-sm font-medium text-[#131820] focus:border-[#131820] focus:bg-white focus:outline-none transition-colors"
               >
                 <option value="own-land">I already own land in Jamaica</option>
                 <option value="acquiring">In the process of acquiring land</option>
@@ -227,10 +268,13 @@ function QuoteFormInner() {
             </div>
           </div>
 
-          {/* Contact Fields */}
-          <div className="grid gap-4 sm:grid-cols-3">
+          {/* 06 · Contact Fields */}
+          <div className="grid gap-4 sm:grid-cols-3 pt-1">
             <div>
-              <label htmlFor="name-input" className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2">
+              <label
+                htmlFor="name-input"
+                className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2"
+              >
                 Full Name *
               </label>
               <input
@@ -240,11 +284,14 @@ function QuoteFormInner() {
                 placeholder="e.g. Andre Grant"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#131820] focus:border-[#131820] focus:outline-none"
+                className="w-full rounded-2xl border border-black/12 bg-[#F9F8F4] px-4 py-3.5 text-sm text-[#131820] focus:border-[#131820] focus:bg-white focus:outline-none transition-colors"
               />
             </div>
             <div>
-              <label htmlFor="email-input" className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2">
+              <label
+                htmlFor="email-input"
+                className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2"
+              >
                 Email Address *
               </label>
               <input
@@ -254,11 +301,14 @@ function QuoteFormInner() {
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#131820] focus:border-[#131820] focus:outline-none"
+                className="w-full rounded-2xl border border-black/12 bg-[#F9F8F4] px-4 py-3.5 text-sm text-[#131820] focus:border-[#131820] focus:bg-white focus:outline-none transition-colors"
               />
             </div>
             <div>
-              <label htmlFor="phone-input" className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2">
+              <label
+                htmlFor="phone-input"
+                className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2"
+              >
                 Phone / WhatsApp
               </label>
               <input
@@ -267,13 +317,16 @@ function QuoteFormInner() {
                 placeholder="+1 (876) ..."
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#131820] focus:border-[#131820] focus:outline-none"
+                className="w-full rounded-2xl border border-black/12 bg-[#F9F8F4] px-4 py-3.5 text-sm text-[#131820] focus:border-[#131820] focus:bg-white focus:outline-none transition-colors"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="notes-input" className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2">
+            <label
+              htmlFor="notes-input"
+              className="block text-xs font-mono uppercase tracking-wider text-[#525866] mb-2"
+            >
               Project Vision, Lot Details or Questions
             </label>
             <textarea
@@ -282,21 +335,27 @@ function QuoteFormInner() {
               placeholder="Tell us about your timeline, terrain (flat or sloped), solar/off-grid needs, or custom bedroom layout..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-xl border border-black/15 bg-white px-4 py-3 text-sm text-[#131820] focus:border-[#131820] focus:outline-none"
+              className="w-full rounded-2xl border border-black/12 bg-[#F9F8F4] px-4 py-3.5 text-sm text-[#131820] focus:border-[#131820] focus:bg-white focus:outline-none transition-colors"
             />
           </div>
 
-          <motion.button
-            type="submit"
-            whileHover={{ scale: 1.015 }}
-            whileTap={{ scale: 0.985 }}
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#131820] px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#272D36] cursor-pointer"
-          >
-            Request Consultation & Itemized Quote
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#B9FA2D] text-[#131820]">
-              <ArrowRight className="h-3.5 w-3.5" />
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <motion.button
+              type="submit"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.985 }}
+              className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-[#131820] py-3 pl-7 pr-3 text-sm font-semibold text-white transition-colors hover:bg-[#272D36] cursor-pointer"
+            >
+              <span>Request Consultation & Itemized Quote</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#B9FA2D] text-[#131820] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </motion.button>
+
+            <span className="text-xs font-mono text-[#525866]">
+              Response within 24 hours · No obligation
             </span>
-          </motion.button>
+          </div>
         </motion.form>
       )}
     </AnimatePresence>
@@ -307,7 +366,7 @@ export function QuoteForm() {
   return (
     <Suspense
       fallback={
-        <div className="rounded-[28px] border border-black/10 bg-white p-10 text-sm text-[#525866]">
+        <div className="rounded-[32px] border border-black/10 bg-white p-10 text-sm text-[#525866]">
           Loading project quote configurator…
         </div>
       }
