@@ -69,6 +69,7 @@ export interface TeamMember {
   role: string;
   location: string;
   bio: string;
+  image: string;
 }
 
 export const LEADERSHIP_TEAM: TeamMember[] = [
@@ -77,36 +78,42 @@ export const LEADERSHIP_TEAM: TeamMember[] = [
     role: "Founder & Managing Director",
     location: "Kingston, Jamaica",
     bio: "Leads land-to-key delivery strategy, connecting international factory precision with practical Jamaican homeownership.",
+    image: "/images/team-1.jpg",
   },
   {
     name: "Simone Reid, RIBA",
     role: "Lead Modular Architect",
     location: "Kingston & London",
     bio: "Specializes in passive tropical cooling, cross-ventilation breezeways, and adaptable 1-to-3 bedroom floor plans.",
+    image: "/images/team-2.jpg",
   },
   {
     name: "Marcus Bennett, PE",
     role: "Head of Structural Engineering",
     location: "Montego Bay, Jamaica",
     bio: "Oversees G550 cold-formed steel engineering, Category 5 wind-uplift certification, and hillside pier foundations.",
+    image: "/images/team-3.jpg",
   },
   {
     name: "Keisha Brown",
     role: "Port Logistics & Customs Lead",
     location: "Kingston Freeport",
     bio: "Coordinates container loading schedules, bills of lading, marine transit, and smooth port clearance across Jamaica.",
+    image: "/images/team-4.jpg",
   },
   {
     name: "Andre Thompson",
     role: "On-Site Erection Director",
     location: "Ocho Rios, St. Ann",
     bio: "Directs local crane, framing, and MEP finishing crews across all 14 parishes with strict lock-up timelines.",
+    image: "/images/team-5.jpg",
   },
   {
     name: "Nadia Chen",
     role: "Bespoke Interiors & Maintenance",
     location: "Mandeville, Jamaica",
     bio: "Curates coastal-durable cabinetry, solar-ready specifications, and annual preventative maintenance care.",
+    image: "/images/team-6.jpg",
   },
 ];
 
