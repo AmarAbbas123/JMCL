@@ -114,20 +114,20 @@ export default function HomePage() {
       <CaribbeanAdvantage />
 
       {/* 4. 1 Bed / 2 Bed / 3 Bed Home Kits */}
-      <section className="bg-[#131820] py-16 lg:py-24 text-white">
+      <section className="bg-white py-16 lg:py-24 text-[#131820]">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <Reveal>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-12">
               <div>
-                <div className="mb-2 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#B9FA2D]">
-                  <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
+                <div className="mb-2 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#C24127]">
+                  <span className="h-2 w-2 rounded-full bg-[#C24127]" />
                   Pre-Fabricated Kit Collection
                 </div>
-                <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight">
+                <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
                   1, 2 & 3 Bedroom{" "}
                   <span
                     style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
-                    className="italic font-semibold text-[#B9FA2D]"
+                    className="italic font-semibold text-[#131820]"
                   >
                     Homes.
                   </span>
@@ -135,7 +135,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/homes"
-                className="group inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white hover:text-[#131820] transition-colors self-start"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-black/15 bg-[#F9F8F4] px-5 py-2.5 text-sm font-semibold text-[#131820] hover:bg-[#131820] hover:text-white transition-colors self-start"
               >
                 <span>Compare All & Cost Estimator</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -149,7 +149,7 @@ export default function HomePage() {
                 <HoverLiftCard className="w-full flex">
                   <Link
                     href={`/homes/${model.slug}`}
-                    className="group relative flex flex-1 min-h-[460px] sm:min-h-[500px] flex-col justify-between overflow-hidden rounded-[28px] border border-white/15 bg-[#0F1319] p-5 transition-colors hover:border-[#B9FA2D]/70"
+                    className="group relative flex flex-1 min-h-[460px] sm:min-h-[500px] flex-col justify-between overflow-hidden rounded-[28px] border border-black/10 bg-[#0F1319] p-5 shadow-md transition-all hover:shadow-xl"
                   >
                     {/* Full-bleed Architectural Photo */}
                     <Image
