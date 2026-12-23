@@ -42,7 +42,7 @@ export const CORE_SERVICES: CoreService[] = [
       "Full electrical, plumbing, solar & finishing options",
       "Post-handover hurricane & coastal maintenance plans",
     ],
-    image: "/images/service-assembly.jpg",
+    image: "/images/framer-crane-sunset.jpg",
     ctaLabel: "Explore On-Site Assembly",
   },
   {
@@ -59,7 +59,7 @@ export const CORE_SERVICES: CoreService[] = [
       "Personalized cladding, roof, glazing & kitchen finishes",
       "Ideal for eco-resorts, duplexes & custom residences",
     ],
-    image: "/images/service-bespoke.jpg",
+    image: "/images/framer-blueprint-model.jpg",
     ctaLabel: "Start a Bespoke Design",
   },
 ];

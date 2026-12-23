@@ -63,8 +63,8 @@ export default function ServicesOverviewPage() {
         <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[460px] sm:min-h-[550px] flex flex-col justify-between">
           <HeroBackdropMotion>
             <Image
-              src="/images/completed-solar.jpg"
-              alt="Pre-fabricated modular home services in Jamaica"
+              src="/images/framer-factory-build.jpg"
+              alt="Precision factory manufacturing of pre-fabricated modular homes"
               fill
               priority
               className="object-cover object-center opacity-70"
@@ -290,8 +290,8 @@ export default function ServicesOverviewPage() {
             <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 items-center rounded-[24px] sm:rounded-[32px] border border-black/10 bg-[#F4F1EA] p-5 sm:p-10 lg:p-12">
               <div className="lg:col-span-6 relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE5DA]">
                 <Image
-                  src="/images/interior-living.jpg"
-                  alt="Maintained modern modular home interior in Jamaica"
+                  src="/images/modora-wide-interior.jpg"
+                  alt="Double-height modular kitchen and living interior maintained for coastal living"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"

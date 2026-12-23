@@ -70,8 +70,8 @@ const TABS: AdaptTab[] = [
     serifTitle: "Trade-Wind Flow.",
     description:
       "Vaulted insulated ceilings, waterproof architectural flooring, and wide veranda sliders create bright, breezy spaces for Jamaican living.",
-    image: "/images/interior-living.jpg",
-    alt: "Bright open-plan interior of a Jamaican pre-fabricated modular home",
+    image: "/images/framer-interior-movein.jpg",
+    alt: "Open-plan modular home living and dining interior with floor-to-ceiling glazing",
     hotspots: [
       {
         id: "ceiling",
@@ -104,8 +104,8 @@ const TABS: AdaptTab[] = [
     serifTitle: "Direct to Jamaica.",
     description:
       "Every beam, truss, and insulated panel is CNC-labeled at the factory and loaded into 40ft containers for Kingston or Montego Bay.",
-    image: "/images/service-port.jpg",
-    alt: "Containerized pre-fabricated steel home kits staged at Caribbean port",
+    image: "/images/framer-trailers-yard.jpg",
+    alt: "Pre-fabricated modular home units staged for transport and port shipping",
     hotspots: [
       {
         id: "containers",

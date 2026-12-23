@@ -23,8 +23,8 @@ const STEPS = [
     title: "Choose Kit or Bespoke Brief",
     summary:
       "Pick a 1, 2, or 3-bedroom kit—or share your Jamaican survey plan for a custom layout.",
-    image: "/images/service-bespoke.jpg",
-    alt: "Architectural scale model and floor plans for pre-fabricated home",
+    image: "/images/framer-blueprint-model.jpg",
+    alt: "Architectural blueprint, modular scale model and finish swatches",
     badge: "Design & Planning",
     highlights: [
       "1–3 Bed or Custom Plan",
@@ -39,8 +39,8 @@ const STEPS = [
     title: "Precision Factory Production",
     summary:
       "Your galvanized G550 steel frame, insulated panels, and glazing are CNC-punched and barcoded.",
-    image: "/images/model-2bed.jpg",
-    alt: "Precision manufactured modular home components",
+    image: "/images/framer-factory-build.jpg",
+    alt: "Modular home precision framing inside controlled fabrication facility",
     badge: "Factory QA",
     highlights: [
       "160+ mph Cat-5 Engineered",
@@ -71,8 +71,8 @@ const STEPS = [
     title: "On-Site Assembly & Care",
     summary:
       "Your builder or our islandwide erection crew bolts, finishes, and maintains your home long-term.",
-    image: "/images/service-assembly.jpg",
-    alt: "Construction crew assembling galvanized steel home frame on site in Jamaica",
+    image: "/images/framer-crane-foundation.jpg",
+    alt: "Crane hoisting finished pre-fabricated home module onto cured foundation",
     badge: "Islandwide Build",
     highlights: [
       "All 14 Parishes Covered",

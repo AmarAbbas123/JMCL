@@ -55,8 +55,8 @@ const SLIDES: HeroSlide[] = [
     ctaHref: "/services/supply-to-port",
     secondaryLabel: "Compare 1–3 Bed",
     secondaryHref: "/homes",
-    image: "/images/service-port.jpg",
-    alt: "Containerized pre-fabricated home kits staged at Jamaican port",
+    image: "/images/framer-trailers-yard.jpg",
+    alt: "Modular pre-fabricated units staged on transport trailers for Jamaica port shipping",
     pillLabel: "02 · Port Kits",
   },
   {
@@ -72,8 +72,8 @@ const SLIDES: HeroSlide[] = [
     ctaHref: "/services/assemble-on-site",
     secondaryLabel: "Book Site Check",
     secondaryHref: "/contact?service=assemble-on-site",
-    image: "/images/service-assembly.jpg",
-    alt: "Crew assembling galvanized steel pre-fabricated home frame in Jamaica",
+    image: "/images/framer-crane-sunset.jpg",
+    alt: "Crane setting modular pre-fabricated home module onto prepared foundation at sunset",
     pillLabel: "03 · Assembly",
   },
   {
@@ -89,8 +89,8 @@ const SLIDES: HeroSlide[] = [
     ctaHref: "/services/bespoke-design",
     secondaryLabel: "Meet Our Team",
     secondaryHref: "/about",
-    image: "/images/completed-solar.jpg",
-    alt: "Completed contemporary Jamaican modular home with solar panels and timber veranda",
+    image: "/images/modora-coastal-glass.jpg",
+    alt: "Custom oceanfront glass and timber modular residence overlooking coastal water",
     pillLabel: "04 · Bespoke",
   },
 ];

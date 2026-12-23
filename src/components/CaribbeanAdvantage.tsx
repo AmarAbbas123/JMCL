@@ -26,8 +26,8 @@ const ADVANTAGES = [
     metric: "7–22 DAYS LOCK-UP",
     summary:
       "CNC-punched wall cassettes and roof trusses bolt cleanly onto cured concrete piers or slabs without concrete waste or weather delays.",
-    image: "/images/service-assembly.jpg",
-    alt: "Rapid on-site steel frame assembly in Jamaica",
+    image: "/images/framer-crane-foundation.jpg",
+    alt: "Crane placing modular pre-fabricated structure onto cured foundation",
     Icon: Clock,
   },
   {
@@ -48,8 +48,8 @@ const ADVANTAGES = [
     metric: "ALL 14 PARISHES",
     summary:
       "Our local technical teams support you beyond handover with optional annual coastal seal, roof fastener, and solar battery inspections.",
-    image: "/images/interior-living.jpg",
-    alt: "Bright open-plan interior of a finished pre-fabricated Jamaican home",
+    image: "/images/modora-wide-interior.jpg",
+    alt: "Bright double-height modular kitchen and living room surrounded by greenery",
     Icon: Wrench,
   },
 ] as const;

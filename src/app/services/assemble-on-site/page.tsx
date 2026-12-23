@@ -56,8 +56,8 @@ export default function AssembleOnSitePage() {
         <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[460px] sm:min-h-[550px] flex flex-col justify-between">
           <HeroBackdropMotion>
             <Image
-              src="/images/service-assembly.jpg"
-              alt="Crew assembling a galvanized steel pre-fabricated home kit in Jamaica"
+              src="/images/framer-crane-sunset.jpg"
+              alt="Crane lowering pre-fabricated home module onto prepared foundation at golden hour"
               fill
               priority
               className="object-cover object-center opacity-70"

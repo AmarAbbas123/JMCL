@@ -25,8 +25,8 @@ export default function HomesPage() {
         <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[450px] sm:min-h-[520px] flex flex-col justify-between">
           <HeroBackdropMotion>
             <Image
-              src="/images/model-2bed.jpg"
-              alt="1, 2 and 3 bedroom pre-fabricated modular homes in Jamaica"
+              src="/images/modora-tropical-villa.jpg"
+              alt="Tropical Caribbean pre-fabricated home kit surrounded by palms"
               fill
               priority
               className="object-cover object-center opacity-75"

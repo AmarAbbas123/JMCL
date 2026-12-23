@@ -219,7 +219,7 @@ export const HOME_MODELS: HomeModel[] = [
       "Full U-shaped modern kitchen with breakfast island",
     ],
     image: "/images/model-2bed.jpg",
-    interiorImage: "/images/interior-living.jpg",
+    interiorImage: "/images/framer-interior-movein.jpg",
     rooms: [
       {
         id: "great-room",
@@ -357,7 +357,7 @@ export const HOME_MODELS: HomeModel[] = [
       "Dedicated dining, lounge & outdoor entertaining zone",
     ],
     image: "/images/model-3bed.jpg",
-    interiorImage: "/images/completed-solar.jpg",
+    interiorImage: "/images/modora-wide-interior.jpg",
     rooms: [
       {
         id: "pavilion-living",

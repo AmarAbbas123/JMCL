@@ -24,8 +24,8 @@ export default function ContactPage() {
         <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[400px] sm:min-h-[480px] flex flex-col justify-between">
           <HeroBackdropMotion>
             <Image
-              src="/images/hero.jpg"
-              alt="Jamaica Low Cost Homes coastal modular architecture"
+              src="/images/modora-coastal-glass.jpg"
+              alt="Modern oceanfront modular glass pavilion perched over Caribbean water"
               fill
               priority
               className="object-cover object-center opacity-70"

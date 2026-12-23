@@ -52,8 +52,8 @@ export default function BespokeDesignPage() {
         <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[460px] sm:min-h-[550px] flex flex-col justify-between">
           <HeroBackdropMotion>
             <Image
-              src="/images/service-bespoke.jpg"
-              alt="Bespoke architectural plans, scale model, steel profile and timber swatches"
+              src="/images/framer-blueprint-model.jpg"
+              alt="Bespoke architectural floor plan blueprint, 3D modular scale model and finish swatches"
               fill
               priority
               className="object-cover object-center opacity-70"
@@ -278,8 +278,8 @@ export default function BespokeDesignPage() {
           <Reveal delay={0.1} className="lg:col-span-6">
             <div className="relative aspect-[4/3] sm:aspect-[16/11] overflow-hidden rounded-[24px] sm:rounded-[32px] border border-black/10 bg-[#131820] shadow-xl">
               <Image
-                src="/images/hero.jpg"
-                alt="Custom hillside modular home overlooking the Jamaican sea"
+                src="/images/modora-tropical-villa.jpg"
+                alt="Custom two-story tropical pre-fabricated residence surrounded by palms"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
