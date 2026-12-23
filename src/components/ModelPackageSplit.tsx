@@ -75,14 +75,14 @@ export function ModelPackageSplit({ model }: { model: HomeModel }) {
 
       {/* Right Column: Sleek Interactive Package Switcher */}
       <div className="lg:col-span-6">
-        <div className="flex h-full flex-col justify-between rounded-[32px] bg-[#131820] p-7 sm:p-10 text-white shadow-xl">
+        <div className="flex h-full flex-col justify-between rounded-[24px] sm:rounded-[32px] bg-[#131820] p-5 sm:p-10 text-white shadow-xl">
           <div>
             {/* Pill Toggle */}
-            <div className="inline-flex w-full rounded-full border border-white/15 bg-white/5 p-1.5 mb-8">
+            <div className="inline-flex w-full rounded-full border border-white/15 bg-white/5 p-1 sm:p-1.5 mb-6 sm:mb-8">
               <button
                 type="button"
                 onClick={() => setTier("port")}
-                className={`relative z-10 flex flex-1 items-center justify-center gap-2 rounded-full py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                className={`relative z-10 flex flex-1 items-center justify-center gap-1.5 sm:gap-2 rounded-full px-2 py-2 sm:py-2.5 text-[11px] sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   isPort ? "text-[#131820]" : "text-white/75 hover:text-white"
                 }`}
               >
@@ -93,14 +93,14 @@ export function ModelPackageSplit({ model }: { model: HomeModel }) {
                     className="absolute inset-0 -z-10 rounded-full bg-[#B9FA2D]"
                   />
                 )}
-                <Ship className="h-4 w-4" />
+                <Ship className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                 Supply to Port
               </button>
 
               <button
                 type="button"
                 onClick={() => setTier("turnkey")}
-                className={`relative z-10 flex flex-1 items-center justify-center gap-2 rounded-full py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                className={`relative z-10 flex flex-1 items-center justify-center gap-1.5 sm:gap-2 rounded-full px-2 py-2 sm:py-2.5 text-[11px] sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   !isPort ? "text-[#131820]" : "text-white/75 hover:text-white"
                 }`}
               >
@@ -111,7 +111,7 @@ export function ModelPackageSplit({ model }: { model: HomeModel }) {
                     className="absolute inset-0 -z-10 rounded-full bg-[#B9FA2D]"
                   />
                 )}
-                <Hammer className="h-4 w-4" />
+                <Hammer className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                 Supply + On-Site Build
               </button>
             </div>
@@ -130,10 +130,10 @@ export function ModelPackageSplit({ model }: { model: HomeModel }) {
                     {isPort ? "Option A · Port Delivery Only" : "Option B · Turnkey Assembly"}
                   </div>
                   <div className="mt-2 flex items-baseline gap-2">
-                    <span className="text-4xl sm:text-5xl font-mono font-semibold text-white">
+                    <span className="text-3xl sm:text-5xl font-mono font-semibold text-white">
                       ${price.toLocaleString()}
                     </span>
-                    <span className="text-sm font-mono text-white/60">USD ESTIMATE</span>
+                    <span className="text-xs sm:text-sm font-mono text-white/60">USD ESTIMATE</span>
                   </div>
                 </div>
 
@@ -149,13 +149,13 @@ export function ModelPackageSplit({ model }: { model: HomeModel }) {
             </AnimatePresence>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-white/12 flex flex-wrap items-center justify-between gap-4">
+          <div className="mt-6 sm:mt-8 pt-6 border-t border-white/12 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-4">
             <Link
               href={serviceHref}
-              className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-[#B9FA2D] py-3 pl-6 pr-3 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
+              className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-3 rounded-full bg-[#B9FA2D] py-3 pl-6 pr-3 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
             >
               <span>{isPort ? "Reserve Port Kit" : "Book Turnkey Build"}</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <ArrowUpRight className="h-4 w-4" />
               </span>
             </Link>

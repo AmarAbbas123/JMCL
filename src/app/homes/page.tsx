@@ -21,8 +21,8 @@ export default function HomesPage() {
   return (
     <div className="bg-white">
       {/* 1. Cinematic Full-Bleed Hero matching Home & Model Pages */}
-      <section className="mx-auto max-w-[1440px] px-4 pt-3 pb-12 sm:px-8 lg:px-12 lg:pt-5">
-        <div className="relative overflow-hidden rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[480px] sm:min-h-[520px] flex flex-col justify-between">
+      <section className="mx-auto max-w-[1440px] px-3 pt-2 pb-10 sm:px-8 sm:pt-3 sm:pb-12 lg:px-12 lg:pt-5">
+        <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[450px] sm:min-h-[520px] flex flex-col justify-between">
           <HeroBackdropMotion>
             <Image
               src="/images/model-2bed.jpg"
@@ -37,7 +37,7 @@ export default function HomesPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F14]/95 via-transparent to-[#0B0F14]/40 pointer-events-none" />
 
           {/* Top Bar */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-6 pt-7 sm:px-12 sm:pt-9 lg:px-14">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 sm:gap-4 px-5 pt-5 sm:px-12 sm:pt-9 lg:px-14">
             <HeroEntrance delay={0.05}>
               <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.16em] text-[#B9FA2D]">
                 <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
@@ -56,17 +56,17 @@ export default function HomesPage() {
           </div>
 
           {/* Asymmetric Hero Content */}
-          <div className="relative z-10 px-6 pb-8 pt-10 sm:px-12 sm:pb-10 lg:px-14 lg:pb-12 space-y-8">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="relative z-10 px-5 pb-6 pt-8 sm:px-12 sm:pb-10 sm:pt-10 lg:px-14 lg:pb-12 space-y-6 sm:space-y-8">
+            <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <HeroEntrance delay={0.12}>
                   <h1 className="text-white leading-[0.98] tracking-tight">
-                    <span className="block text-4xl sm:text-6xl lg:text-[62px] font-bold uppercase tracking-[-0.02em]">
+                    <span className="block text-[30px] sm:text-5xl lg:text-[62px] font-bold uppercase tracking-[-0.02em]">
                       1, 2 & 3 BEDROOM
                     </span>
                     <span
                       style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
-                      className="mt-1 block text-4xl sm:text-6xl lg:text-[62px] font-semibold italic text-[#B9FA2D]"
+                      className="mt-1 block text-[30px] sm:text-5xl lg:text-[62px] font-semibold italic text-[#B9FA2D]"
                     >
                       Built for Jamaica.
                     </span>
@@ -82,22 +82,22 @@ export default function HomesPage() {
                 </HeroEntrance>
 
                 <HeroEntrance delay={0.26}>
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                     <a
                       href="#estimator"
-                      className="group inline-flex items-center gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
+                      className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-5 sm:pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
                     >
                       <span>Configure Package</span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </a>
                     <Link
                       href="/services/bespoke-design"
-                      className="group inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
+                      className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-white py-2.5 pl-5 sm:pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
                     >
                       <span>Bespoke Design</span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </Link>
@@ -135,12 +135,12 @@ export default function HomesPage() {
       </section>
 
       {/* 2. Detailed Model Showcase Cards */}
-      <section className="py-12 lg:py-20">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-10">
+      <section className="py-10 sm:py-12 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 space-y-6 sm:space-y-10">
           {HOME_MODELS.map((model, idx) => (
             <Reveal key={model.slug} delay={idx * 0.06}>
               <HoverLiftCard>
-                <article className="group grid gap-8 lg:grid-cols-12 items-center rounded-[32px] border border-black/10 bg-[#F9F8F4] p-6 sm:p-8 lg:p-10 transition-shadow hover:shadow-lg">
+                <article className="group grid gap-5 sm:gap-8 lg:grid-cols-12 items-center rounded-[24px] sm:rounded-[32px] border border-black/10 bg-[#F9F8F4] p-4 sm:p-8 lg:p-10 transition-shadow hover:shadow-lg">
                   <div
                     className={`lg:col-span-6 relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#EAE5DA] ${
                       idx % 2 === 1 ? "lg:order-2" : ""
@@ -205,8 +205,8 @@ export default function HomesPage() {
                       ))}
                     </ul>
 
-                    <div className="flex flex-wrap items-center justify-between gap-4 border-t border-black/8 pt-5">
-                      <div className="flex gap-6">
+                    <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-between gap-4 border-t border-black/8 pt-5">
+                      <div className="flex items-center justify-between sm:justify-start gap-4 sm:gap-6">
                         <div>
                           <div className="text-[11px] font-mono uppercase text-[#525866]">
                             Supply to Port
@@ -227,10 +227,10 @@ export default function HomesPage() {
 
                       <Link
                         href={`/homes/${model.slug}`}
-                        className="group/btn inline-flex items-center gap-2.5 rounded-full bg-[#131820] py-2.5 pl-5 pr-2.5 text-sm font-semibold text-white hover:bg-[#272D36] transition-colors"
+                        className="group/btn inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-2.5 rounded-full bg-[#131820] py-2.5 pl-5 pr-2.5 text-sm font-semibold text-white hover:bg-[#272D36] transition-colors"
                       >
                         <span>Inspect Floor Plan</span>
-                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#B9FA2D] text-[#131820] transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#B9FA2D] text-[#131820] transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5">
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </span>
                       </Link>
@@ -244,8 +244,8 @@ export default function HomesPage() {
       </section>
 
       {/* 3. Light Architectural Budget & Delivery Configurator */}
-      <section id="estimator" className="pb-20 lg:pb-28">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <section id="estimator" className="pb-14 sm:pb-20 lg:pb-28">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <Reveal>
             <KitEstimator />
           </Reveal>

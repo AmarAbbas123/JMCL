@@ -25,7 +25,7 @@ export function SpecMatrix({ categories }: { categories: SpecCategory[] }) {
   const ActiveIcon = CATEGORY_ICONS[activeIndex % CATEGORY_ICONS.length];
 
   return (
-    <div className="rounded-[32px] border border-black/10 bg-white p-5 sm:p-8 lg:p-10 text-[#131820] shadow-sm">
+    <div className="rounded-[24px] sm:rounded-[32px] border border-black/10 bg-white p-4 sm:p-8 lg:p-10 text-[#131820] shadow-sm">
       <div className="grid gap-6 lg:grid-cols-12 items-stretch">
         {/* Left Sidebar: Light Architectural Category Rail */}
         <div className="lg:col-span-4 flex flex-col justify-between gap-4">
@@ -88,7 +88,7 @@ export function SpecMatrix({ categories }: { categories: SpecCategory[] }) {
         </div>
 
         {/* Right Architectural Light Spec Ledger */}
-        <div className="lg:col-span-8 flex flex-col justify-between rounded-3xl border border-black/8 bg-[#F9F8F4] p-6 sm:p-8">
+        <div className="lg:col-span-8 flex flex-col justify-between rounded-2xl sm:rounded-3xl border border-black/8 bg-[#F9F8F4] p-4 sm:p-8">
           {current && (
             <AnimatePresence mode="wait">
               <motion.div
@@ -134,7 +134,7 @@ export function SpecMatrix({ categories }: { categories: SpecCategory[] }) {
                             {item.label}
                           </span>
                         </div>
-                        <div className="pl-8 sm:pl-0 sm:w-7/12 text-sm text-[#525866] leading-relaxed">
+                        <div className="pl-7 sm:pl-0 sm:w-7/12 text-xs sm:text-sm text-[#525866] leading-relaxed">
                           {item.detail}
                         </div>
                       </motion.div>
@@ -159,7 +159,7 @@ export function FaqAccordion({ faqs }: { faqs: { q: string; a: string }[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-black/10 rounded-[28px] border border-black/10 bg-[#F9F8F4] px-6 sm:px-8">
+    <div className="divide-y divide-black/10 rounded-[24px] sm:rounded-[28px] border border-black/10 bg-[#F9F8F4] px-4 sm:px-8">
       {faqs.map((faq, idx) => {
         const isOpen = openIndex === idx;
         return (
@@ -198,7 +198,7 @@ export function FaqAccordion({ faqs }: { faqs: { q: string; a: string }[] }) {
                   transition={{ duration: 0.26, ease: ARCHITECTURAL_EASE }}
                   className="overflow-hidden"
                 >
-                  <p className="mt-3 pl-8 pr-8 text-sm sm:text-base leading-relaxed text-[#525866]">
+                  <p className="mt-3 pl-0 sm:pl-8 pr-2 sm:pr-8 text-sm sm:text-base leading-relaxed text-[#525866]">
                     {faq.a}
                   </p>
                 </motion.div>

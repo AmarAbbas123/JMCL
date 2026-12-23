@@ -30,7 +30,7 @@ export function KitEstimator() {
   const quoteHref = `/contact?service=${serviceParam}&model=${model.slug}&port=${port}`;
 
   return (
-    <div className="rounded-[32px] lg:rounded-[40px] border border-black/10 bg-[#F4F1EA] p-6 sm:p-10 lg:p-12 text-[#131820]">
+    <div className="rounded-[24px] sm:rounded-[32px] lg:rounded-[40px] border border-black/10 bg-[#F4F1EA] p-4 sm:p-10 lg:p-12 text-[#131820]">
       {/* Header */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between border-b border-black/10 pb-8 mb-8">
         <div>
@@ -55,9 +55,9 @@ export function KitEstimator() {
 
       <div className="grid gap-8 lg:grid-cols-12 items-stretch">
         {/* Left: Light White Interactive Controls */}
-        <div className="lg:col-span-7 space-y-6">
+        <div className="lg:col-span-7 space-y-4 sm:space-y-6">
           {/* 1. Bedroom Kit */}
-          <div className="rounded-3xl border border-black/8 bg-white p-5 sm:p-6">
+          <div className="rounded-2xl sm:rounded-3xl border border-black/8 bg-white p-4 sm:p-6">
             <div className="text-xs font-mono uppercase tracking-wider text-[#525866] mb-3.5">
               01 · Select Home Model
             </div>
@@ -70,7 +70,7 @@ export function KitEstimator() {
                     type="button"
                     whileTap={{ scale: 0.985 }}
                     onClick={() => setSelectedSlug(m.slug)}
-                    className={`relative z-10 rounded-2xl border p-4 text-left transition-colors cursor-pointer ${
+                    className={`relative z-10 rounded-2xl border p-3.5 sm:p-4 text-left transition-colors cursor-pointer ${
                       active
                         ? "border-[#131820] text-white"
                         : "border-black/10 bg-[#F9F8F4] text-[#131820] hover:border-black/25"
@@ -101,7 +101,7 @@ export function KitEstimator() {
           </div>
 
           {/* 2. Delivery Scope */}
-          <div className="rounded-3xl border border-black/8 bg-white p-5 sm:p-6">
+          <div className="rounded-2xl sm:rounded-3xl border border-black/8 bg-white p-4 sm:p-6">
             <div className="text-xs font-mono uppercase tracking-wider text-[#525866] mb-3.5">
               02 · Service Scope
             </div>
@@ -170,7 +170,7 @@ export function KitEstimator() {
 
           {/* 3. Port & Solar Add-On */}
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-3xl border border-black/8 bg-white p-5">
+            <div className="rounded-2xl sm:rounded-3xl border border-black/8 bg-white p-4 sm:p-5">
               <div className="text-xs font-mono uppercase tracking-wider text-[#525866] mb-3">
                 03 · Arrival Port
               </div>
@@ -178,7 +178,7 @@ export function KitEstimator() {
                 <button
                   type="button"
                   onClick={() => setPort("kingston")}
-                  className={`flex-1 rounded-full py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`flex-1 rounded-full px-2 py-2 text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                     port === "kingston" ? "bg-[#131820] text-[#B9FA2D]" : "text-[#525866]"
                   }`}
                 >
@@ -187,7 +187,7 @@ export function KitEstimator() {
                 <button
                   type="button"
                   onClick={() => setPort("montego-bay")}
-                  className={`flex-1 rounded-full py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`flex-1 rounded-full px-2 py-2 text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                     port === "montego-bay" ? "bg-[#131820] text-[#B9FA2D]" : "text-[#525866]"
                   }`}
                 >
@@ -196,7 +196,7 @@ export function KitEstimator() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-black/8 bg-white p-5">
+            <div className="rounded-2xl sm:rounded-3xl border border-black/8 bg-white p-4 sm:p-5">
               <div className="text-xs font-mono uppercase tracking-wider text-[#525866] mb-3">
                 04 · Off-Grid Resilience
               </div>
@@ -255,7 +255,7 @@ export function KitEstimator() {
           </div>
 
           {/* Summary Body */}
-          <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+          <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
             <div>
               <div className="text-xs font-mono uppercase tracking-widest text-[#525866]">
                 Estimated Package Total
@@ -269,7 +269,7 @@ export function KitEstimator() {
                   transition={{ duration: 0.22, ease: ARCHITECTURAL_EASE }}
                   className="mt-1.5 flex items-baseline gap-2"
                 >
-                  <span className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#131820] font-mono">
+                  <span className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820] font-mono">
                     ${totalUsd.toLocaleString()}
                   </span>
                   <span className="text-sm font-mono text-[#525866]">USD</span>
@@ -312,7 +312,7 @@ export function KitEstimator() {
             <div className="mt-6 space-y-3">
               <Link
                 href={quoteHref}
-                className="group flex w-full items-center justify-between rounded-full bg-[#131820] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.01]"
+                className="group flex w-full items-center justify-between gap-2 rounded-full bg-[#131820] py-2.5 pl-5 sm:pl-6 pr-2.5 text-xs sm:text-sm font-semibold text-white transition-transform hover:scale-[1.01]"
               >
                 <span>Lock In Formal Quote for This Setup</span>
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#B9FA2D] text-[#131820] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

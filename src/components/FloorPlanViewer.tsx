@@ -25,9 +25,9 @@ export function FloorPlanViewer({ model }: FloorPlanViewerProps) {
   const selectedRoom = model.rooms.find((r) => r.id === selectedRoomId) ?? model.rooms[0];
 
   return (
-    <div className="rounded-[32px] border border-black/10 bg-white p-6 sm:p-8 lg:p-10 shadow-sm">
+    <div className="rounded-[24px] sm:rounded-[32px] border border-black/10 bg-white p-4 sm:p-8 lg:p-10 shadow-sm">
       {/* Header Controls */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-black/8 pb-6 mb-8">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-black/8 pb-5 sm:pb-6 mb-6 sm:mb-8">
         <div>
           <div className="text-xs font-mono uppercase tracking-widest text-[#C24127]">
             Interactive Plan & Kit Breakdown
@@ -46,8 +46,8 @@ export function FloorPlanViewer({ model }: FloorPlanViewerProps) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex rounded-full border border-black/10 bg-[#F4F1EA] p-1">
+        <div className="w-full sm:w-auto">
+          <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-full border border-black/10 bg-[#F4F1EA] p-1">
             {VIEW_MODES.map(({ id, label, Icon }) => {
               const active = viewMode === id;
               return (
@@ -55,7 +55,7 @@ export function FloorPlanViewer({ model }: FloorPlanViewerProps) {
                   key={id}
                   type="button"
                   onClick={() => setViewMode(id)}
-                  className={`relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`relative z-10 inline-flex items-center justify-center gap-1 sm:gap-1.5 rounded-full px-2 py-2 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                     active ? "text-[#B9FA2D]" : "text-[#525866] hover:text-[#131820]"
                   }`}
                 >
@@ -87,9 +87,9 @@ export function FloorPlanViewer({ model }: FloorPlanViewerProps) {
             className="grid gap-8 lg:grid-cols-12 items-start"
           >
             <div className="lg:col-span-7">
-              <div className="relative overflow-hidden rounded-2xl border border-black/10 blueprint-grid p-4 sm:p-6">
+              <div className="relative overflow-hidden rounded-2xl border border-black/10 blueprint-grid p-3 sm:p-6">
                 {/* Zoom controls */}
-                <div className="mb-3 flex items-center justify-between text-xs font-mono text-[#525866]">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-mono text-[#525866]">
                   <span>SCHEMATIC PLAN · CLICK ANY ZONE TO INSPECT</span>
                   <div className="flex items-center gap-1.5">
                     <button
@@ -262,22 +262,22 @@ export function FloorPlanViewer({ model }: FloorPlanViewerProps) {
             transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
             className="space-y-6"
           >
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#F4F1EA] p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 rounded-2xl bg-[#F4F1EA] p-4 sm:p-5">
               <div>
                 <div className="text-xs font-mono uppercase tracking-widest text-[#525866]">
                   Container Packing Allocation
                 </div>
-                <div className="text-lg font-semibold text-[#131820] mt-0.5">
+                <div className="text-base sm:text-lg font-semibold text-[#131820] mt-0.5">
                   {model.containerFit} · Delivered to Kingston or Montego Bay Port
                 </div>
               </div>
-              <span className="rounded-full bg-[#131820] px-4 py-1.5 text-xs font-mono text-[#B9FA2D]">
+              <span className="rounded-full bg-[#131820] px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-mono text-[#B9FA2D]">
                 CNC Labeled & Weather Sealed
               </span>
             </div>
 
             <div className="overflow-x-auto rounded-2xl border border-black/10">
-              <table className="w-full text-left text-sm">
+              <table className="w-full min-w-[540px] text-left text-xs sm:text-sm">
                 <thead className="bg-[#F9F8F4] text-xs font-mono uppercase tracking-wider text-[#525866] border-b border-black/8">
                   <tr>
                     <th className="px-5 py-3.5">Kit Component</th>

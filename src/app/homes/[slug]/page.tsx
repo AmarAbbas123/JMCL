@@ -44,8 +44,8 @@ export default async function HomeModelDetailPage({
   return (
     <div className="bg-white">
       {/* 1. Cinematic Full-Bleed Architectural Hero */}
-      <section className="mx-auto max-w-[1440px] px-4 pt-3 pb-12 sm:px-8 lg:px-12 lg:pt-5">
-        <div className="relative overflow-hidden rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[540px] sm:min-h-[600px] flex flex-col justify-between">
+      <section className="mx-auto max-w-[1440px] px-3 pt-2 pb-10 sm:px-8 sm:pt-3 sm:pb-12 lg:px-12 lg:pt-5">
+        <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[480px] sm:min-h-[600px] flex flex-col justify-between">
           <HeroBackdropMotion>
             <Image
               src={model.image}
@@ -60,7 +60,7 @@ export default async function HomeModelDetailPage({
           <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F14]/95 via-transparent to-[#0B0F14]/45 pointer-events-none" />
 
           {/* Top Bar: Back Link + 1/2/3 Bed Quick Switcher */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-6 pt-7 sm:px-12 sm:pt-9 lg:px-14">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 sm:gap-4 px-5 pt-5 sm:px-12 sm:pt-9 lg:px-14">
             <Link
               href="/homes"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0F1319]/60 px-4 py-1.5 text-xs font-mono uppercase tracking-wider text-white/90 backdrop-blur-md hover:bg-white hover:text-[#131820] transition-colors"
@@ -90,8 +90,8 @@ export default async function HomeModelDetailPage({
           </div>
 
           {/* Main Asymmetric Hero Content */}
-          <div className="relative z-10 px-6 pb-8 pt-12 sm:px-12 sm:pb-10 lg:px-14 lg:pb-12 space-y-8">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="relative z-10 px-5 pb-6 pt-8 sm:px-12 sm:pb-10 sm:pt-12 lg:px-14 lg:pb-12 space-y-6 sm:space-y-8">
+            <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <HeroEntrance delay={0.05}>
                   <div className="mb-3 inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.16em] text-[#B9FA2D]">
@@ -102,12 +102,12 @@ export default async function HomeModelDetailPage({
 
                 <HeroEntrance delay={0.12}>
                   <h1 className="text-white leading-[0.98] tracking-tight">
-                    <span className="block text-4xl sm:text-6xl lg:text-[64px] font-bold uppercase tracking-[-0.02em]">
+                    <span className="block text-[30px] sm:text-5xl lg:text-[64px] font-bold uppercase tracking-[-0.02em]">
                       {model.name.replace(/\s+\d+$/, "")}
                     </span>
                     <span
                       style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
-                      className="mt-1 block text-4xl sm:text-6xl lg:text-[64px] font-semibold italic text-[#B9FA2D]"
+                      className="mt-1 block text-[30px] sm:text-5xl lg:text-[64px] font-semibold italic text-[#B9FA2D]"
                     >
                       {model.areaSqFt.toLocaleString()} Sq Ft · {model.bedrooms} Bed.
                     </span>
@@ -123,23 +123,23 @@ export default async function HomeModelDetailPage({
                 </HeroEntrance>
 
                 <HeroEntrance delay={0.26}>
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                     <Link
                       href={`/contact?service=supply-to-port&model=${model.slug}`}
-                      className="group inline-flex items-center gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
+                      className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-5 sm:pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
                     >
                       <span>Port Kit (${model.supplyPortPriceUsd.toLocaleString()})</span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </Link>
 
                     <Link
                       href={`/contact?service=assemble-on-site&model=${model.slug}`}
-                      className="group inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
+                      className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-white py-2.5 pl-5 sm:pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
                     >
                       <span>Turnkey (${model.assembledTurnkeyPriceUsd.toLocaleString()})</span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </Link>
@@ -150,12 +150,12 @@ export default async function HomeModelDetailPage({
 
             {/* Sleek Horizontal Frosted Quick-Spec Bar */}
             <HeroEntrance delay={0.32}>
-              <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 rounded-2xl border border-white/15 bg-[#0F1319]/75 p-4 sm:p-5 backdrop-blur-md">
+              <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 rounded-2xl border border-white/15 bg-[#0F1319]/75 p-3.5 sm:p-5 backdrop-blur-md">
                 <div>
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Bed / Bath
                   </dt>
-                  <dd className="mt-1 text-base font-semibold text-white">
+                  <dd className="mt-1 text-sm sm:text-base font-semibold text-white">
                     {model.bedrooms} Bed / {model.bathrooms} Bath
                   </dd>
                 </div>
@@ -163,7 +163,7 @@ export default async function HomeModelDetailPage({
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Living Area
                   </dt>
-                  <dd className="mt-1 text-base font-semibold text-white">
+                  <dd className="mt-1 text-sm sm:text-base font-semibold text-white">
                     {model.areaSqFt.toLocaleString()} sq ft
                   </dd>
                 </div>
@@ -171,7 +171,7 @@ export default async function HomeModelDetailPage({
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Veranda Deck
                   </dt>
-                  <dd className="mt-1 text-base font-semibold text-white">
+                  <dd className="mt-1 text-sm sm:text-base font-semibold text-white">
                     +{model.verandaSqFt} sq ft
                   </dd>
                 </div>
@@ -179,19 +179,19 @@ export default async function HomeModelDetailPage({
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Footprint
                   </dt>
-                  <dd className="mt-1 text-sm font-semibold text-white">{model.footprint}</dd>
+                  <dd className="mt-1 text-xs sm:text-sm font-semibold text-white">{model.footprint}</dd>
                 </div>
                 <div>
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Shipping Fit
                   </dt>
-                  <dd className="mt-1 text-sm font-semibold text-white">{model.containerFit}</dd>
+                  <dd className="mt-1 text-xs sm:text-sm font-semibold text-white">{model.containerFit}</dd>
                 </div>
                 <div>
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     On-Site Lock-Up
                   </dt>
-                  <dd className="mt-1 text-sm font-mono font-semibold text-[#B9FA2D]">
+                  <dd className="mt-1 text-xs sm:text-sm font-mono font-semibold text-[#B9FA2D]">
                     {model.assemblyDays}
                   </dd>
                 </div>
@@ -202,8 +202,8 @@ export default async function HomeModelDetailPage({
       </section>
 
       {/* 2. Interactive Floor Plan & Measurement Viewer (Kept cleanly per user feedback) */}
-      <section className="bg-[#F4F1EA] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <section className="bg-[#F4F1EA] py-12 sm:py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <Reveal>
             <FloorPlanViewer model={model} />
           </Reveal>
@@ -211,8 +211,8 @@ export default async function HomeModelDetailPage({
       </section>
 
       {/* 3. Architecture & Interactive Supply vs Turnkey Package Split */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <Reveal>
             <ModelPackageSplit model={model} />
           </Reveal>
@@ -220,8 +220,8 @@ export default async function HomeModelDetailPage({
       </section>
 
       {/* 4. Everything Your Kit Comes With */}
-      <section className="bg-[#F4F1EA] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-8">
+      <section className="bg-[#F4F1EA] py-12 sm:py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 space-y-6 sm:space-y-8">
           <Reveal>
             <div className="max-w-2xl">
               <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-2">
@@ -246,8 +246,8 @@ export default async function HomeModelDetailPage({
       </section>
 
       {/* 5. FAQs */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <div className="grid gap-10 lg:grid-cols-12 items-start">
             <Reveal className="lg:col-span-4">
               <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-2">
@@ -278,8 +278,8 @@ export default async function HomeModelDetailPage({
       </section>
 
       {/* 6. Related Models — Full-Bleed Poster Cards on #F4F1EA */}
-      <section className="bg-[#F4F1EA] py-16 lg:py-24 text-[#131820]">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <section className="bg-[#F4F1EA] py-12 sm:py-16 lg:py-24 text-[#131820]">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <Reveal>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-10">
               <div>
@@ -311,7 +311,7 @@ export default async function HomeModelDetailPage({
                 <HoverLiftCard className="w-full flex">
                   <Link
                     href={`/homes/${rel.slug}`}
-                    className="group relative flex flex-1 min-h-[380px] flex-col justify-between overflow-hidden rounded-[28px] border border-black/10 bg-[#0F1319] p-5 shadow-md transition-all hover:border-[#131820]/40 hover:shadow-xl"
+                    className="group relative flex flex-1 min-h-[320px] sm:min-h-[380px] flex-col justify-between overflow-hidden rounded-[24px] sm:rounded-[28px] border border-black/10 bg-[#0F1319] p-4 sm:p-5 shadow-md transition-all hover:border-[#131820]/40 hover:shadow-xl"
                   >
                     <Image
                       src={rel.image}
