@@ -60,9 +60,9 @@ export function CaribbeanAdvantage() {
   const ActiveIcon = current.Icon;
 
   return (
-    <section className="py-16 lg:py-24 bg-[#F4F1EA]">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-10 lg:grid-cols-12 items-stretch">
+    <section className="py-12 sm:py-16 lg:py-24 bg-[#F4F1EA]">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+        <div className="grid gap-8 lg:gap-10 lg:grid-cols-12 items-stretch">
           {/* Left Column: Editorial Headline + Interactive 4-Row Selector */}
           <Reveal className="lg:col-span-6 flex flex-col justify-between">
             <div>
@@ -132,7 +132,7 @@ export function CaribbeanAdvantage() {
                             transition={{ duration: 0.28, ease: ARCHITECTURAL_EASE }}
                             className="overflow-hidden"
                           >
-                            <p className="mt-3 pl-[52px] pr-4 text-sm sm:text-[15px] leading-relaxed text-[#525866]">
+                            <p className="mt-3 pl-0 sm:pl-[52px] pr-1 sm:pr-4 text-sm sm:text-[15px] leading-relaxed text-[#525866]">
                               {item.summary}
                             </p>
                           </motion.div>
@@ -165,7 +165,7 @@ export function CaribbeanAdvantage() {
 
           {/* Right Column: Dramatic Full-Height Visual Card with Floating Spec Badge */}
           <Reveal delay={0.1} className="lg:col-span-6">
-            <div className="relative h-full min-h-[380px] sm:min-h-[460px] lg:min-h-[540px] overflow-hidden rounded-[32px] bg-[#131820] shadow-lg">
+            <div className="relative h-full min-h-[300px] sm:min-h-[440px] lg:min-h-[540px] overflow-hidden rounded-[24px] sm:rounded-[32px] bg-[#131820] shadow-lg">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id}
@@ -187,7 +187,7 @@ export function CaribbeanAdvantage() {
               </AnimatePresence>
 
               {/* Floating Frosted Spec Card */}
-              <div className="absolute bottom-5 left-5 right-5 z-10">
+              <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 z-10">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`badge-${current.id}`}
@@ -195,7 +195,7 @@ export function CaribbeanAdvantage() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
-                    className="flex items-center justify-between gap-4 rounded-2xl border border-white/15 bg-[#131820]/80 p-4 sm:p-5 text-white backdrop-blur-md"
+                    className="flex items-center justify-between gap-3 sm:gap-4 rounded-2xl border border-white/15 bg-[#131820]/85 p-3.5 sm:p-5 text-white backdrop-blur-md"
                   >
                     <div className="flex items-center gap-3.5">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#B9FA2D] text-[#131820]">

@@ -36,8 +36,8 @@ export default function HomePage() {
       <HeroSlider />
 
       {/* 2. Three Core Services */}
-      <section className="py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <section className="py-12 sm:py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <Reveal>
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between mb-12">
               <div className="max-w-2xl">
@@ -114,8 +114,8 @@ export default function HomePage() {
       <CaribbeanAdvantage />
 
       {/* 4. 1 Bed / 2 Bed / 3 Bed Home Kits */}
-      <section className="bg-white py-16 lg:py-24 text-[#131820]">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <section className="bg-white py-12 sm:py-16 lg:py-24 text-[#131820]">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <Reveal>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-12">
               <div>
@@ -149,7 +149,7 @@ export default function HomePage() {
                 <HoverLiftCard className="w-full flex">
                   <Link
                     href={`/homes/${model.slug}`}
-                    className="group relative flex flex-1 min-h-[460px] sm:min-h-[500px] flex-col justify-between overflow-hidden rounded-[28px] border border-black/10 bg-[#0F1319] p-5 shadow-md transition-all hover:shadow-xl"
+                    className="group relative flex flex-1 min-h-[390px] sm:min-h-[460px] lg:min-h-[500px] flex-col justify-between overflow-hidden rounded-[24px] sm:rounded-[28px] border border-black/10 bg-[#0F1319] p-4 sm:p-5 shadow-md transition-all hover:shadow-xl"
                   >
                     {/* Full-bleed Architectural Photo */}
                     <Image
@@ -172,23 +172,23 @@ export default function HomePage() {
                     </div>
 
                     {/* Bottom Frosted Architectural Dock */}
-                    <div className="relative z-10 rounded-2xl border border-white/15 bg-[#0F1319]/80 p-5 backdrop-blur-md transition-all duration-300 group-hover:border-[#B9FA2D]/50 group-hover:bg-[#0F1319]/90">
+                    <div className="relative z-10 rounded-2xl border border-white/15 bg-[#0F1319]/80 p-4 sm:p-5 backdrop-blur-md transition-all duration-300 group-hover:border-[#B9FA2D]/50 group-hover:bg-[#0F1319]/90">
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <div className="text-[11px] font-mono uppercase tracking-widest text-white/60">
                             {model.series}
                           </div>
-                          <h3 className="mt-1 text-2xl font-semibold tracking-tight text-white group-hover:text-[#B9FA2D] transition-colors">
+                          <h3 className="mt-1 text-xl sm:text-2xl font-semibold tracking-tight text-white group-hover:text-[#B9FA2D] transition-colors">
                             {model.name}
                           </h3>
                         </div>
 
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-all duration-300 group-hover:bg-[#B9FA2D] group-hover:text-[#131820] group-hover:rotate-12">
+                        <span className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-all duration-300 group-hover:bg-[#B9FA2D] group-hover:text-[#131820] group-hover:rotate-12">
                           <ArrowUpRight className="h-4 w-4" />
                         </span>
                       </div>
 
-                      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-white/12 pt-3.5 text-xs font-mono text-white/80">
+                      <div className="mt-3.5 sm:mt-4 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1 border-t border-white/12 pt-3 text-[11px] sm:text-xs font-mono text-white/80">
                         <span>{model.areaSqFt.toLocaleString()} SQ FT</span>
                         <span className="text-white/30">·</span>
                         <span>{model.bathrooms} BATH</span>
@@ -210,12 +210,12 @@ export default function HomePage() {
       <AdaptableShowcase />
 
       {/* 6. Interactive Animated 4-Step Process + Studio/Diaspora Feature Split */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-20">
+      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 space-y-14 sm:space-y-20">
           <ProcessTimeline />
 
           <Reveal>
-            <div className="grid gap-8 lg:grid-cols-12 items-center rounded-[36px] border border-black/10 bg-[#F4F1EA] p-6 sm:p-10 lg:p-12">
+            <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 items-center rounded-[28px] sm:rounded-[36px] border border-black/10 bg-[#F4F1EA] p-5 sm:p-10 lg:p-12">
               <div className="lg:col-span-6 relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE5DA]">
                 <Image
                   src="/images/leadership-studio.jpg"

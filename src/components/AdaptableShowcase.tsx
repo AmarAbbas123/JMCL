@@ -145,11 +145,11 @@ export function AdaptableShowcase() {
   }
 
   return (
-    <section className="bg-[#F4F1EA] py-14 lg:py-20">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+    <section className="bg-[#F4F1EA] py-12 sm:py-16 lg:py-20">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
         {/* Section Header + Mode Tabs */}
         <Reveal>
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-8">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-7 sm:mb-8">
             <div>
               <div className="mb-2 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#C24127]">
                 <span className="h-2 w-2 rounded-full bg-[#C24127]" />
@@ -169,7 +169,7 @@ export function AdaptableShowcase() {
             <div
               role="tablist"
               aria-label="Home design dimensions"
-              className="inline-flex flex-wrap gap-1 rounded-full border border-black/10 bg-white p-1.5 self-start shadow-xs"
+              className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto gap-1 rounded-full border border-black/10 bg-white p-1 sm:p-1.5 self-start shadow-xs"
             >
               {TABS.map((tab) => {
                 const isSelected = tab.id === activeId;
@@ -180,7 +180,7 @@ export function AdaptableShowcase() {
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => handleTabChange(tab.id)}
-                    className={`relative z-10 rounded-full px-4 py-2 text-xs font-mono font-semibold tracking-wider transition-colors cursor-pointer ${
+                    className={`relative z-10 rounded-full px-2 py-2 sm:px-4 text-[10px] sm:text-xs font-mono font-semibold tracking-wider text-center truncate transition-colors cursor-pointer ${
                       isSelected
                         ? "text-[#B9FA2D]"
                         : "text-[#525866] hover:text-[#131820]"
@@ -203,9 +203,9 @@ export function AdaptableShowcase() {
 
         {/* Clean Two-Zone Architectural Stage (Top Photo Canvas + Bottom Dock) */}
         <Reveal delay={0.08}>
-          <div className="overflow-hidden rounded-[28px] lg:rounded-[36px] border border-black/10 bg-[#0F1319] text-white shadow-xl">
+          <div className="overflow-hidden rounded-[24px] sm:rounded-[28px] lg:rounded-[36px] border border-black/10 bg-[#0F1319] text-white shadow-xl">
             {/* Upper Interactive Photo Canvas (Unobstructed) */}
-            <div className="relative h-[300px] sm:h-[380px] lg:h-[430px] w-full overflow-hidden">
+            <div className="relative h-[230px] sm:h-[360px] lg:h-[430px] w-full overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={active.id}
@@ -227,10 +227,11 @@ export function AdaptableShowcase() {
               </AnimatePresence>
 
               {/* Top-left Eyebrow Pill */}
-              <div className="relative z-10 p-5 sm:p-7">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0F1319]/75 px-3.5 py-1.5 text-[11px] font-mono uppercase tracking-widest text-[#B9FA2D] backdrop-blur-md">
+              <div className="relative z-10 p-4 sm:p-7">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0F1319]/75 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-[11px] font-mono uppercase tracking-widest text-[#B9FA2D] backdrop-blur-md">
                   <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
-                  {active.eyebrow} · Click pins to inspect
+                  <span className="hidden md:inline">{active.eyebrow} · Click pins to inspect</span>
+                  <span className="md:hidden">{active.eyebrow}</span>
                 </span>
               </div>
 
@@ -264,8 +265,8 @@ export function AdaptableShowcase() {
             </div>
 
             {/* Sleek Compact Architectural Control Dock Below Image */}
-            <div className="border-t border-white/10 bg-[#131820] px-6 py-6 sm:px-8 sm:py-7">
-              <div className="grid gap-6 lg:grid-cols-12 items-center">
+            <div className="border-t border-white/10 bg-[#131820] px-5 py-5 sm:px-8 sm:py-7">
+              <div className="grid gap-5 sm:gap-6 lg:grid-cols-12 items-center">
                 <div className="lg:col-span-5">
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -275,7 +276,7 @@ export function AdaptableShowcase() {
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.28, ease: ARCHITECTURAL_EASE }}
                     >
-                      <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-white leading-[1.1]">
+                      <h3 className="text-xl sm:text-3xl font-semibold tracking-tight text-white leading-[1.12]">
                         {active.sansTitle}{" "}
                         <span
                           style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
@@ -284,7 +285,7 @@ export function AdaptableShowcase() {
                           {active.serifTitle}
                         </span>
                       </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-white/70">
+                      <p className="mt-2 text-sm leading-relaxed text-white/70">
                         {active.description}
                       </p>
                     </motion.div>
@@ -292,34 +293,57 @@ export function AdaptableShowcase() {
                 </div>
 
                 {/* Right: Active Pin Callout + Action */}
-                <div className="lg:col-span-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeHotspot.id}
-                      initial={{ opacity: 0, y: 4 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.2, ease: ARCHITECTURAL_EASE }}
-                      className="space-y-1"
-                    >
-                      <div className="text-xs font-mono uppercase tracking-wider text-[#B9FA2D]">
-                        0{activePinIndex + 1} · {activeHotspot.label}
-                      </div>
-                      <div className="text-sm text-white/85 leading-relaxed">
-                        {activeHotspot.detail}
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
-
-                  <Link
-                    href="/services/bespoke-design"
-                    className="group shrink-0 inline-flex items-center gap-2.5 rounded-full bg-[#B9FA2D] py-2.5 pl-5 pr-2.5 text-xs sm:text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03] self-start sm:self-center"
-                  >
-                    <span>Customize Finishes</span>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                <div className="lg:col-span-7 flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
+                  {/* Mobile-only compact pin step dots (keeps desktop uncluttered) */}
+                  <div className="flex md:hidden items-center gap-2 pb-1">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-white/50 mr-1">
+                      Inspect:
                     </span>
-                  </Link>
+                    {active.hotspots.map((spot, idx) => (
+                      <button
+                        key={spot.id}
+                        type="button"
+                        onClick={() => setActivePinIndex(idx)}
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-mono font-semibold transition-colors cursor-pointer ${
+                          idx === activePinIndex
+                            ? "bg-[#B9FA2D] text-[#131820]"
+                            : "bg-white/10 text-white/70"
+                        }`}
+                      >
+                        0{idx + 1}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeHotspot.id}
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.2, ease: ARCHITECTURAL_EASE }}
+                        className="space-y-1"
+                      >
+                        <div className="text-xs font-mono uppercase tracking-wider text-[#B9FA2D]">
+                          0{activePinIndex + 1} · {activeHotspot.label}
+                        </div>
+                        <div className="text-sm text-white/85 leading-relaxed">
+                          {activeHotspot.detail}
+                        </div>
+                      </motion.div>
+                    </AnimatePresence>
+
+                    <Link
+                      href="/services/bespoke-design"
+                      className="group shrink-0 inline-flex items-center justify-between sm:justify-start gap-2.5 rounded-full bg-[#B9FA2D] py-2.5 pl-5 pr-2.5 text-xs sm:text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03] w-full sm:w-auto"
+                    >
+                      <span>Customize Finishes</span>
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>

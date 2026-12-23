@@ -6,10 +6,10 @@ import { Reveal } from "@/components/motion/MotionPrimitives";
 export function SiteFooter() {
   return (
     <footer className="bg-[#0F1319] text-white border-t border-white/10">
-      <div className="mx-auto max-w-[1440px] px-5 pt-14 pb-12 sm:px-8 lg:px-12 lg:pt-20">
+      <div className="mx-auto max-w-[1440px] px-4 pt-12 pb-10 sm:px-8 sm:pt-14 sm:pb-12 lg:px-12 lg:pt-20">
         {/* Architectural Visual CTA Showcase */}
         <Reveal>
-          <div className="group relative mb-16 overflow-hidden rounded-[32px] lg:rounded-[40px] border border-white/15 bg-[#131820]">
+          <div className="group relative mb-12 sm:mb-16 overflow-hidden rounded-[26px] sm:rounded-[32px] lg:rounded-[40px] border border-white/15 bg-[#131820]">
             <Image
               src="/images/completed-solar.jpg"
               alt="Modern Jamaican pre-fabricated modular home at dusk"
@@ -21,7 +21,7 @@ export function SiteFooter() {
             <div className="absolute inset-0 bg-gradient-to-r from-[#0F1319] via-[#0F1319]/85 to-[#0F1319]/45" />
             <div className="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#B9FA2D]/10 blur-3xl pointer-events-none" />
 
-            <div className="relative z-10 grid gap-8 p-8 sm:p-12 lg:grid-cols-12 lg:items-end lg:p-16">
+            <div className="relative z-10 grid gap-6 sm:gap-8 p-6 sm:p-12 lg:grid-cols-12 lg:items-end lg:p-16">
               <div className="lg:col-span-7 space-y-4">
                 <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.06] text-white">
                   Let’s Build Your Home{" "}

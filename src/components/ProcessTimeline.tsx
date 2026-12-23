@@ -131,10 +131,10 @@ export function ProcessTimeline() {
         <div
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="rounded-[36px] border border-black/10 bg-[#131820] p-5 sm:p-8 lg:p-10 text-white shadow-xl"
+          className="rounded-[24px] sm:rounded-[36px] border border-black/10 bg-[#131820] p-4 sm:p-8 lg:p-10 text-white shadow-xl"
         >
           {/* Step Selector Grid (clean, zero overlapping lines) */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
             {STEPS.map((item, idx) => {
               const isActive = idx === activeIdx;
               const isPassed = idx < activeIdx;
@@ -144,7 +144,7 @@ export function ProcessTimeline() {
                   key={item.step}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`relative z-10 flex flex-col items-start rounded-2xl border p-4 text-left transition-colors cursor-pointer ${
+                  className={`relative z-10 flex flex-col items-start rounded-2xl border p-3 sm:p-4 text-left transition-colors cursor-pointer ${
                     isActive
                       ? "border-[#B9FA2D] text-white"
                       : "border-white/10 bg-white/[0.03] text-white/75 hover:border-white/25 hover:bg-white/[0.06]"
@@ -159,7 +159,7 @@ export function ProcessTimeline() {
                   )}
                   <div className="flex w-full items-center justify-between">
                     <span
-                      className={`inline-flex h-8 w-8 items-center justify-center rounded-xl text-xs font-mono font-bold transition-colors ${
+                      className={`inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-xl text-xs font-mono font-bold transition-colors ${
                         isActive
                           ? "bg-[#B9FA2D] text-[#131820]"
                           : isPassed
@@ -175,10 +175,10 @@ export function ProcessTimeline() {
                       }`}
                     />
                   </div>
-                  <div className="mt-3 text-[10px] font-mono uppercase tracking-wider text-white/50">
+                  <div className="mt-2.5 sm:mt-3 text-[10px] font-mono uppercase tracking-wider text-white/50">
                     {item.phase}
                   </div>
-                  <div className="mt-0.5 text-sm font-semibold leading-snug">
+                  <div className="mt-0.5 text-xs sm:text-sm font-semibold leading-snug">
                     {item.title}
                   </div>
                 </button>
@@ -187,7 +187,7 @@ export function ProcessTimeline() {
           </div>
 
           {/* Dedicated Continuous Progress Line Below Tabs */}
-          <div className="my-6 h-1 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="my-5 sm:my-6 h-1 w-full overflow-hidden rounded-full bg-white/10">
             <motion.div
               className="h-full bg-gradient-to-r from-[#C24127] via-[#B9FA2D] to-[#B9FA2D]"
               animate={{ width: `${progressPct}%` }}
@@ -196,8 +196,8 @@ export function ProcessTimeline() {
           </div>
 
           {/* Balanced Two-Column Interactive Stage */}
-          <div className="grid gap-8 lg:grid-cols-12 items-stretch rounded-3xl border border-white/10 bg-[#18202B] p-5 sm:p-7">
-            <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto min-h-[260px] lg:min-h-[360px] overflow-hidden rounded-2xl bg-[#0F1319]">
+          <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 items-stretch rounded-2xl sm:rounded-3xl border border-white/10 bg-[#18202B] p-4 sm:p-7">
+            <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto min-h-[210px] sm:min-h-[280px] lg:min-h-[360px] overflow-hidden rounded-xl sm:rounded-2xl bg-[#0F1319]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.step}

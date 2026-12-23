@@ -23,7 +23,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-black/8 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3 sm:px-8 sm:py-3.5 lg:px-12">
         <Link
           href="/"
           className="flex items-center group shrink-0"
@@ -41,7 +41,7 @@ export function SiteHeader() {
               width={200}
               height={67}
               priority
-              className="h-10 sm:h-11 w-auto object-contain"
+              className="h-9 sm:h-11 w-auto object-contain"
             />
           </motion.div>
         </Link>

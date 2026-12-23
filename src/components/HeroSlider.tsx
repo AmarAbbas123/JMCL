@@ -124,11 +124,11 @@ export function HeroSlider() {
   }
 
   return (
-    <section className="mx-auto max-w-[1440px] px-4 pt-3 pb-12 sm:px-8 lg:px-12 lg:pt-5">
+    <section className="mx-auto max-w-[1440px] px-3 pt-2 pb-10 sm:px-8 sm:pt-3 sm:pb-12 lg:px-12 lg:pt-5">
       <div
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        className="relative overflow-hidden rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[580px] sm:min-h-[630px] lg:min-h-[680px] flex flex-col justify-between"
+        className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[520px] sm:min-h-[610px] lg:min-h-[680px] flex flex-col justify-between"
       >
         {/* Background Slides */}
         <AnimatePresence mode="sync">
@@ -159,7 +159,7 @@ export function HeroSlider() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F14]/95 via-transparent to-[#0B0F14]/35 pointer-events-none" />
 
         {/* Top Row: Eyebrow + Arrows */}
-        <div className="relative z-10 flex items-center justify-between px-6 pt-7 sm:px-12 sm:pt-10 lg:px-14">
+        <div className="relative z-10 flex items-center justify-between gap-3 px-5 pt-5 sm:px-12 sm:pt-10 lg:px-14">
           <AnimatePresence mode="wait">
             <motion.div
               key={`eye-${current.id}`}
@@ -167,14 +167,14 @@ export function HeroSlider() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.35, ease: ARCHITECTURAL_EASE }}
-              className="inline-flex items-center gap-2.5 text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-[#B9FA2D]"
+              className="inline-flex items-center gap-2 text-[10px] sm:text-xs font-mono uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#B9FA2D]"
             >
-              <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
-              {current.eyebrow}
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#B9FA2D] beacon-dot" />
+              <span className="truncate">{current.eyebrow}</span>
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={prevSlide}
@@ -195,7 +195,7 @@ export function HeroSlider() {
         </div>
 
         {/* Main Asymmetric Content Row (Left Mixed Sans+Italic Serif Headline | Right Stats+Copy+Buttons) */}
-        <div className="relative z-10 w-full px-6 pb-7 pt-10 sm:px-12 sm:pb-10 lg:px-14 lg:pb-12">
+        <div className="relative z-10 w-full px-5 pb-5 pt-8 sm:px-12 sm:pb-10 sm:pt-10 lg:px-14 lg:pb-12">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.id}
@@ -203,12 +203,12 @@ export function HeroSlider() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
-              className="grid gap-8 lg:grid-cols-12 lg:items-end"
+              className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end"
             >
               {/* Left Column: Bold Caps Sans + Italic Serif */}
               <div className="lg:col-span-7">
-                <h1 className="text-white leading-[0.98] tracking-tight">
-                  <span className="block text-4xl sm:text-6xl lg:text-[64px] xl:text-[72px] font-bold uppercase tracking-[-0.02em]">
+                <h1 className="text-white leading-[1.0] tracking-tight">
+                  <span className="block text-[30px] sm:text-5xl lg:text-[64px] xl:text-[72px] font-bold uppercase tracking-[-0.02em]">
                     {current.sansLines.map((line) => (
                       <span key={line} className="block">
                         {line}
@@ -217,7 +217,7 @@ export function HeroSlider() {
                   </span>
                   <span
                     style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
-                    className="mt-1 block text-4xl sm:text-6xl lg:text-[62px] xl:text-[70px] font-semibold italic leading-[1.02] text-white/95"
+                    className="mt-1 block text-[30px] sm:text-5xl lg:text-[62px] xl:text-[70px] font-semibold italic leading-[1.04] text-white/95"
                   >
                     {current.serifLines.map((line) => (
                       <span key={line} className="block">
@@ -229,27 +229,27 @@ export function HeroSlider() {
               </div>
 
               {/* Right Column: Avatars + Stat + Short Paragraph + Dual Lime/White Pills */}
-              <div className="lg:col-span-5 space-y-5 lg:pb-1">
-                <div className="flex items-center gap-4">
+              <div className="lg:col-span-5 space-y-4 sm:space-y-5 lg:pb-1">
+                <div className="flex items-center gap-3.5 sm:gap-4">
                   <div className="flex -space-x-2.5">
                     {CLIENT_BADGES.map((b) => (
                       <span
                         key={b.initials}
-                        className={`flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/80 ${b.bg} text-xs font-mono font-semibold text-white shadow-sm`}
+                        className={`flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border-2 border-white/80 ${b.bg} text-[11px] sm:text-xs font-mono font-semibold text-white shadow-sm`}
                       >
                         {b.initials}
                       </span>
                     ))}
-                    <span className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/80 bg-white/15 backdrop-blur-md text-white">
+                    <span className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border-2 border-white/80 bg-white/15 backdrop-blur-md text-white">
                       <Plus className="h-4 w-4" />
                     </span>
                   </div>
 
                   <div>
-                    <div className="text-xl sm:text-2xl font-semibold leading-none text-white">
+                    <div className="text-lg sm:text-2xl font-semibold leading-none text-white">
                       {current.statValue}
                     </div>
-                    <div className="mt-1 text-[10px] font-mono uppercase tracking-[0.14em] text-white/75">
+                    <div className="mt-1 text-[10px] font-mono uppercase tracking-[0.12em] sm:tracking-[0.14em] text-white/75">
                       {current.statLabel}
                     </div>
                   </div>
@@ -259,23 +259,23 @@ export function HeroSlider() {
                   {current.subtitle}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 pt-1">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
                   <Link
                     href={current.ctaHref}
-                    className="group inline-flex items-center gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
+                    className="group inline-flex items-center justify-between sm:justify-start gap-3 rounded-full bg-[#B9FA2D] py-2 pl-5 pr-2 sm:py-2.5 sm:pl-6 sm:pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
                   >
                     <span>{current.ctaLabel}</span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </Link>
 
                   <Link
                     href={current.secondaryHref}
-                    className="group inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
+                    className="group inline-flex items-center justify-between sm:justify-start gap-3 rounded-full bg-white py-2 pl-5 pr-2 sm:py-2.5 sm:pl-6 sm:pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
                   >
                     <span>{current.secondaryLabel}</span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </Link>
@@ -285,7 +285,7 @@ export function HeroSlider() {
           </AnimatePresence>
 
           {/* Bottom Slide Switcher Pills */}
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-2.5 border-t border-white/15 pt-4">
+          <div className="mt-6 sm:mt-8 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 border-t border-white/15 pt-4">
             {SLIDES.map((s, idx) => {
               const active = idx === index;
               return (
@@ -293,11 +293,11 @@ export function HeroSlider() {
                   key={s.id}
                   type="button"
                   onClick={() => setIndex(idx)}
-                  className={`relative overflow-hidden rounded-xl px-3.5 py-2 text-left transition-colors cursor-pointer ${
+                  className={`relative overflow-hidden rounded-xl px-3 py-2 text-left transition-colors cursor-pointer ${
                     active ? "bg-white/15 text-white" : "bg-white/5 text-white/60 hover:text-white"
                   }`}
                 >
-                  <div className="text-xs font-mono font-semibold">{s.pillLabel}</div>
+                  <div className="truncate text-[11px] sm:text-xs font-mono font-semibold">{s.pillLabel}</div>
                   {active && (
                     <motion.div
                       key={`bar-${current.id}-${paused ? "p" : "r"}`}
