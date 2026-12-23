@@ -52,8 +52,8 @@ export default function AssembleOnSitePage() {
   return (
     <div className="bg-white">
       {/* 1. Cinematic Full-Bleed Architectural Hero */}
-      <section className="mx-auto max-w-[1440px] px-4 pt-3 pb-12 sm:px-8 lg:px-12 lg:pt-5">
-        <div className="relative overflow-hidden rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[500px] sm:min-h-[550px] flex flex-col justify-between">
+      <section className="mx-auto max-w-[1440px] px-3 pt-2 pb-10 sm:px-8 sm:pt-3 sm:pb-12 lg:px-12 lg:pt-5">
+        <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[460px] sm:min-h-[550px] flex flex-col justify-between">
           <HeroBackdropMotion>
             <Image
               src="/images/service-assembly.jpg"
@@ -68,7 +68,7 @@ export default function AssembleOnSitePage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F14]/95 via-transparent to-[#0B0F14]/45 pointer-events-none" />
 
           {/* Top Service Switcher */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-6 pt-7 sm:px-12 sm:pt-9 lg:px-14">
+          <div className="relative z-10 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-3 sm:gap-4 px-5 pt-5 sm:px-12 sm:pt-9 lg:px-14">
             <HeroEntrance delay={0.05}>
               <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.16em] text-[#B9FA2D]">
                 <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
@@ -76,22 +76,22 @@ export default function AssembleOnSitePage() {
               </div>
             </HeroEntrance>
 
-            <div className="inline-flex rounded-full border border-white/20 bg-[#0F1319]/65 p-1 backdrop-blur-md">
+            <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-full border border-white/20 bg-[#0F1319]/65 p-1 backdrop-blur-md">
               <Link
                 href="/services/supply-to-port"
-                className="rounded-full px-3.5 py-1 text-xs font-mono font-semibold text-white/75 hover:text-white transition-colors"
+                className="rounded-full px-2 py-1.5 sm:px-3.5 sm:py-1 text-center text-[10px] sm:text-xs font-mono font-semibold text-white/75 hover:text-white transition-colors whitespace-nowrap"
               >
                 01 PORT KIT
               </Link>
               <Link
                 href="/services/assemble-on-site"
-                className="rounded-full bg-[#B9FA2D] px-3.5 py-1 text-xs font-mono font-semibold text-[#131820]"
+                className="rounded-full bg-[#B9FA2D] px-2 py-1.5 sm:px-3.5 sm:py-1 text-center text-[10px] sm:text-xs font-mono font-semibold text-[#131820] whitespace-nowrap"
               >
                 02 ASSEMBLY
               </Link>
               <Link
                 href="/services/bespoke-design"
-                className="rounded-full px-3.5 py-1 text-xs font-mono font-semibold text-white/75 hover:text-white transition-colors"
+                className="rounded-full px-2 py-1.5 sm:px-3.5 sm:py-1 text-center text-[10px] sm:text-xs font-mono font-semibold text-white/75 hover:text-white transition-colors whitespace-nowrap"
               >
                 03 BESPOKE
               </Link>
@@ -99,17 +99,17 @@ export default function AssembleOnSitePage() {
           </div>
 
           {/* Main Asymmetric Content */}
-          <div className="relative z-10 px-6 pb-8 pt-10 sm:px-12 sm:pb-10 lg:px-14 lg:pb-12 space-y-8">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="relative z-10 px-5 pb-6 pt-8 sm:px-12 sm:pb-10 sm:pt-10 lg:px-14 lg:pb-12 space-y-6 sm:space-y-8">
+            <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <HeroEntrance delay={0.12}>
                   <h1 className="text-white leading-[0.98] tracking-tight">
-                    <span className="block text-4xl sm:text-6xl lg:text-[60px] font-bold uppercase tracking-[-0.02em]">
+                    <span className="block text-[30px] sm:text-5xl lg:text-[60px] font-bold uppercase tracking-[-0.02em]">
                       ASSEMBLE KITS
                     </span>
                     <span
                       style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
-                      className="mt-1 block text-4xl sm:text-6xl lg:text-[60px] font-semibold italic text-[#B9FA2D]"
+                      className="mt-1 block text-[30px] sm:text-5xl lg:text-[60px] font-semibold italic text-[#B9FA2D]"
                     >
                       On Site in Jamaica.
                     </span>
@@ -125,22 +125,22 @@ export default function AssembleOnSitePage() {
                 </HeroEntrance>
 
                 <HeroEntrance delay={0.26}>
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                     <Link
                       href="/contact?service=assemble-on-site"
-                      className="group inline-flex items-center gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
+                      className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-5 sm:pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
                     >
                       <span>Book Site Assessment</span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </Link>
                     <Link
                       href="/homes"
-                      className="group inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
+                      className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-white py-2.5 pl-5 sm:pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
                     >
                       <span>View Turnkey Pricing</span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </Link>
@@ -151,30 +151,30 @@ export default function AssembleOnSitePage() {
 
             {/* Frosted Metrics Bar */}
             <HeroEntrance delay={0.32}>
-              <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4 rounded-2xl border border-white/15 bg-[#0F1319]/75 p-4 sm:p-5 backdrop-blur-md">
+              <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 rounded-2xl border border-white/15 bg-[#0F1319]/75 p-3.5 sm:p-5 backdrop-blur-md">
                 <div>
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Coverage
                   </dt>
-                  <dd className="mt-1 text-base font-semibold text-white">All 14 Parishes</dd>
+                  <dd className="mt-1 text-sm sm:text-base font-semibold text-white">All 14 Parishes</dd>
                 </div>
                 <div>
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Shell Lock-Up
                   </dt>
-                  <dd className="mt-1 text-base font-semibold text-white">7–22 Working Days</dd>
+                  <dd className="mt-1 text-sm sm:text-base font-semibold text-white">7–22 Working Days</dd>
                 </div>
                 <div>
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Build Options
                   </dt>
-                  <dd className="mt-1 text-base font-semibold text-white">Lock-Up or Full Turnkey</dd>
+                  <dd className="mt-1 text-sm sm:text-base font-semibold text-white">Lock-Up or Full Turnkey</dd>
                 </div>
                 <div>
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Aftercare
                   </dt>
-                  <dd className="mt-1 text-base font-mono font-semibold text-[#B9FA2D]">
+                  <dd className="mt-1 text-sm sm:text-base font-mono font-semibold text-[#B9FA2D]">
                     10-Year Frame Warranty
                   </dd>
                 </div>
@@ -185,10 +185,10 @@ export default function AssembleOnSitePage() {
       </section>
 
       {/* 2. Predictable Build Schedule */}
-      <section className="py-16 lg:py-24 bg-[#F4F1EA]">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <section className="py-12 sm:py-16 lg:py-24 bg-[#F4F1EA]">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <Reveal>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-12">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8 sm:mb-12">
               <div>
                 <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-2">
                   Predictable Build Schedule
@@ -214,7 +214,7 @@ export default function AssembleOnSitePage() {
             {ASSEMBLY_PHASES.map((item) => (
               <StaggerItem key={item.title} className="flex">
                 <HoverLiftCard className="w-full flex">
-                  <div className="flex flex-1 flex-col justify-between rounded-[28px] border border-black/8 bg-white p-7 shadow-xs transition-shadow hover:shadow-md">
+                  <div className="flex flex-1 flex-col justify-between rounded-[24px] sm:rounded-[28px] border border-black/8 bg-white p-5 sm:p-7 shadow-xs transition-shadow hover:shadow-md">
                     <div>
                       <div className="flex items-center justify-between mb-5">
                         <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#131820] text-xs font-mono font-bold text-[#B9FA2D]">
@@ -236,10 +236,10 @@ export default function AssembleOnSitePage() {
       </section>
 
       {/* 3. Two Assembly Packages (Clean Light & Dark Split on White Backdrop) */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <Reveal>
-            <div className="max-w-2xl mb-12">
+            <div className="max-w-2xl mb-8 sm:mb-12">
               <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-2">
                 Flexible Scope
               </div>
@@ -258,7 +258,7 @@ export default function AssembleOnSitePage() {
           <StaggerGrid className="grid gap-6 lg:grid-cols-2">
             <StaggerItem className="flex">
               <HoverLiftCard className="w-full flex">
-                <div className="flex flex-1 flex-col justify-between rounded-[32px] border border-black/10 bg-[#F4F1EA] p-8 sm:p-10">
+                <div className="flex flex-1 flex-col justify-between rounded-[24px] sm:rounded-[32px] border border-black/10 bg-[#F4F1EA] p-5 sm:p-10">
                   <div className="space-y-5">
                     <div className="text-xs font-mono uppercase tracking-widest text-[#C24127]">
                       Tier 01 · Structural Shell Erection
@@ -298,7 +298,7 @@ export default function AssembleOnSitePage() {
 
             <StaggerItem className="flex">
               <HoverLiftCard className="w-full flex">
-                <div className="flex flex-1 flex-col justify-between rounded-[32px] bg-[#131820] p-8 sm:p-10 text-white shadow-xl">
+                <div className="flex flex-1 flex-col justify-between rounded-[24px] sm:rounded-[32px] bg-[#131820] p-5 sm:p-10 text-white shadow-xl">
                   <div className="space-y-5">
                     <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#B9FA2D]">
                       <ShieldCheck className="h-4 w-4" />
@@ -325,13 +325,13 @@ export default function AssembleOnSitePage() {
                     </ul>
                   </div>
 
-                  <div className="mt-8 pt-6 border-t border-white/12">
+                  <div className="mt-6 sm:mt-8 pt-6 border-t border-white/12">
                     <Link
                       href="/contact?service=assemble-on-site"
-                      className="group inline-flex items-center gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
+                      className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-5 sm:pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
                     >
                       <span>Book Turnkey Consultation</span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </Link>

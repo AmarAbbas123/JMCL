@@ -23,8 +23,8 @@ export default function SupplyToPortPage() {
   return (
     <div className="bg-white">
       {/* 1. Cinematic Full-Bleed Architectural Hero */}
-      <section className="mx-auto max-w-[1440px] px-4 pt-3 pb-12 sm:px-8 lg:px-12 lg:pt-5">
-        <div className="relative overflow-hidden rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[500px] sm:min-h-[550px] flex flex-col justify-between">
+      <section className="mx-auto max-w-[1440px] px-3 pt-2 pb-10 sm:px-8 sm:pt-3 sm:pb-12 lg:px-12 lg:pt-5">
+        <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[460px] sm:min-h-[550px] flex flex-col justify-between">
           <HeroBackdropMotion>
             <Image
               src="/images/service-port.jpg"
@@ -39,7 +39,7 @@ export default function SupplyToPortPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F14]/95 via-transparent to-[#0B0F14]/45 pointer-events-none" />
 
           {/* Top Service Switcher */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-6 pt-7 sm:px-12 sm:pt-9 lg:px-14">
+          <div className="relative z-10 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-3 sm:gap-4 px-5 pt-5 sm:px-12 sm:pt-9 lg:px-14">
             <HeroEntrance delay={0.05}>
               <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.16em] text-[#B9FA2D]">
                 <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
@@ -47,22 +47,22 @@ export default function SupplyToPortPage() {
               </div>
             </HeroEntrance>
 
-            <div className="inline-flex rounded-full border border-white/20 bg-[#0F1319]/65 p-1 backdrop-blur-md">
+            <div className="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-full border border-white/20 bg-[#0F1319]/65 p-1 backdrop-blur-md">
               <Link
                 href="/services/supply-to-port"
-                className="rounded-full bg-[#B9FA2D] px-3.5 py-1 text-xs font-mono font-semibold text-[#131820]"
+                className="rounded-full bg-[#B9FA2D] px-2 py-1.5 sm:px-3.5 sm:py-1 text-center text-[10px] sm:text-xs font-mono font-semibold text-[#131820] whitespace-nowrap"
               >
                 01 PORT KIT
               </Link>
               <Link
                 href="/services/assemble-on-site"
-                className="rounded-full px-3.5 py-1 text-xs font-mono font-semibold text-white/75 hover:text-white transition-colors"
+                className="rounded-full px-2 py-1.5 sm:px-3.5 sm:py-1 text-center text-[10px] sm:text-xs font-mono font-semibold text-white/75 hover:text-white transition-colors whitespace-nowrap"
               >
                 02 ASSEMBLY
               </Link>
               <Link
                 href="/services/bespoke-design"
-                className="rounded-full px-3.5 py-1 text-xs font-mono font-semibold text-white/75 hover:text-white transition-colors"
+                className="rounded-full px-2 py-1.5 sm:px-3.5 sm:py-1 text-center text-[10px] sm:text-xs font-mono font-semibold text-white/75 hover:text-white transition-colors whitespace-nowrap"
               >
                 03 BESPOKE
               </Link>
@@ -70,17 +70,17 @@ export default function SupplyToPortPage() {
           </div>
 
           {/* Main Asymmetric Content */}
-          <div className="relative z-10 px-6 pb-8 pt-10 sm:px-12 sm:pb-10 lg:px-14 lg:pb-12 space-y-8">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="relative z-10 px-5 pb-6 pt-8 sm:px-12 sm:pb-10 sm:pt-10 lg:px-14 lg:pb-12 space-y-6 sm:space-y-8">
+            <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <HeroEntrance delay={0.12}>
                   <h1 className="text-white leading-[0.98] tracking-tight">
-                    <span className="block text-4xl sm:text-6xl lg:text-[60px] font-bold uppercase tracking-[-0.02em]">
+                    <span className="block text-[30px] sm:text-5xl lg:text-[60px] font-bold uppercase tracking-[-0.02em]">
                       PRE-FAB HOME KITS
                     </span>
                     <span
                       style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
-                      className="mt-1 block text-4xl sm:text-6xl lg:text-[60px] font-semibold italic text-[#B9FA2D]"
+                      className="mt-1 block text-[30px] sm:text-5xl lg:text-[60px] font-semibold italic text-[#B9FA2D]"
                     >
                       Shipped to Jamaica Port.
                     </span>
@@ -96,22 +96,22 @@ export default function SupplyToPortPage() {
                 </HeroEntrance>
 
                 <HeroEntrance delay={0.26}>
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                     <Link
                       href="/contact?service=supply-to-port"
-                      className="group inline-flex items-center gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
+                      className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-5 sm:pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
                     >
                       <span>Request Port Quote</span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </Link>
                     <a
                       href="#port-kits"
-                      className="group inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
+                      className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-white py-2.5 pl-5 sm:pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
                     >
                       <span>Compare 1–3 Bed Kits</span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </a>
@@ -122,12 +122,12 @@ export default function SupplyToPortPage() {
 
             {/* Frosted Metrics Bar */}
             <HeroEntrance delay={0.32}>
-              <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4 rounded-2xl border border-white/15 bg-[#0F1319]/75 p-4 sm:p-5 backdrop-blur-md">
+              <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 rounded-2xl border border-white/15 bg-[#0F1319]/75 p-3.5 sm:p-5 backdrop-blur-md">
                 <div>
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Arrival Ports
                   </dt>
-                  <dd className="mt-1 text-base font-semibold text-white">
+                  <dd className="mt-1 text-sm sm:text-base font-semibold text-white">
                     Kingston & Montego Bay
                   </dd>
                 </div>
@@ -135,19 +135,19 @@ export default function SupplyToPortPage() {
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Container Packing
                   </dt>
-                  <dd className="mt-1 text-base font-semibold text-white">1–2 × 40ft High-Cube</dd>
+                  <dd className="mt-1 text-sm sm:text-base font-semibold text-white">1–2 × 40ft High-Cube</dd>
                 </div>
                 <div>
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Transit Lead Time
                   </dt>
-                  <dd className="mt-1 text-base font-semibold text-white">7–9 Weeks Door-to-Port</dd>
+                  <dd className="mt-1 text-sm sm:text-base font-semibold text-white">7–9 Weeks Door-to-Port</dd>
                 </div>
                 <div>
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     CIF Kit Starting
                   </dt>
-                  <dd className="mt-1 text-base font-mono font-semibold text-[#B9FA2D]">
+                  <dd className="mt-1 text-sm sm:text-base font-mono font-semibold text-[#B9FA2D]">
                     From $38,500 USD
                   </dd>
                 </div>
@@ -158,10 +158,10 @@ export default function SupplyToPortPage() {
       </section>
 
       {/* 2. 1 Bed / 2 Bed / 3 Bed Architectural Poster Cards */}
-      <section id="port-kits" className="py-16 lg:py-24 bg-[#F4F1EA]">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <section id="port-kits" className="py-12 sm:py-16 lg:py-24 bg-[#F4F1EA]">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <Reveal>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-12">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8 sm:mb-12">
               <div>
                 <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-2">
                   Available Port Configurations
@@ -191,7 +191,7 @@ export default function SupplyToPortPage() {
                 <HoverLiftCard className="w-full flex">
                   <Link
                     href={`/homes/${model.slug}`}
-                    className="group relative flex flex-1 min-h-[450px] flex-col justify-between overflow-hidden rounded-[28px] border border-black/10 bg-[#0F1319] p-5 shadow-md transition-all hover:shadow-xl"
+                    className="group relative flex flex-1 min-h-[360px] sm:min-h-[450px] flex-col justify-between overflow-hidden rounded-[24px] sm:rounded-[28px] border border-black/10 bg-[#0F1319] p-4 sm:p-5 shadow-md transition-all hover:shadow-xl"
                   >
                     <Image
                       src={model.image}
@@ -202,22 +202,22 @@ export default function SupplyToPortPage() {
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F14]/95 via-[#0F1319]/25 to-[#0B0F14]/45" />
 
-                    <div className="relative z-10 flex items-center justify-between gap-2">
-                      <span className="rounded-full border border-white/20 bg-[#0F1319]/75 px-3.5 py-1.5 text-[11px] font-mono font-semibold text-white backdrop-blur-md">
+                    <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full border border-white/20 bg-[#0F1319]/75 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-[11px] font-mono font-semibold text-white backdrop-blur-md">
                         0{idx + 1} · {model.bedrooms} BEDROOM KIT
                       </span>
-                      <span className="rounded-full bg-[#B9FA2D] px-3.5 py-1.5 text-xs font-mono font-bold text-[#131820]">
+                      <span className="rounded-full bg-[#B9FA2D] px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-xs font-mono font-bold text-[#131820]">
                         ${model.supplyPortPriceUsd.toLocaleString()} CIF
                       </span>
                     </div>
 
-                    <div className="relative z-10 rounded-2xl border border-white/15 bg-[#0F1319]/82 p-5 backdrop-blur-md transition-all duration-300 group-hover:border-[#B9FA2D]/50">
+                    <div className="relative z-10 rounded-2xl border border-white/15 bg-[#0F1319]/82 p-4 sm:p-5 backdrop-blur-md transition-all duration-300 group-hover:border-[#B9FA2D]/50">
                       <div className="flex items-start justify-between gap-3">
                         <div>
                           <div className="text-[11px] font-mono uppercase tracking-widest text-white/65">
                             {model.containerFit}
                           </div>
-                          <h3 className="mt-1 text-2xl font-semibold text-white group-hover:text-[#B9FA2D] transition-colors">
+                          <h3 className="mt-1 text-xl sm:text-2xl font-semibold text-white group-hover:text-[#B9FA2D] transition-colors">
                             {model.name}
                           </h3>
                         </div>
@@ -243,8 +243,8 @@ export default function SupplyToPortPage() {
       </section>
 
       {/* 3. Port Logistics & Light Estimator */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-16">
+      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-16">
           <Reveal>
             <div className="grid gap-8 md:grid-cols-3 border-y border-black/10 py-10">
               <div className="space-y-3">

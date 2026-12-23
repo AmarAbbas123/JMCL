@@ -23,8 +23,8 @@ export default function AboutPage() {
   return (
     <div className="bg-white">
       {/* 1. Cinematic Full-Bleed Studio Hero */}
-      <section className="mx-auto max-w-[1440px] px-4 pt-3 pb-12 sm:px-8 lg:px-12 lg:pt-5">
-        <div className="relative overflow-hidden rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[500px] sm:min-h-[550px] flex flex-col justify-between">
+      <section className="mx-auto max-w-[1440px] px-3 pt-2 pb-10 sm:px-8 sm:pt-3 sm:pb-12 lg:px-12 lg:pt-5">
+        <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[460px] sm:min-h-[550px] flex flex-col justify-between">
           <HeroBackdropMotion>
             <Image
               src="/images/leadership-studio.jpg"
@@ -39,7 +39,7 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F14]/95 via-transparent to-[#0B0F14]/45 pointer-events-none" />
 
           {/* Top Bar */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-6 pt-7 sm:px-12 sm:pt-9 lg:px-14">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 sm:gap-4 px-5 pt-5 sm:px-12 sm:pt-9 lg:px-14">
             <HeroEntrance delay={0.05}>
               <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.16em] text-[#B9FA2D]">
                 <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
@@ -58,17 +58,17 @@ export default function AboutPage() {
           </div>
 
           {/* Asymmetric Hero Content */}
-          <div className="relative z-10 px-6 pb-8 pt-10 sm:px-12 sm:pb-10 lg:px-14 lg:pb-12 space-y-8">
-            <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="relative z-10 px-5 pb-6 pt-8 sm:px-12 sm:pb-10 sm:pt-10 lg:px-14 lg:pb-12 space-y-6 sm:space-y-8">
+            <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
                 <HeroEntrance delay={0.12}>
                   <h1 className="text-white leading-[0.98] tracking-tight">
-                    <span className="block text-4xl sm:text-6xl lg:text-[60px] font-bold uppercase tracking-[-0.02em]">
+                    <span className="block text-[30px] sm:text-5xl lg:text-[60px] font-bold uppercase tracking-[-0.02em]">
                       THE PEOPLE BEHIND
                     </span>
                     <span
                       style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
-                      className="mt-1 block text-4xl sm:text-6xl lg:text-[60px] font-semibold italic text-[#B9FA2D]"
+                      className="mt-1 block text-[30px] sm:text-5xl lg:text-[60px] font-semibold italic text-[#B9FA2D]"
                     >
                       Jamaica Low Cost Homes.
                     </span>
@@ -84,22 +84,22 @@ export default function AboutPage() {
                 </HeroEntrance>
 
                 <HeroEntrance delay={0.26}>
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                     <Link
                       href="/homes"
-                      className="group inline-flex items-center gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
+                      className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-[#B9FA2D] py-2.5 pl-5 sm:pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
                     >
                       <span>Explore Home Kits</span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </Link>
                     <Link
                       href="/contact"
-                      className="group inline-flex items-center gap-3 rounded-full bg-white py-2.5 pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
+                      className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-white py-2.5 pl-5 sm:pl-6 pr-2.5 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.02]"
                     >
                       <span>Speak With Us</span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#131820] text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </Link>
@@ -110,30 +110,30 @@ export default function AboutPage() {
 
             {/* Frosted Metrics Bar */}
             <HeroEntrance delay={0.32}>
-              <dl className="grid grid-cols-2 lg:grid-cols-4 gap-4 rounded-2xl border border-white/15 bg-[#0F1319]/75 p-4 sm:p-5 backdrop-blur-md">
+              <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 rounded-2xl border border-white/15 bg-[#0F1319]/75 p-3.5 sm:p-5 backdrop-blur-md">
                 <div>
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Port Hubs
                   </dt>
-                  <dd className="mt-1 text-base font-semibold text-white">Kingston & MoBay</dd>
+                  <dd className="mt-1 text-sm sm:text-base font-semibold text-white">Kingston & MoBay</dd>
                 </div>
                 <div>
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Build Coverage
                   </dt>
-                  <dd className="mt-1 text-base font-semibold text-white">All 14 Parishes</dd>
+                  <dd className="mt-1 text-sm sm:text-base font-semibold text-white">All 14 Parishes</dd>
                 </div>
                 <div>
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Engineering
                   </dt>
-                  <dd className="mt-1 text-base font-semibold text-white">160+ mph Cat-5 Steel</dd>
+                  <dd className="mt-1 text-sm sm:text-base font-semibold text-white">160+ mph Cat-5 Steel</dd>
                 </div>
                 <div>
                   <dt className="text-[10px] font-mono uppercase tracking-wider text-white/55">
                     Guarantee
                   </dt>
-                  <dd className="mt-1 text-base font-mono font-semibold text-[#B9FA2D]">
+                  <dd className="mt-1 text-xs sm:text-base font-mono font-semibold text-[#B9FA2D]">
                     10-Year Frame Warranty
                   </dd>
                 </div>
@@ -144,8 +144,8 @@ export default function AboutPage() {
       </section>
 
       {/* 2. Mission & Three Disciplines */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-14">
+      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-14">
           <div className="grid gap-10 lg:grid-cols-12 items-start">
             <Reveal className="lg:col-span-5">
               <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-2">
@@ -207,10 +207,10 @@ export default function AboutPage() {
       </section>
 
       {/* 3. Studio Portrait Leadership Gallery (Inspired by modu-template.framer.website/leadership) */}
-      <section id="leadership" className="bg-[#F4F1EA] py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+      <section id="leadership" className="bg-[#F4F1EA] py-12 sm:py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <Reveal>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-12">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8 sm:mb-12">
               <div className="max-w-2xl">
                 <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-2">
                   Leadership & Engineering
@@ -238,7 +238,7 @@ export default function AboutPage() {
             {LEADERSHIP_TEAM.map((member) => (
               <StaggerItem key={member.name} className="flex">
                 <HoverLiftCard className="w-full flex">
-                  <article className="group flex flex-1 flex-col overflow-hidden rounded-[28px] border border-black/8 bg-white shadow-xs transition-shadow hover:shadow-xl">
+                  <article className="group flex flex-1 flex-col overflow-hidden rounded-[24px] sm:rounded-[28px] border border-black/8 bg-white shadow-xs transition-shadow hover:shadow-xl">
                     {/* 3:4 Editorial Portrait */}
                     <div className="relative aspect-[4/4.5] overflow-hidden bg-[#131820]">
                       <Image
@@ -255,18 +255,18 @@ export default function AboutPage() {
                         {member.location}
                       </div>
 
-                      <div className="absolute bottom-4 left-5 right-5 z-10 text-white">
+                      <div className="absolute bottom-4 left-4 right-4 sm:left-5 sm:right-5 z-10 text-white">
                         <div className="text-[11px] font-mono uppercase tracking-widest text-[#B9FA2D]">
                           {member.role}
                         </div>
-                        <h3 className="mt-0.5 text-2xl font-semibold tracking-tight">
+                        <h3 className="mt-0.5 text-xl sm:text-2xl font-semibold tracking-tight">
                           {member.name}
                         </h3>
                       </div>
                     </div>
 
                     {/* Concise Bio Footer */}
-                    <div className="flex-1 p-6">
+                    <div className="flex-1 p-5 sm:p-6">
                       <p className="text-sm leading-relaxed text-[#525866]">{member.bio}</p>
                     </div>
                   </article>
@@ -278,8 +278,8 @@ export default function AboutPage() {
       </section>
 
       {/* 4. Interactive Homeowner & Diaspora Testimonials */}
-      <section className="py-16 lg:py-24 bg-white">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-10">
+      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 space-y-6 sm:space-y-10">
           <Reveal>
             <div className="max-w-2xl">
               <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-2">

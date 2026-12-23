@@ -69,7 +69,7 @@ function QuoteFormInner() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.35, ease: ARCHITECTURAL_EASE }}
-          className="rounded-[32px] border border-black/10 bg-[#131820] p-8 sm:p-12 text-white shadow-xl"
+          className="rounded-[24px] sm:rounded-[32px] border border-black/10 bg-[#131820] p-5 sm:p-10 lg:p-12 text-white shadow-xl"
         >
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#B9FA2D] text-[#131820] mb-6">
             <CheckCircle2 className="h-6 w-6" />
@@ -85,10 +85,10 @@ function QuoteFormInner() {
           </h3>
           <p className="mt-3 text-sm sm:text-base text-white/75 max-w-xl leading-relaxed">
             Our Jamaica & Port Logistics desk has prepared your inquiry summary below. A project advisor will follow up at{" "}
-            <span className="font-semibold text-white">{email}</span> within 24 hours with port shipping dates, foundation guidance, and itemized pricing.
+            <span className="font-semibold text-white break-all sm:break-normal">{email}</span> within 24 hours with port shipping dates, foundation guidance, and itemized pricing.
           </p>
 
-          <div className="mt-8 grid gap-3 rounded-2xl border border-white/12 bg-white/5 p-5 text-sm sm:grid-cols-2">
+          <div className="mt-6 sm:mt-8 grid gap-3 rounded-2xl border border-white/12 bg-white/5 p-4 sm:p-5 text-sm sm:grid-cols-2">
             <div>
               <span className="text-[11px] font-mono uppercase text-white/50">Service Requested</span>
               <div className="mt-1 font-semibold capitalize">{enquiryType.replaceAll("-", " ")}</div>
@@ -126,7 +126,7 @@ function QuoteFormInner() {
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
           onSubmit={handleSubmit}
-          className="rounded-[32px] border border-black/10 bg-white p-6 sm:p-8 lg:p-10 shadow-sm space-y-7"
+          className="rounded-[24px] sm:rounded-[32px] border border-black/10 bg-white p-5 sm:p-8 lg:p-10 shadow-sm space-y-6 sm:space-y-7"
         >
           <div className="border-b border-black/8 pb-6">
             <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127]">
@@ -339,15 +339,15 @@ function QuoteFormInner() {
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-3 sm:gap-4 pt-2">
             <motion.button
               type="submit"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.985 }}
-              className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-[#131820] py-3 pl-7 pr-3 text-sm font-semibold text-white transition-colors hover:bg-[#272D36] cursor-pointer"
+              className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-3 rounded-full bg-[#131820] py-2.5 sm:py-3 pl-5 sm:pl-7 pr-2.5 sm:pr-3 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-[#272D36] cursor-pointer"
             >
               <span>Request Consultation & Itemized Quote</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#B9FA2D] text-[#131820] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#B9FA2D] text-[#131820] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                 <ArrowUpRight className="h-4 w-4" />
               </span>
             </motion.button>
@@ -366,7 +366,7 @@ export function QuoteForm() {
   return (
     <Suspense
       fallback={
-        <div className="rounded-[32px] border border-black/10 bg-white p-10 text-sm text-[#525866]">
+        <div className="rounded-[24px] sm:rounded-[32px] border border-black/10 bg-white p-6 sm:p-10 text-sm text-[#525866]">
           Loading project quote configurator…
         </div>
       }

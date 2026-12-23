@@ -44,8 +44,8 @@ export function TestimonialStage() {
   const current = TESTIMONIALS[index];
 
   return (
-    <div className="rounded-[32px] lg:rounded-[40px] border border-black/10 bg-[#F4F1EA] p-6 sm:p-10 lg:p-12">
-      <div className="grid gap-8 lg:grid-cols-12 items-center">
+    <div className="rounded-[24px] sm:rounded-[32px] lg:rounded-[40px] border border-black/10 bg-[#F4F1EA] p-4 sm:p-10 lg:p-12">
+      <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 items-center">
         {/* Left: Client Story Selector */}
         <div className="lg:col-span-4 space-y-3">
           <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-4">
@@ -91,7 +91,7 @@ export function TestimonialStage() {
 
         {/* Right: Large Editorial Quote Card */}
         <div className="lg:col-span-8">
-          <div className="flex flex-col justify-between rounded-[28px] border border-black/8 bg-white p-7 sm:p-10 shadow-sm min-h-[300px]">
+          <div className="flex flex-col justify-between rounded-[20px] sm:rounded-[28px] border border-black/8 bg-white p-5 sm:p-10 shadow-sm min-h-[240px] sm:min-h-[300px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}
@@ -99,27 +99,27 @@ export function TestimonialStage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
-                className="space-y-6"
+                className="space-y-5 sm:space-y-6"
               >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#131820] text-[#B9FA2D]">
-                    <Quote className="h-5 w-5" />
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-[#131820] text-[#B9FA2D]">
+                    <Quote className="h-4 w-4 sm:h-5 sm:w-5" />
                   </span>
-                  <span className="rounded-full bg-[#F4F1EA] px-3.5 py-1 text-xs font-mono font-semibold text-[#131820]">
+                  <span className="rounded-full bg-[#F4F1EA] px-3 py-1 text-[11px] sm:text-xs font-mono font-semibold text-[#131820]">
                     {current.model}
                   </span>
                 </div>
 
                 <blockquote
                   style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
-                  className="text-2xl sm:text-3xl lg:text-[32px] font-semibold italic leading-[1.3] text-[#131820]"
+                  className="text-xl sm:text-3xl lg:text-[32px] font-semibold italic leading-[1.3] text-[#131820]"
                 >
                   “{current.quote}”
                 </blockquote>
               </motion.div>
             </AnimatePresence>
 
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-5">
+            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-4 border-t border-black/10 pt-5">
               <div>
                 <div className="text-sm font-semibold text-[#131820]">{current.author}</div>
                 <div className="text-xs text-[#525866]">{current.context}</div>
