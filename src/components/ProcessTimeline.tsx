@@ -1,20 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 import {
-  ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   Compass,
   Factory,
   Ship,
   Hammer,
+  Clock,
 } from "lucide-react";
-import { ARCHITECTURAL_EASE, Reveal } from "@/components/motion/MotionPrimitives";
+import {
+  Reveal,
+  StaggerGrid,
+  StaggerItem,
+  HoverLiftCard,
+} from "@/components/motion/MotionPrimitives";
 
 const STEPS = [
   {
@@ -84,26 +86,13 @@ const STEPS = [
 ] as const;
 
 export function ProcessTimeline() {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused) return;
-    const id = setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % STEPS.length);
-    }, 5200);
-    return () => clearInterval(id);
-  }, [paused]);
-
-  const current = STEPS[activeIdx];
-  const progressPct = ((activeIdx + 1) / STEPS.length) * 100;
-
   return (
-    <div>
+    <div className="space-y-8 sm:space-y-10">
+      {/* Section Heading */}
       <Reveal>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-10">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="mb-2 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#C24127]">
+            <div className="mb-2 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.16em] text-[#C24127]">
               <span className="h-2 w-2 rounded-full bg-[#C24127]" />
               How It Works
             </div>
@@ -117,9 +106,10 @@ export function ProcessTimeline() {
               </span>
             </h2>
           </div>
+
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#131820] hover:text-[#C24127]"
+            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#131820] hover:text-[#C24127] transition-colors"
           >
             Start your project
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -127,184 +117,120 @@ export function ProcessTimeline() {
         </div>
       </Reveal>
 
-      <Reveal delay={0.08}>
-        <div
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          className="rounded-[24px] sm:rounded-[36px] border border-black/10 bg-[#F4F1EA] p-4 sm:p-8 lg:p-10 text-[#131820]"
-        >
-          {/* Step Selector Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
-            {STEPS.map((item, idx) => {
-              const isActive = idx === activeIdx;
-              const isPassed = idx < activeIdx;
-              const StepIcon = item.Icon;
-              return (
-                <button
-                  key={item.step}
-                  type="button"
-                  onClick={() => setActiveIdx(idx)}
-                  className={`relative z-10 flex flex-col items-start rounded-2xl border p-3 sm:p-4 text-left transition-all cursor-pointer ${
-                    isActive
-                      ? "border-[#131820] text-[#131820] shadow-sm"
-                      : "border-black/8 bg-white/60 text-[#525866] hover:border-black/20 hover:bg-white"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="process-active-tab"
-                      transition={{ type: "spring", stiffness: 320, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-2xl bg-white"
+      {/* Desktop Architectural Milestone Connector Rail */}
+      <div className="hidden lg:grid grid-cols-4 gap-5 items-center pt-1">
+        {STEPS.map((item, idx) => (
+          <div key={item.step} className="flex items-center gap-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-[#F4F1EA] px-3 py-1 text-[11px] font-mono font-semibold text-[#131820] shrink-0">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#131820] text-[10px] text-[#B9FA2D]">
+                {item.step}
+              </span>
+              <span>{item.phase}</span>
+            </div>
+            {idx < STEPS.length - 1 && (
+              <div className="h-px flex-1 border-t border-dashed border-black/20" />
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* 4-Column Light Visual Process Cards */}
+      <StaggerGrid className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" stagger={0.07}>
+        {STEPS.map((item) => {
+          const StepIcon = item.Icon;
+          return (
+            <StaggerItem key={item.step} className="flex">
+              <HoverLiftCard className="w-full flex">
+                <article className="group flex flex-1 flex-col overflow-hidden rounded-[24px] border border-black/10 bg-[#F9F8F4] transition-shadow hover:shadow-lg">
+                  {/* Framed Visual Preview */}
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EAE5DA]">
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
-                  )}
-                  <div className="flex w-full items-center justify-between">
-                    <span
-                      className={`inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-xl text-xs font-mono font-bold transition-colors ${
-                        isActive
-                          ? "bg-[#131820] text-[#B9FA2D]"
-                          : isPassed
-                          ? "bg-[#B9FA2D] text-[#131820]"
-                          : "bg-[#EAE5DA] text-[#525866]"
-                      }`}
-                    >
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+
+                    <span className="absolute top-3 left-3 inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#131820] text-xs font-mono font-bold text-[#B9FA2D] shadow-sm">
                       {item.step}
                     </span>
-                    <StepIcon
-                      className={`h-4 w-4 transition-colors ${
-                        isActive ? "text-[#C24127]" : "text-[#525866]/60"
-                      }`}
-                    />
-                  </div>
-                  <div
-                    className={`mt-2.5 sm:mt-3 text-[10px] font-mono uppercase tracking-wider ${
-                      isActive ? "text-[#C24127]" : "text-[#525866]"
-                    }`}
-                  >
-                    {item.phase}
-                  </div>
-                  <div className="mt-0.5 text-xs sm:text-sm font-semibold leading-snug text-[#131820]">
-                    {item.title}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
 
-          {/* Dedicated Continuous Progress Line Below Tabs */}
-          <div className="my-5 sm:my-6 h-1 w-full overflow-hidden rounded-full bg-black/10">
-            <motion.div
-              className="h-full bg-gradient-to-r from-[#C24127] to-[#131820]"
-              animate={{ width: `${progressPct}%` }}
-              transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
-            />
-          </div>
-
-          {/* Balanced Two-Column Light White Stage */}
-          <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 items-stretch rounded-2xl sm:rounded-3xl border border-black/10 bg-white p-4 sm:p-7 lg:p-8 shadow-xs">
-            <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto min-h-[210px] sm:min-h-[280px] lg:min-h-[360px] overflow-hidden rounded-xl sm:rounded-2xl bg-[#EAE5DA]">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.step}
-                  initial={{ opacity: 0, scale: 1.04 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
-                  className="absolute inset-0"
-                >
-                  <Image
-                    src={current.image}
-                    alt={current.alt}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 45vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-                </motion.div>
-              </AnimatePresence>
-
-              <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-10 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-[11px] sm:text-xs font-mono font-semibold text-[#131820] backdrop-blur-md border border-black/10 shadow-sm">
-                <span className="h-2 w-2 rounded-full bg-[#C24127]" />
-                STEP {current.step} · {current.badge.toUpperCase()}
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 flex flex-col justify-between py-1">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.step}
-                  initial={{ opacity: 0, x: 14 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -10 }}
-                  transition={{ duration: 0.35, ease: ARCHITECTURAL_EASE }}
-                  className="space-y-5"
-                >
-                  <div className="flex items-center justify-between text-xs font-mono uppercase tracking-widest text-[#C24127]">
-                    <span>{current.phase}</span>
-                    <span className="text-[#525866]">
-                      0{activeIdx + 1} / 0{STEPS.length}
+                    <span className="absolute top-3 right-3 rounded-full border border-black/10 bg-white/95 px-2.5 py-1 text-[10px] font-mono font-semibold text-[#131820] backdrop-blur-md">
+                      {item.phase}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-4xl font-semibold tracking-tight text-[#131820] leading-[1.1]">
-                    {current.title}
-                  </h3>
+                  {/* Card Body */}
+                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 space-y-4">
+                    <div className="space-y-2.5">
+                      <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#C24127]">
+                        <StepIcon className="h-3.5 w-3.5 shrink-0" />
+                        <span>{item.badge}</span>
+                      </div>
 
-                  <p className="text-sm sm:text-base leading-relaxed text-[#525866]">
-                    {current.summary}
-                  </p>
+                      <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-[#131820] leading-snug">
+                        {item.title}
+                      </h3>
 
-                  <ul className="space-y-2.5 border-t border-black/8 pt-5">
-                    {current.highlights.map((h, i) => (
-                      <motion.li
-                        key={h}
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                          duration: 0.25,
-                          delay: i * 0.05,
-                          ease: ARCHITECTURAL_EASE,
-                        }}
-                        className="flex items-center gap-3 text-sm text-[#131820]"
-                      >
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#131820] fill-[#B9FA2D]" />
-                        <span>{h}</span>
-                      </motion.li>
-                    ))}
-                  </ul>
-                </motion.div>
-              </AnimatePresence>
+                      <p className="text-xs sm:text-sm leading-relaxed text-[#525866]">
+                        {item.summary}
+                      </p>
+                    </div>
 
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-black/8 pt-5">
-                <Link
-                  href="/contact"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#131820] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
-                >
-                  <span>Start Step {current.step}</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#B9FA2D] text-[#131820] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </Link>
+                    <ul className="space-y-2 border-t border-black/8 pt-4">
+                      {item.highlights.map((h) => (
+                        <li
+                          key={h}
+                          className="flex items-start gap-2 text-xs font-medium text-[#131820]"
+                        >
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#131820] fill-[#B9FA2D] mt-0.5" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </HoverLiftCard>
+            </StaggerItem>
+          );
+        })}
+      </StaggerGrid>
 
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    aria-label="Previous step"
-                    onClick={() => setActiveIdx((prev) => (prev - 1 + STEPS.length) % STEPS.length)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-black/15 bg-[#F9F8F4] text-[#131820] hover:bg-[#131820] hover:text-white transition-colors cursor-pointer"
-                  >
-                    <ArrowLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next step"
-                    onClick={() => setActiveIdx((prev) => (prev + 1) % STEPS.length)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-black/15 bg-[#F9F8F4] text-[#131820] hover:bg-[#131820] hover:text-white transition-colors cursor-pointer"
-                  >
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                </div>
+      {/* Bottom Summary & CTA Strip */}
+      <Reveal delay={0.12}>
+        <div className="flex flex-col gap-4 rounded-[24px] border border-black/10 bg-[#F4F1EA] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="flex items-start sm:items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-black/10 text-[#C24127]">
+              <Clock className="h-5 w-5" />
+            </span>
+            <div>
+              <div className="text-sm sm:text-base font-semibold text-[#131820]">
+                Typical Factory-to-Lockup Window: 9–12 Weeks
+              </div>
+              <div className="text-xs text-[#525866]">
+                Fixed milestone schedule from Kingston or Montego Bay port arrival to handover.
               </div>
             </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+            <Link
+              href="/contact"
+              className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-2.5 rounded-full bg-[#131820] py-2.5 pl-5 pr-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+            >
+              <span>Plan Your Build</span>
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#B9FA2D] text-[#131820] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-black/15 bg-white px-5 py-2.5 text-sm font-semibold text-[#131820] hover:bg-[#EAE5DA] transition-colors"
+            >
+              All Services
+            </Link>
           </div>
         </div>
       </Reveal>
