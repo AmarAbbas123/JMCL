@@ -87,7 +87,7 @@ const SLIDES: HeroSlide[] = [
       "Custom floor plans engineered for sloped hillside lots, narrow urban plots, and boutique hospitality retreats.",
     ctaLabel: "Bespoke Design",
     ctaHref: "/services/bespoke-design",
-    secondaryLabel: "Meet Our Team",
+    secondaryLabel: "About Us",
     secondaryHref: "/about",
     image: "/images/modora-coastal-glass.jpg",
     alt: "Custom oceanfront glass and timber modular residence overlooking coastal water",

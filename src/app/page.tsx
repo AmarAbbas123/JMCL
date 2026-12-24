@@ -218,8 +218,8 @@ export default function HomePage() {
             <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 items-center rounded-[28px] sm:rounded-[36px] border border-black/10 bg-[#F4F1EA] p-5 sm:p-10 lg:p-12">
               <div className="lg:col-span-6 relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#EAE5DA]">
                 <Image
-                  src="/images/leadership-studio.jpg"
-                  alt="Jamaica Pre-Fabricated Homes engineering and architecture team"
+                  src="/images/framer-interior-movein.jpg"
+                  alt="Finished modular home interior ready for move-in in Jamaica"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 50vw"
@@ -242,7 +242,7 @@ export default function HomePage() {
                     href="/about"
                     className="inline-flex items-center gap-2 rounded-full bg-[#131820] px-6 py-3 text-sm font-semibold text-white hover:bg-[#272D36] transition-colors"
                   >
-                    Meet Our Team
+                    About Us
                     <ArrowUpRight className="h-4 w-4 text-[#B9FA2D]" />
                   </Link>
                   <Link

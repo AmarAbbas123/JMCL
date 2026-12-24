@@ -132,7 +132,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/about" className="hover:text-[#B9FA2D] transition-colors">
-                  About & Leadership Team
+                  About Us
                 </Link>
               </li>
             </ul>

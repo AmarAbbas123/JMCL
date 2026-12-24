@@ -1,34 +1,30 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Compass, Ship, Hammer, MapPin } from "lucide-react";
-import { LEADERSHIP_TEAM } from "@/data/services";
+import { ArrowUpRight, Compass, Ship, Hammer } from "lucide-react";
 import { TestimonialStage } from "@/components/TestimonialStage";
 import {
   Reveal,
   HeroBackdropMotion,
   HeroEntrance,
-  StaggerGrid,
-  StaggerItem,
-  HoverLiftCard,
 } from "@/components/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
-  title: "About & Leadership Team",
+  title: "About Us",
   description:
-    "Meet the architects, structural engineers, port logistics coordinators, and Jamaican build directors behind Jamaica Low Cost Homes.",
+    "Learn how Jamaica Low Cost Homes designs, sources, ships, builds, and maintains hurricane-resilient pre-fabricated homes across Jamaica.",
 };
 
 export default function AboutPage() {
   return (
     <div className="bg-white">
-      {/* 1. Cinematic Full-Bleed Studio Hero */}
+      {/* 1. Cinematic Full-Bleed Architectural Hero */}
       <section className="mx-auto max-w-[1440px] px-3 pt-2 pb-10 sm:px-8 sm:pt-3 sm:pb-12 lg:px-12 lg:pt-5">
         <div className="relative overflow-hidden rounded-[24px] sm:rounded-[28px] lg:rounded-[36px] bg-[#0F1319] text-white min-h-[460px] sm:min-h-[550px] flex flex-col justify-between">
           <HeroBackdropMotion>
             <Image
-              src="/images/leadership-studio.jpg"
-              alt="Jamaica Low Cost Homes architectural and engineering leadership team"
+              src="/images/completed-solar.jpg"
+              alt="Completed solar-ready pre-fabricated modular home in Jamaica"
               fill
               priority
               className="object-cover object-center opacity-70"
@@ -43,16 +39,16 @@ export default function AboutPage() {
             <HeroEntrance delay={0.05}>
               <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.16em] text-[#B9FA2D]">
                 <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
-                Our Mission & Leadership
+                About Us · Mission & Craft
               </div>
             </HeroEntrance>
 
             <HeroEntrance delay={0.1}>
               <a
-                href="#leadership"
+                href="#mission"
                 className="rounded-full border border-white/25 bg-[#0F1319]/65 px-4 py-1.5 text-xs font-mono uppercase tracking-wider text-white/90 backdrop-blur-md hover:bg-white hover:text-[#131820] transition-colors"
               >
-                Meet The Team ↓
+                Our Mission ↓
               </a>
             </HeroEntrance>
           </div>
@@ -64,7 +60,7 @@ export default function AboutPage() {
                 <HeroEntrance delay={0.12}>
                   <h1 className="text-white leading-[0.98] tracking-tight">
                     <span className="block text-[30px] sm:text-5xl lg:text-[60px] font-bold uppercase tracking-[-0.02em]">
-                      THE PEOPLE BEHIND
+                      BUILDING FOR JAMAICA
                     </span>
                     <span
                       style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
@@ -79,7 +75,7 @@ export default function AboutPage() {
               <div className="lg:col-span-5 space-y-5">
                 <HeroEntrance delay={0.2}>
                   <p className="text-sm sm:text-base leading-relaxed text-white/85">
-                    A multidisciplinary team of architects, structural engineers, port coordinators, and Jamaican site builders making hurricane-resilient homeownership simpler and faster.
+                    Dedicated to making hurricane-resilient, well-crafted pre-fabricated homeownership simpler, faster, and more transparent across every parish in Jamaica.
                   </p>
                 </HeroEntrance>
 
@@ -144,9 +140,9 @@ export default function AboutPage() {
       </section>
 
       {/* 2. Mission & Three Disciplines */}
-      <section className="py-12 sm:py-16 lg:py-24 bg-white">
+      <section id="mission" className="bg-[#F4F1EA] py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 space-y-10 sm:space-y-14">
-          <div className="grid gap-10 lg:grid-cols-12 items-start">
+          <div className="grid gap-8 lg:grid-cols-12 items-start">
             <Reveal className="lg:col-span-5">
               <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-2">
                 Why We Exist
@@ -162,19 +158,19 @@ export default function AboutPage() {
               </h2>
             </Reveal>
 
-            <Reveal delay={0.08} className="lg:col-span-7 space-y-4 text-base leading-relaxed text-[#525866]">
+            <Reveal delay={0.08} className="lg:col-span-7 space-y-4 text-sm sm:text-base leading-relaxed text-[#525866]">
               <p>
                 Our purpose is simple: to make quality, attractive, and hurricane-resilient homes more accessible to families, returning diaspora, and developers across Jamaica—without the delays and cost overruns of traditional construction.
               </p>
               <p>
-                By pairing factory-engineered steel kits with transparent Kingston & Montego Bay shipping, skilled islandwide assembly crews, and long-term maintenance care, we deliver architectural certainty from blueprint to keys.
+                By pairing factory-engineered steel kits with transparent Kingston & Montego Bay shipping, islandwide assembly coordination, and long-term maintenance care, we deliver architectural certainty from blueprint to keys.
               </p>
             </Reveal>
           </div>
 
           <Reveal delay={0.1}>
-            <div className="grid gap-8 md:grid-cols-3 border-y border-black/10 py-10">
-              <div className="space-y-3">
+            <div className="grid gap-6 md:grid-cols-3">
+              <div className="rounded-[24px] border border-black/8 bg-white p-6 sm:p-7 space-y-3 shadow-xs">
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#131820] text-[#B9FA2D]">
                   <Compass className="h-5 w-5" />
                 </div>
@@ -183,7 +179,7 @@ export default function AboutPage() {
                   Tropical cross-ventilation, solar-ready roofs, and adaptable 1, 2, 3-bedroom and bespoke plans built for Jamaican lots.
                 </p>
               </div>
-              <div className="space-y-3 md:border-l md:border-black/10 md:pl-8">
+              <div className="rounded-[24px] border border-black/8 bg-white p-6 sm:p-7 space-y-3 shadow-xs">
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#131820] text-[#B9FA2D]">
                   <Ship className="h-5 w-5" />
                 </div>
@@ -192,13 +188,13 @@ export default function AboutPage() {
                   CNC-barcoded container packing, marine transit, bills of lading, and structured clearing packs for Kingston & MoBay.
                 </p>
               </div>
-              <div className="space-y-3 md:border-l md:border-black/10 md:pl-8">
+              <div className="rounded-[24px] border border-black/8 bg-white p-6 sm:p-7 space-y-3 shadow-xs">
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#131820] text-[#B9FA2D]">
                   <Hammer className="h-5 w-5" />
                 </div>
                 <h3 className="text-xl font-semibold text-[#131820]">03 · Islandwide Build & Care</h3>
                 <p className="text-sm leading-relaxed text-[#525866]">
-                  Experienced site crews handling crane erection, MEP finishes, and scheduled coastal maintenance long after move-in.
+                  Coordinated erection, MEP finishes, and scheduled coastal maintenance long after move-in across all 14 parishes.
                 </p>
               </div>
             </div>
@@ -206,78 +202,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. Studio Portrait Leadership Gallery (Inspired by modu-template.framer.website/leadership) */}
-      <section id="leadership" className="bg-[#F4F1EA] py-12 sm:py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
-          <Reveal>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8 sm:mb-12">
-              <div className="max-w-2xl">
-                <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-2">
-                  Leadership & Engineering
-                </div>
-                <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
-                  Multidisciplinary Craft From Factory{" "}
-                  <span
-                    style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
-                    className="italic font-semibold"
-                  >
-                    to Parish.
-                  </span>
-                </h2>
-              </div>
-              <Link
-                href="/contact"
-                className="text-sm font-semibold text-[#131820] hover:text-[#C24127] transition-colors"
-              >
-                Book a call with our directors →
-              </Link>
-            </div>
-          </Reveal>
-
-          <StaggerGrid className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" stagger={0.07}>
-            {LEADERSHIP_TEAM.map((member) => (
-              <StaggerItem key={member.name} className="flex">
-                <HoverLiftCard className="w-full flex">
-                  <article className="group flex flex-1 flex-col overflow-hidden rounded-[24px] sm:rounded-[28px] border border-black/8 bg-white shadow-xs transition-shadow hover:shadow-xl">
-                    {/* 3:4 Editorial Portrait */}
-                    <div className="relative aspect-[4/4.5] overflow-hidden bg-[#131820]">
-                      <Image
-                        src={member.image}
-                        alt={`${member.name} - ${member.role}`}
-                        fill
-                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0F1319]/80 via-transparent to-transparent opacity-80" />
-
-                      <div className="absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#0F1319]/75 px-3 py-1 text-[11px] font-mono text-white backdrop-blur-md border border-white/15">
-                        <MapPin className="h-3 w-3 text-[#B9FA2D]" />
-                        {member.location}
-                      </div>
-
-                      <div className="absolute bottom-4 left-4 right-4 sm:left-5 sm:right-5 z-10 text-white">
-                        <div className="text-[11px] font-mono uppercase tracking-widest text-[#B9FA2D]">
-                          {member.role}
-                        </div>
-                        <h3 className="mt-0.5 text-xl sm:text-2xl font-semibold tracking-tight">
-                          {member.name}
-                        </h3>
-                      </div>
-                    </div>
-
-                    {/* Concise Bio Footer */}
-                    <div className="flex-1 p-5 sm:p-6">
-                      <p className="text-sm leading-relaxed text-[#525866]">{member.bio}</p>
-                    </div>
-                  </article>
-                </HoverLiftCard>
-              </StaggerItem>
-            ))}
-          </StaggerGrid>
-        </div>
-      </section>
-
-      {/* 4. Interactive Homeowner & Diaspora Testimonials */}
+      {/* 3. Interactive Homeowner & Diaspora Testimonials */}
       <section className="py-12 sm:py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 space-y-6 sm:space-y-10">
           <Reveal>
