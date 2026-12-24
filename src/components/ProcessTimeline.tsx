@@ -131,9 +131,9 @@ export function ProcessTimeline() {
         <div
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
-          className="rounded-[24px] sm:rounded-[36px] border border-black/10 bg-[#131820] p-4 sm:p-8 lg:p-10 text-white shadow-xl"
+          className="rounded-[24px] sm:rounded-[36px] border border-black/10 bg-[#F4F1EA] p-4 sm:p-8 lg:p-10 text-[#131820]"
         >
-          {/* Step Selector Grid (clean, zero overlapping lines) */}
+          {/* Step Selector Grid */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
             {STEPS.map((item, idx) => {
               const isActive = idx === activeIdx;
@@ -144,41 +144,45 @@ export function ProcessTimeline() {
                   key={item.step}
                   type="button"
                   onClick={() => setActiveIdx(idx)}
-                  className={`relative z-10 flex flex-col items-start rounded-2xl border p-3 sm:p-4 text-left transition-colors cursor-pointer ${
+                  className={`relative z-10 flex flex-col items-start rounded-2xl border p-3 sm:p-4 text-left transition-all cursor-pointer ${
                     isActive
-                      ? "border-[#B9FA2D] text-white"
-                      : "border-white/10 bg-white/[0.03] text-white/75 hover:border-white/25 hover:bg-white/[0.06]"
+                      ? "border-[#131820] text-[#131820] shadow-sm"
+                      : "border-black/8 bg-white/60 text-[#525866] hover:border-black/20 hover:bg-white"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="process-active-tab"
                       transition={{ type: "spring", stiffness: 320, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-2xl bg-[#1E2634]"
+                      className="absolute inset-0 -z-10 rounded-2xl bg-white"
                     />
                   )}
                   <div className="flex w-full items-center justify-between">
                     <span
                       className={`inline-flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-xl text-xs font-mono font-bold transition-colors ${
                         isActive
-                          ? "bg-[#B9FA2D] text-[#131820]"
+                          ? "bg-[#131820] text-[#B9FA2D]"
                           : isPassed
-                          ? "bg-[#B9FA2D]/20 text-[#B9FA2D]"
-                          : "bg-white/10 text-white/70"
+                          ? "bg-[#B9FA2D] text-[#131820]"
+                          : "bg-[#EAE5DA] text-[#525866]"
                       }`}
                     >
                       {item.step}
                     </span>
                     <StepIcon
                       className={`h-4 w-4 transition-colors ${
-                        isActive ? "text-[#B9FA2D]" : "text-white/40"
+                        isActive ? "text-[#C24127]" : "text-[#525866]/60"
                       }`}
                     />
                   </div>
-                  <div className="mt-2.5 sm:mt-3 text-[10px] font-mono uppercase tracking-wider text-white/50">
+                  <div
+                    className={`mt-2.5 sm:mt-3 text-[10px] font-mono uppercase tracking-wider ${
+                      isActive ? "text-[#C24127]" : "text-[#525866]"
+                    }`}
+                  >
                     {item.phase}
                   </div>
-                  <div className="mt-0.5 text-xs sm:text-sm font-semibold leading-snug">
+                  <div className="mt-0.5 text-xs sm:text-sm font-semibold leading-snug text-[#131820]">
                     {item.title}
                   </div>
                 </button>
@@ -187,21 +191,21 @@ export function ProcessTimeline() {
           </div>
 
           {/* Dedicated Continuous Progress Line Below Tabs */}
-          <div className="my-5 sm:my-6 h-1 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="my-5 sm:my-6 h-1 w-full overflow-hidden rounded-full bg-black/10">
             <motion.div
-              className="h-full bg-gradient-to-r from-[#C24127] via-[#B9FA2D] to-[#B9FA2D]"
+              className="h-full bg-gradient-to-r from-[#C24127] to-[#131820]"
               animate={{ width: `${progressPct}%` }}
               transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
             />
           </div>
 
-          {/* Balanced Two-Column Interactive Stage */}
-          <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 items-stretch rounded-2xl sm:rounded-3xl border border-white/10 bg-[#18202B] p-4 sm:p-7">
-            <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto min-h-[210px] sm:min-h-[280px] lg:min-h-[360px] overflow-hidden rounded-xl sm:rounded-2xl bg-[#0F1319]">
+          {/* Balanced Two-Column Light White Stage */}
+          <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 items-stretch rounded-2xl sm:rounded-3xl border border-black/10 bg-white p-4 sm:p-7 lg:p-8 shadow-xs">
+            <div className="lg:col-span-6 relative aspect-[16/10] lg:aspect-auto min-h-[210px] sm:min-h-[280px] lg:min-h-[360px] overflow-hidden rounded-xl sm:rounded-2xl bg-[#EAE5DA]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.step}
-                  initial={{ opacity: 0, scale: 1.05 }}
+                  initial={{ opacity: 0, scale: 1.04 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
@@ -214,12 +218,12 @@ export function ProcessTimeline() {
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 45vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F1319]/75 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
                 </motion.div>
               </AnimatePresence>
 
-              <div className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-2 rounded-full bg-[#131820]/90 px-3.5 py-1.5 text-xs font-mono text-[#B9FA2D] backdrop-blur-md border border-white/15">
-                <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
+              <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-10 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-[11px] sm:text-xs font-mono font-semibold text-[#131820] backdrop-blur-md border border-black/10 shadow-sm">
+                <span className="h-2 w-2 rounded-full bg-[#C24127]" />
                 STEP {current.step} · {current.badge.toUpperCase()}
               </div>
             </div>
@@ -234,22 +238,22 @@ export function ProcessTimeline() {
                   transition={{ duration: 0.35, ease: ARCHITECTURAL_EASE }}
                   className="space-y-5"
                 >
-                  <div className="flex items-center justify-between text-xs font-mono uppercase tracking-widest text-[#B9FA2D]">
+                  <div className="flex items-center justify-between text-xs font-mono uppercase tracking-widest text-[#C24127]">
                     <span>{current.phase}</span>
-                    <span className="text-white/50">
+                    <span className="text-[#525866]">
                       0{activeIdx + 1} / 0{STEPS.length}
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white leading-[1.1]">
+                  <h3 className="text-2xl sm:text-4xl font-semibold tracking-tight text-[#131820] leading-[1.1]">
                     {current.title}
                   </h3>
 
-                  <p className="text-sm sm:text-base leading-relaxed text-white/75">
+                  <p className="text-sm sm:text-base leading-relaxed text-[#525866]">
                     {current.summary}
                   </p>
 
-                  <ul className="space-y-2.5 border-t border-white/10 pt-5">
+                  <ul className="space-y-2.5 border-t border-black/8 pt-5">
                     {current.highlights.map((h, i) => (
                       <motion.li
                         key={h}
@@ -260,9 +264,9 @@ export function ProcessTimeline() {
                           delay: i * 0.05,
                           ease: ARCHITECTURAL_EASE,
                         }}
-                        className="flex items-center gap-3 text-sm text-white/90"
+                        className="flex items-center gap-3 text-sm text-[#131820]"
                       >
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B9FA2D]" />
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#131820] fill-[#B9FA2D]" />
                         <span>{h}</span>
                       </motion.li>
                     ))}
@@ -270,13 +274,15 @@ export function ProcessTimeline() {
                 </motion.div>
               </AnimatePresence>
 
-              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-black/8 pt-5">
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#B9FA2D] px-6 py-3 text-sm font-semibold text-[#131820] transition-transform hover:scale-[1.03]"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#131820] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
                 >
-                  Start Step {current.step}
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <span>Start Step {current.step}</span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#B9FA2D] text-[#131820] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
                 </Link>
 
                 <div className="flex items-center gap-2">
@@ -284,7 +290,7 @@ export function ProcessTimeline() {
                     type="button"
                     aria-label="Previous step"
                     onClick={() => setActiveIdx((prev) => (prev - 1 + STEPS.length) % STEPS.length)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:bg-white hover:text-[#131820] transition-colors cursor-pointer"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-black/15 bg-[#F9F8F4] text-[#131820] hover:bg-[#131820] hover:text-white transition-colors cursor-pointer"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </button>
@@ -292,7 +298,7 @@ export function ProcessTimeline() {
                     type="button"
                     aria-label="Next step"
                     onClick={() => setActiveIdx((prev) => (prev + 1) % STEPS.length)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:bg-white hover:text-[#131820] transition-colors cursor-pointer"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-black/15 bg-[#F9F8F4] text-[#131820] hover:bg-[#131820] hover:text-white transition-colors cursor-pointer"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </button>
