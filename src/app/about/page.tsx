@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Compass, Ship, Hammer } from "lucide-react";
+import { ArrowUpRight, Compass, Ship, Hammer, CheckCircle2 } from "lucide-react";
 import { TestimonialStage } from "@/components/TestimonialStage";
 import {
   Reveal,
@@ -14,6 +14,68 @@ export const metadata: Metadata = {
   description:
     "Learn how Jamaica Low Cost Homes designs, sources, ships, builds, and maintains hurricane-resilient pre-fabricated homes across Jamaica.",
 };
+
+const BUILD_ADVANTAGES = [
+  {
+    num: "01",
+    title: "Predictable Build Windows",
+    detail: "4–5 weeks factory fabrication plus 7–22 day on-site lock-up—avoiding traditional block delays.",
+  },
+  {
+    num: "02",
+    title: "Coastal & Termite Defense",
+    detail: "Galvanized G550 steel chassis and moisture-sealed panels built for humid Caribbean climates.",
+  },
+  {
+    num: "03",
+    title: "Solar & Rainwater Autonomy",
+    detail: "Standing-seam roofs pre-engineered for 3kW–8kW solar arrays and rainwater cistern tie-ins.",
+  },
+  {
+    num: "04",
+    title: "Remote Diaspora Transparency",
+    detail: "Itemized fixed pricing, stamped CAD documentation, and clear milestone reporting from port to keys.",
+  },
+];
+
+const CLIENT_PROFILES = [
+  {
+    num: "01",
+    title: "Jamaican Families",
+    desc: "1, 2 & 3-bedroom residences delivered cleanly on family plots without runaway material costs.",
+  },
+  {
+    num: "02",
+    title: "Returning Diaspora",
+    desc: "Structured end-to-end delivery for UK, US & Canadian buyers building back home with confidence.",
+  },
+  {
+    num: "03",
+    title: "Landowners & Contractors",
+    desc: "Barcoded flat-pack port kits supplied with full erection drawings for your local mason & crew.",
+  },
+  {
+    num: "04",
+    title: "Boutique Hospitality",
+    desc: "Scalable cabin clusters and multi-bedroom villas designed for coastal Airbnb & eco-retreats.",
+  },
+];
+
+const PARISHES = [
+  "Kingston & St. Andrew",
+  "St. Catherine",
+  "Clarendon",
+  "Manchester",
+  "St. Elizabeth",
+  "Westmoreland",
+  "Hanover",
+  "St. James",
+  "Trelawny",
+  "St. Ann",
+  "St. Mary",
+  "Portland",
+  "St. Thomas",
+];
 
 export default function AboutPage() {
   return (
@@ -202,7 +264,189 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 3. Interactive Homeowner & Diaspora Testimonials */}
+      {/* 3. Architectural Factory Precision Split */}
+      <section className="bg-white py-12 sm:py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+          <div className="grid gap-8 lg:gap-12 lg:grid-cols-12 items-center">
+            <Reveal className="lg:col-span-6">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] sm:rounded-[32px] border border-black/10 bg-[#EAE5DA] shadow-md">
+                <Image
+                  src="/images/framer-factory-build.jpg"
+                  alt="Precision modular framing inside controlled fabrication bay"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                />
+                <div className="absolute bottom-4 left-4 rounded-full bg-[#131820]/90 px-4 py-1.5 text-[11px] font-mono font-semibold text-[#B9FA2D] backdrop-blur-md">
+                  CONTROLLED FACTORY FABRICATION
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08} className="lg:col-span-6 space-y-6">
+              <div>
+                <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-2">
+                  Built Differently
+                </div>
+                <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820] leading-[1.06]">
+                  Engineered in the Factory.{" "}
+                  <span
+                    style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                    className="italic font-semibold"
+                  >
+                    Finished for Island Life.
+                  </span>
+                </h2>
+                <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#525866]">
+                  Traditional site-built homes face weather halts, fluctuating material bills, and uneven finishes. Our pre-fabricated modules are CNC-cut under controlled factory tolerances before shipping to Jamaica.
+                </p>
+              </div>
+
+              <div className="divide-y divide-black/10 border-y border-black/10">
+                {BUILD_ADVANTAGES.map((item) => (
+                  <div key={item.num} className="py-3.5 sm:py-4 flex items-start gap-4">
+                    <span className="mt-0.5 text-xs font-mono font-bold text-[#C24127]">
+                      {item.num}
+                    </span>
+                    <div>
+                      <h3 className="text-sm sm:text-base font-semibold text-[#131820]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs sm:text-sm text-[#525866] leading-relaxed">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-1">
+                <Link
+                  href="/homes"
+                  className="group inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full bg-[#131820] py-2.5 pl-6 pr-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02]"
+                >
+                  <span>Compare 1–3 Bed Kits</span>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#B9FA2D] text-[#131820] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <ArrowUpRight className="h-4 w-4" />
+                  </span>
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Islandwide Ports & Who We Serve */}
+      <section className="bg-[#F4F1EA] py-12 sm:py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 space-y-8 sm:space-y-12">
+          <Reveal>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div className="max-w-2xl">
+                <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-2">
+                  Islandwide Reach
+                </div>
+                <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#131820]">
+                  Two Arrival Ports.{" "}
+                  <span
+                    style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                    className="italic font-semibold"
+                  >
+                    All 14 Parishes.
+                  </span>
+                </h2>
+              </div>
+              <Link
+                href="/contact"
+                className="text-sm font-semibold text-[#131820] hover:text-[#C24127] transition-colors"
+              >
+                Ask about your parish lot →
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="grid gap-6 lg:grid-cols-12 items-stretch">
+            {/* Left Dark Logistics Hub Card */}
+            <Reveal className="lg:col-span-5 flex">
+              <div className="flex flex-1 flex-col justify-between rounded-[24px] sm:rounded-[32px] bg-[#131820] p-5 sm:p-8 text-white shadow-lg space-y-6">
+                <div className="space-y-4">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#0F1319] border border-white/10">
+                    <Image
+                      src="/images/service-port.jpg"
+                      alt="Containerized modular kits staged at Jamaican shipping terminal"
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                    />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-semibold">
+                    Kingston & Montego Bay Port Routing
+                  </h3>
+                  <p className="text-sm leading-relaxed text-white/75">
+                    Every shipment is routed to whichever Jamaican port minimizes inland trucking to your plot, complete with commercial invoices, bills of lading, and stamped framing drawings.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 border-t border-white/12 pt-5 text-xs">
+                  <div className="rounded-xl bg-white/5 p-3.5 border border-white/10">
+                    <div className="font-mono text-[#B9FA2D] uppercase">Kingston Freeport</div>
+                    <div className="mt-1 text-white/75">South & East Parishes</div>
+                  </div>
+                  <div className="rounded-xl bg-white/5 p-3.5 border border-white/10">
+                    <div className="font-mono text-[#B9FA2D] uppercase">Montego Bay</div>
+                    <div className="mt-1 text-white/75">North & West Parishes</div>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+
+            {/* Right Client Profiles + Parish Matrix */}
+            <Reveal delay={0.08} className="lg:col-span-7 flex">
+              <div className="flex flex-1 flex-col justify-between rounded-[24px] sm:rounded-[32px] border border-black/10 bg-white p-5 sm:p-8 space-y-6">
+                <div>
+                  <div className="text-xs font-mono uppercase tracking-[0.16em] text-[#C24127] mb-4">
+                    Who We Build For
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {CLIENT_PROFILES.map((p) => (
+                      <div
+                        key={p.num}
+                        className="rounded-2xl border border-black/8 bg-[#F9F8F4] p-4 sm:p-5 space-y-1.5"
+                      >
+                        <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#C24127]">
+                          <CheckCircle2 className="h-4 w-4 text-[#131820] fill-[#B9FA2D]" />
+                          <span>{p.num}</span>
+                        </div>
+                        <h3 className="text-base font-semibold text-[#131820]">{p.title}</h3>
+                        <p className="text-xs sm:text-sm text-[#525866] leading-relaxed">
+                          {p.desc}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="border-t border-black/10 pt-5">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#525866] mb-3">
+                    Active Delivery & Assembly Across Jamaica
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {PARISHES.map((parish) => (
+                      <span
+                        key={parish}
+                        className="rounded-full border border-black/10 bg-[#F4F1EA] px-3 py-1 text-[11px] font-medium text-[#131820]"
+                      >
+                        {parish}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Interactive Homeowner & Diaspora Testimonials */}
       <section className="py-12 sm:py-16 lg:py-24 bg-white">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 space-y-6 sm:space-y-10">
           <Reveal>
