@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, MapPin, Phone, Ship, Clock, CheckCircle2, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Phone, Clock, ArrowUpRight } from "lucide-react";
 import { QuoteForm } from "@/components/QuoteForm";
 import {
   Reveal,
   HeroBackdropMotion,
   HeroEntrance,
-  HoverLiftCard,
 } from "@/components/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
@@ -118,82 +117,109 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* 2. Quote Studio Band (#F4F1EA cleanly separates from dark footer) */}
-      <section id="quote-studio" className="bg-[#F4F1EA] py-10 sm:py-14 lg:py-20">
+      {/* 2. Unified Quote Studio Band */}
+      <section id="quote-studio" className="bg-[#F4F1EA] py-12 sm:py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
           <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 items-start">
-            <Reveal className="lg:col-span-8">
+            <Reveal className="lg:col-span-7">
               <QuoteForm />
             </Reveal>
 
-            <Reveal delay={0.1} className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
-              {/* Direct Advisory Card */}
-              <HoverLiftCard>
-                <div className="rounded-[24px] sm:rounded-[28px] bg-[#131820] p-5 sm:p-7 text-white space-y-5 shadow-lg">
-                  <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#B9FA2D]">
-                    <span className="h-2 w-2 rounded-full bg-[#B9FA2D] beacon-dot" />
-                    Direct Project Desk
-                  </div>
-                  <h2 className="text-2xl font-semibold">
-                    Jamaica & Diaspora{" "}
-                    <span
-                      style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
-                      className="italic font-semibold text-[#B9FA2D]"
-                    >
-                      Support.
+            <Reveal delay={0.08} className="lg:col-span-5 lg:sticky lg:top-24">
+              <div className="overflow-hidden rounded-[24px] sm:rounded-[32px] border border-black/10 bg-[#131820] text-white shadow-xl">
+                {/* Architectural Studio Preview Image */}
+                <div className="relative h-44 sm:h-52 w-full overflow-hidden bg-[#0F1319]">
+                  <Image
+                    src="/images/framer-blueprint-model.jpg"
+                    alt="Architectural floor plan, modular scale model and material samples"
+                    fill
+                    className="object-cover object-center"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#131820] via-[#131820]/30 to-transparent" />
+                  <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0F1319]/80 px-3 py-1 text-[10px] font-mono uppercase tracking-[0.16em] text-[#B9FA2D] backdrop-blur-md">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#B9FA2D] beacon-dot" />
+                      Jamaica & Diaspora Desk
                     </span>
-                  </h2>
-                  <p className="text-sm text-white/75 leading-relaxed">
-                    Whether you are on the island or coordinating your build from the UK, US, or Canada, we guide you from lot review to handover.
-                  </p>
+                  </div>
+                </div>
 
-                  <ul className="space-y-3 border-t border-white/12 pt-5 text-sm">
-                    {[
-                      "01 · Review your parish lot or model brief",
-                      "02 · Receive itemized CIF or turnkey pricing",
-                      "03 · Optional video call with our build team",
-                    ].map((step) => (
-                      <li key={step} className="flex items-center gap-2.5 text-white/90">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B9FA2D]" />
-                        <span>{step}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </HoverLiftCard>
+                {/* Cohesive Studio Advisory & Lead-Time Ledger */}
+                <div className="p-5 sm:p-8 space-y-6">
+                  <div>
+                    <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight leading-tight">
+                      From Survey Plan to{" "}
+                      <span
+                        style={{ fontFamily: "var(--font-serif-display), Georgia, serif" }}
+                        className="italic font-semibold text-[#B9FA2D]"
+                      >
+                        Keys in Hand.
+                      </span>
+                    </h2>
+                    <p className="mt-2.5 text-sm leading-relaxed text-white/75">
+                      Whether you are building on family land locally or coordinating remotely from the UK, US, or Canada, our engineers and port coordinators handle every detail.
+                    </p>
+                  </div>
 
-              {/* Current Lead Times Card */}
-              <div className="rounded-[24px] sm:rounded-[28px] border border-black/10 bg-white p-5 sm:p-7 space-y-4">
-                <div className="flex items-center gap-2.5 text-sm font-semibold text-[#131820]">
-                  <Ship className="h-4 w-4 text-[#C24127]" />
-                  Current Lead Times
-                </div>
-                <div className="divide-y divide-black/8 text-sm text-[#525866]">
-                  <div className="flex justify-between py-2.5">
-                    <span>Factory Fabrication</span>
-                    <span className="font-mono font-semibold text-[#131820]">4–5 Weeks</span>
+                  {/* 3-Step Advisory Flow */}
+                  <div className="divide-y divide-white/10 border-y border-white/10 text-sm">
+                    <div className="flex items-center justify-between gap-4 py-3">
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-xs font-bold text-[#B9FA2D]">01</span>
+                        <span className="font-medium text-white">Parish Lot & Brief Review</span>
+                      </div>
+                      <span className="text-xs font-mono text-white/50">Within 24h</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-4 py-3">
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-xs font-bold text-[#B9FA2D]">02</span>
+                        <span className="font-medium text-white">Itemized CIF or Turnkey Quote</span>
+                      </div>
+                      <span className="text-xs font-mono text-white/50">Fixed Scope</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-4 py-3">
+                      <div className="flex items-center gap-3">
+                        <span className="font-mono text-xs font-bold text-[#B9FA2D]">03</span>
+                        <span className="font-medium text-white">Engineer & Director Call</span>
+                      </div>
+                      <span className="text-xs font-mono text-white/50">Video / Site</span>
+                    </div>
                   </div>
-                  <div className="flex justify-between py-2.5">
-                    <span>Ocean Freight to Port</span>
-                    <span className="font-mono font-semibold text-[#131820]">3–4 Weeks</span>
+
+                  {/* Integrated Lead Times Box */}
+                  <div className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-5 space-y-3">
+                    <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-white/60">
+                      <span>Current Delivery Schedule</span>
+                      <Clock className="h-3.5 w-3.5 text-[#B9FA2D]" />
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 pt-1 text-center sm:text-left">
+                      <div>
+                        <div className="text-[10px] font-mono uppercase text-white/50">Factory</div>
+                        <div className="mt-0.5 text-sm font-mono font-semibold text-white">4–5 Wks</div>
+                      </div>
+                      <div className="border-x border-white/10 px-2">
+                        <div className="text-[10px] font-mono uppercase text-white/50">Ocean CIF</div>
+                        <div className="mt-0.5 text-sm font-mono font-semibold text-white">3–4 Wks</div>
+                      </div>
+                      <div className="pl-1 sm:pl-2">
+                        <div className="text-[10px] font-mono uppercase text-white/50">Lock-Up</div>
+                        <div className="mt-0.5 text-sm font-mono font-semibold text-[#B9FA2D]">7–22 Days</div>
+                      </div>
+                    </div>
                   </div>
-                  <div className="flex justify-between py-2.5">
-                    <span>On-Site Lock-Up</span>
-                    <span className="font-mono font-semibold text-[#C24127]">7–22 Days</span>
+
+                  {/* Bottom Direct Action Strip */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs">
+                    <span className="font-mono text-white/60">+1 (876) 555-0194 · All 14 Parishes</span>
+                    <Link
+                      href="/homes#estimator"
+                      className="inline-flex items-center gap-1 font-semibold text-[#B9FA2D] hover:underline"
+                    >
+                      Cost Estimator
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
-                </div>
-                <div className="flex items-center justify-between pt-2 text-xs text-[#525866]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5" />
-                    24-hour quote turnaround
-                  </span>
-                  <Link
-                    href="/homes"
-                    className="inline-flex items-center gap-1 font-semibold text-[#131820] hover:text-[#C24127]"
-                  >
-                    Estimator
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Link>
                 </div>
               </div>
             </Reveal>
