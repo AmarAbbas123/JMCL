@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  CheckCircle2,
   Compass,
   Factory,
   Ship,
@@ -28,11 +27,6 @@ const STEPS = [
     image: "/images/framer-blueprint-model.jpg",
     alt: "Architectural blueprint, modular scale model and finish swatches",
     badge: "Design & Planning",
-    highlights: [
-      "1–3 Bed or Custom Plan",
-      "Foundation Drawings Included",
-      "Transparent Fixed Quote",
-    ],
     Icon: Compass,
   },
   {
@@ -44,11 +38,6 @@ const STEPS = [
     image: "/images/framer-factory-build.jpg",
     alt: "Modular home precision framing inside controlled fabrication facility",
     badge: "Factory QA",
-    highlights: [
-      "160+ mph Cat-5 Engineered",
-      "Termite-Proof Steel Chassis",
-      "Moisture-Sealed Interior Pack",
-    ],
     Icon: Factory,
   },
   {
@@ -60,11 +49,6 @@ const STEPS = [
     image: "/images/service-port.jpg",
     alt: "Containerized pre-fabricated home kits at Caribbean shipping port",
     badge: "Port Logistics",
-    highlights: [
-      "Kingston or MoBay Arrival",
-      "Full Bill of Lading & HS List",
-      "Ready for Customs Clearance",
-    ],
     Icon: Ship,
   },
   {
@@ -76,11 +60,6 @@ const STEPS = [
     image: "/images/framer-crane-foundation.jpg",
     alt: "Crane hoisting finished pre-fabricated home module onto cured foundation",
     badge: "Islandwide Build",
-    highlights: [
-      "All 14 Parishes Covered",
-      "Solar & Rainwater Ready",
-      "10-Year Structural Warranty",
-    ],
     Icon: Hammer,
   },
 ] as const;
@@ -163,7 +142,7 @@ export function ProcessTimeline() {
                   </div>
 
                   {/* Card Body */}
-                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-6 space-y-4">
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <div className="space-y-2.5">
                       <div className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-[#C24127]">
                         <StepIcon className="h-3.5 w-3.5 shrink-0" />
@@ -178,18 +157,6 @@ export function ProcessTimeline() {
                         {item.summary}
                       </p>
                     </div>
-
-                    <ul className="space-y-2 border-t border-black/8 pt-4">
-                      {item.highlights.map((h) => (
-                        <li
-                          key={h}
-                          className="flex items-start gap-2 text-xs font-medium text-[#131820]"
-                        >
-                          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#131820] fill-[#B9FA2D] mt-0.5" />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 </article>
               </HoverLiftCard>
