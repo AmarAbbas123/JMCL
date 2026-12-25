@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jamaica Low Cost Homes (JLCH)
 
-## Getting Started
+Modern architectural website for **Jamaica Low Cost Homes** — designing, sourcing, shipping, building, and maintaining hurricane-resilient, pre-fabricated modular homes across all 14 parishes of Jamaica.
 
-First, run the development server:
+**Live Preview:** [jmcl-fawn.vercel.app](https://jmcl-fawn.vercel.app)
+
+## Core Services
+
+- **Supply to Jamaica Port** (`/services/supply-to-port`) — Containerized G550 galvanized steel home kits delivered CIF to Kingston Freeport or Montego Bay with stamped builder plans and clearing documentation.
+- **Assemble On-Site** (`/services/assemble-on-site`) — Islandwide port haulage, pier/slab foundation coordination, structural lock-up, MEP installation, and ongoing maintenance.
+- **Bespoke Design Service** (`/services/bespoke-design`) — End-to-end custom modular architecture (`Design / Build / Ship / Assemble`) tailored for sloped lots, family residences, and hospitality retreats.
+
+## Pre-Fabricated Home Kits (`/homes`)
+
+- **1 Bed · The Blue Mountain 520** (`/homes/1-bed`) — 520 sq ft interior + 160 sq ft veranda (`1 × 40ft HC` container)
+- **2 Bed · The Ocho Rios 920** (`/homes/2-bed`) — 920 sq ft interior + 240 sq ft veranda (`1 × 40ft HC + 1 × 20ft`)
+- **3 Bed · The Negril 1340** (`/homes/3-bed`) — 1,340 sq ft interior + 360 sq ft veranda (`2 × 40ft HC`)
+
+## Tech Stack
+
+- **Framework:** Next.js `16.5.3` (App Router, static HTML export via `output: "export"`)
+- **UI & Styling:** React `19.3.1`, TypeScript, Tailwind CSS `4.3.3`, Lucide Icons
+- **Motion:** Framer Motion `15.0.3`
+- **Deployment:** Automated static build (`./out/`) & FTPS deployment via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
+
+## Local Development & Static Build
 
 ```bash
+# Install dependencies
+npm ci
+
+# Start local dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Run ESLint checks
+npm run lint
+
+# Generate static HTML export into ./out/
+npm run build
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
